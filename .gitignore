@@ -1,0 +1,34 @@
+# Moi truong Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+
+# Bao mat
+.env
+.env.*
+!.env.example
+.aws/
+credentials
+*.pem
+*.key
+secrets.json
+
+# IDE
+.vscode/
+.idea/
+
+# Du lieu cuc bo
+data/
+outputs/
+*.log
+*.zip
+
+# Minh chung rieng tu
+evidence/private/
+
+# Tep he thong
+.DS_Store
+Thumbs.db
