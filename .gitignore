@@ -32,3 +32,9 @@ evidence/private/
 # Tep he thong
 .DS_Store
 Thumbs.db
+
+# Anh minh chung
+evidence/**/*.png
+evidence/**/*.jpg
+evidence/**/*.jpeg
+evidence/**/*.webp
