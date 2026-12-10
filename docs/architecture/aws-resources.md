@@ -6,13 +6,14 @@
 - S3 Bucket (tên toàn cục duy nhất, đã tạo thực tế Tuần 1): `weathercloud-analytics-hcm-20261210` (Region: `us-east-1`).
 
 ### 1.2. Resource Tags bắt buộc
-Mọi tài nguyên hỗ trợ tagging trong CloudFormation và script triển khai đều phải gắn đủ 2 tag sau để quản lý chi phí trên AWS Learner Lab:
+Mọi tài nguyên được phép gắn tag của dự án đều phải gắn đủ 4 tag sau trên AWS Learner Lab:
 
 | Key | Value |
 |---|---|
 | `Project` | `WeatherCloud-Analytics` |
-| `Owner` | `chnghi` |
-| `Environment` | `learner-lab` |
+| `Owner` | `student` |
+| `Environment` | `Learner-Lab` |
+| `Week` | `Week-01` |
 
 ### 1.3. Chính sách IAM trên AWS Learner Lab
 - **Bắt buộc sử dụng `LabRole` có sẵn** (`arn:aws:iam::<ACCOUNT_ID>:role/LabRole`).

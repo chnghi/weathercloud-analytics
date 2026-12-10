@@ -47,6 +47,16 @@ Hệ thống đã có sẵn **Default VPC** hoạt động đầy đủ trên 6 
 
 - **Kiểm tra trước khi tạo**: `aws s3api list-buckets` (`0` bucket hiện có); `head-bucket` xác nhận tên `weathercloud-analytics-hcm-20261210` khả dụng toàn cầu.
 - **Khởi tạo thành công**: Đã tạo S3 Bucket `weathercloud-analytics-hcm-20261210` tại Region `us-east-1` (`aws s3api create-bucket` không truyền `LocationConstraint`).
+- **Kiểm tra bảo mật sau khi cấu hình**:
+  - Block Public Access: `BlockPublicAcls=true`, `IgnorePublicAcls=true`, `BlockPublicPolicy=true`, `RestrictPublicBuckets=true`.
+  - Default Encryption: `SSE-S3` (`AES256`).
+  - Bucket Versioning: `Enabled`.
+  - Object Ownership: `BucketOwnerEnforced` (ACL disabled).
+- **Resource Tags đã xác minh**:
+  - `Project=WeatherCloud-Analytics`
+  - `Owner=student`
+  - `Environment=Learner-Lab`
+  - `Week=Week-01`
 
 ## 5. Đề xuất cấu hình nền tảng Tuần 1
 
