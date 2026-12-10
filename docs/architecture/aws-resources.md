@@ -3,7 +3,7 @@
 
 ### 1.1. Quy tắc đặt tên
 - Tiền tố chung: `weathercloud-` (viết thường, nối bằng dấu gạch ngang `-`; riêng Glue Database dùng dấu gạch dưới `weathercloud_db` theo chuẩn Hive/Athena).
-- S3 Bucket (tên toàn cục duy nhất): `weathercloud-analytics-<account-id>-us-east-1`.
+- S3 Bucket (tên toàn cục duy nhất, đã tạo thực tế Tuần 1): `weathercloud-analytics-hcm-20261210` (Region: `us-east-1`).
 
 ### 1.2. Resource Tags bắt buộc
 Mọi tài nguyên hỗ trợ tagging trong CloudFormation và script triển khai đều phải gắn đủ 2 tag sau để quản lý chi phí trên AWS Learner Lab:
@@ -24,7 +24,7 @@ Mọi tài nguyên hỗ trợ tagging trong CloudFormation và script triển kh
 
 | STT | Dịch vụ AWS | Tên tài nguyên dự kiến | Vai trò trong hệ thống |
 |---|---|---|---|
-| 1 | **Amazon S3** | `weathercloud-analytics-<account-id>-us-east-1` | Lưu trữ `raw/`, `processed/`, `quarantine/`, `athena-results/` và script Glue. |
+| 1 | **Amazon S3** | `weathercloud-analytics-hcm-20261210` *(Đã tạo)* | Lưu trữ `raw/`, `processed/`, `quarantine/`, `athena-results/` và script Glue. |
 | 2 | **AWS Secrets Manager** | `weathercloud/api-keys` | Lưu trữ an toàn `OPENWEATHER_API_KEY` và `VISUAL_CROSSING_API_KEY`. |
 | 3 | **AWS Lambda** | `weathercloud-thu-thap` | Gọi 3 API, lưu JSON thô vào S3 `raw/`. |
 | 4 | **AWS Lambda** | `weathercloud-kiem-tra-chuan-hoa` | Đọc `raw/`, chuẩn hóa, chạy Data Quality, ghi vào `processed/` hoặc `quarantine/`. |

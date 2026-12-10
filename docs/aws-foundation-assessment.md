@@ -43,10 +43,10 @@ Hệ thống đã có sẵn **Default VPC** hoạt động đầy đủ trên 6 
   - `0.0.0.0/0` -> `igw-066b6b348e5cf7834`
 - **Internet Gateway**: `igw-066b6b348e5cf7834` (đã gắn và ở trạng thái `available` với `vpc-0fcef5a32815d3a8f`).
 
-## 4. Kết quả kiểm tra Amazon S3
+## 4. Kết quả kiểm tra và khởi tạo Amazon S3 (Tuần 1)
 
-- **Lệnh**: `aws s3api list-buckets --query "Buckets[].Name" --output table --profile learnerlab --region us-east-1`
-- **Kết quả**: Hiện chưa có S3 Bucket nào trong tài khoản (`0` bucket).
+- **Kiểm tra trước khi tạo**: `aws s3api list-buckets` (`0` bucket hiện có); `head-bucket` xác nhận tên `weathercloud-analytics-hcm-20261210` khả dụng toàn cầu.
+- **Khởi tạo thành công**: Đã tạo S3 Bucket `weathercloud-analytics-hcm-20261210` tại Region `us-east-1` (`aws s3api create-bucket` không truyền `LocationConstraint`).
 
 ## 5. Đề xuất cấu hình nền tảng Tuần 1
 
