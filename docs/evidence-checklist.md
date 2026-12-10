@@ -1,16 +1,14 @@
-# Checklist Ảnh Minh chứng Tuần 1 — WeatherCloud Analytics
+# Danh sách Minh chứng Thực hiện — Tuần 1 (AWS Foundation)
 
-> Lưu ảnh thực tế vào thư mục `evidence/week-01/` (được `.gitignore` loại trừ khỏi repository công khai). Không chụp API Key hoặc AWS credentials.
+Lưu trữ cục bộ tại `evidence/week-01/` (đã chặn bởi `.gitignore`, không đưa lên GitHub Public).
 
-## Danh sách 10 ảnh minh chứng cần thu thập
-
-- [ ] 1. **AWS Learner Lab đang hoạt động** (trạng thái `Lab` màu xanh).
-- [ ] 2. **AWS Region** (`us-east-1` / N. Virginia trên góc phải AWS Console).
-- [ ] 3. **AWS Account Identity** (kết quả `aws sts get-caller-identity`, chỉ dùng nộp giảng viên).
-- [ ] 4. **IAM `LabRole`** (trang Role `LabRole` trên IAM Console hoặc kết quả `get-role`).
-- [ ] 5. **Danh sách VPC** (Default VPC `vpc-0fcef5a32815d3a8f` trên VPC Console).
-- [ ] 6. **Subnets** (6 subnet mặc định của Default VPC trên VPC Console).
-- [ ] 7. **S3 Bucket đã tạo** (`weathercloud-analytics-hcm-20261210` tại `us-east-1`).
-- [ ] 8. **Block Public Access** (4 tùy chọn `On` trong tab `Permissions` của Bucket).
-- [ ] 9. **Default Encryption & Versioning** (`SSE-S3 (AES256)` và `Bucket Versioning: Enabled` trong tab `Properties`).
-- [ ] 10. **Resource Tags** (đủ 4 tags `Project`, `Owner`, `Environment`, `Week` trong tab `Properties -> Tags`).
+| STT | Hạng mục minh chứng | Tên file | Nội dung xác minh | Trạng thái |
+|---|---|---|---|---|
+| 01 | AWS Learner Lab | `learner-lab.png` | Môi trường Lab khởi động thành công (Ready) | Hoàn thành |
+| 02 | IAM LabRole | `lab-role.png` | Xác nhận sử dụng `LabRole` có sẵn, không tạo IAM mới | Hoàn thành |
+| 03 | Default VPC & Subnets | `vpc-subnets.png` | Tái sử dụng Default VPC (`172.31.0.0/16`) tại `us-east-1` | Hoàn thành |
+| 04 | Khởi tạo S3 Bucket | `s3-bucket.png` | Bucket `weathercloud-analytics-hcm-20261210` tại `us-east-1`, 0 objects | Hoàn thành |
+| 05 | Block Public Access | `block-public-access.png` | Bật chặn truy cập công khai toàn bộ (4/4 tùy chọn) | Hoàn thành |
+| 06 | Default Encryption | `encryption.png` | Mã hóa mặc định phía máy chủ SSE-S3 (AES256) | Hoàn thành |
+| 07 | Bucket Versioning | `versioning.png` | Trạng thái Versioning: Enabled | Hoàn thành |
+| 08 | Resource Tags | `resource-tags.png` | Đủ 4 tags (`Project`, `Owner`, `Environment`, `Week`) | Hoàn thành |
