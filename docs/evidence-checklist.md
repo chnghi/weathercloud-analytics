@@ -1,14 +1,15 @@
 # Danh sách Minh chứng Thực hiện — Tuần 1 (AWS Foundation)
 
-Lưu trữ cục bộ tại `evidence/week-01/` (đã chặn bởi `.gitignore`, không đưa lên GitHub Public).
+- **Ảnh gốc cục bộ**: `evidence/week-01/*.png` (được `.gitignore` loại trừ khỏi Git).
+- **Ảnh công khai đã kiểm tra an toàn**: `evidence/week-01/github-public/*.png` (đã xác nhận không chứa Access Key, Secret Key, Session Token hay API Key).
 
-| STT | Hạng mục minh chứng | Tên file | Nội dung xác minh | Trạng thái |
-|---|---|---|---|---|
-| 01 | AWS Learner Lab | `learner-lab.png` | Môi trường Lab khởi động thành công (Ready) | Hoàn thành |
-| 02 | IAM LabRole | `lab-role.png` | Xác nhận sử dụng `LabRole` có sẵn, không tạo IAM mới | Hoàn thành |
-| 03 | Default VPC & Subnets | `vpc-subnets.png` | Tái sử dụng Default VPC (`172.31.0.0/16`) tại `us-east-1` | Hoàn thành |
-| 04 | Khởi tạo S3 Bucket | `s3-bucket.png` | Bucket `weathercloud-analytics-hcm-20261210` tại `us-east-1`, 0 objects | Hoàn thành |
-| 05 | Block Public Access | `block-public-access.png` | Bật chặn truy cập công khai toàn bộ (4/4 tùy chọn) | Hoàn thành |
-| 06 | Default Encryption | `encryption.png` | Mã hóa mặc định phía máy chủ SSE-S3 (AES256) | Hoàn thành |
-| 07 | Bucket Versioning | `versioning.png` | Trạng thái Versioning: Enabled | Hoàn thành |
-| 08 | Resource Tags | `resource-tags.png` | Đủ 4 tags (`Project`, `Owner`, `Environment`, `Week`) | Hoàn thành |
+| STT | Hạng mục minh chứng | Tên file | Nội dung xác minh | Ảnh công khai | Trạng thái |
+|---|---|---|---|---|---|
+| 01 | AWS Learner Lab | `learner-lab.png` | Môi trường Lab khởi động thành công (đèn xanh, `Used $0 of $50`) | [learner-lab.png](../evidence/week-01/github-public/learner-lab.png) | Hoàn thành |
+| 02 | IAM `LabRole` | `lab-role.png` | Xác nhận sử dụng `LabRole` & `LabInstanceProfile` có sẵn | [lab-role.png](../evidence/week-01/github-public/lab-role.png) | Hoàn thành |
+| 03 | Default VPC & Subnets | `vpc-subnets.png` | Default VPC `vpc-0fcef5a32815d3a8f` (`Available`) tại `us-east-1` | [vpc-subnets.png](../evidence/week-01/github-public/vpc-subnets.png) | Hoàn thành |
+| 04 | Khởi tạo S3 Bucket | `s3-bucket.png` | Bucket `weathercloud-analytics-hcm-20261210` tại `us-east-1`, `Objects (0)` | [s3-bucket.png](../evidence/week-01/github-public/s3-bucket.png) | Hoàn thành |
+| 05 | Block Public Access | `block-public-access.png` | Bật chặn truy cập công khai toàn bộ (4/4 tùy chọn `On`) | [block-public-access.png](../evidence/week-01/github-public/block-public-access.png) | Hoàn thành |
+| 06 | Default Encryption | `encryption.png` | Mã hóa mặc định `SSE-S3` (`AES256`) | [encryption.png](../evidence/week-01/github-public/encryption.png) | Hoàn thành |
+| 07 | Bucket Versioning | `versioning.png` | Trạng thái `Bucket Versioning: Enabled` | [versioning.png](../evidence/week-01/github-public/versioning.png) | Hoàn thành |
+| 08 | Resource Tags | `resource-tags.png` | Đủ 4 tags (`Project`, `Owner`, `Environment`, `Week`) | [resource-tags.png](../evidence/week-01/github-public/resource-tags.png) | Hoàn thành |
