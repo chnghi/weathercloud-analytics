@@ -1,58 +1,62 @@
-\# Báo cáo Tiến độ Tuần 1 — WeatherCloud Analytics
+# Báo cáo Tiến độ Tuần 1 — WeatherCloud Analytics
 
+- **Thời gian**: 04/12/2026 – 11/12/2026
+- **Giai đoạn**: Tuần 1 — Nghiên cứu, Thiết kế Kiến trúc & Hạ tầng Nền tảng (AWS Foundation)
+- **Repository**: https://github.com/chnghi/weathercloud-analytics (nhánh `develop`)
 
+---
 
-\* \*\*Thời gian:\*\* 04/12/2026 – 11/12/2026
+## 1. Bảng tổng hợp công việc Tuần 1
 
-\* \*\*Giai đoạn:\*\* Tuần 1 — Nghiên cứu, Thiết kế Kiến trúc \& Hạ tầng Nền tảng (AWS Foundation)
+| Hạng mục | Nội dung thực hiện | Tài liệu / Tài nguyên liên quan | Trạng thái |
+|---|---|---|---|
+| Nghiên cứu & Thiết kế kiến trúc | Chốt kiến trúc Serverless 6 phân hệ, chọn 3 nguồn API (`Open-Meteo`, `OpenWeather`, `Visual Crossing`) | [architecture.md](../architecture/architecture.md) | Hoàn thành |
+| Thiết kế Data Schema & S3 Partition | Chuẩn hóa UTC, giữ `null`, tách thang AQI, phân vùng `raw/`, `processed/`, `quarantine/`, `athena-results/` | [data-schema.md](../architecture/data-schema.md) | Hoàn thành |
+| Thiết kế tài nguyên AWS | Quy tắc đặt tên, Resource Tags, phân tích S3 Lifecycle 90 ngày (128 KB) và Glue `G.1X` Flex | [aws-resources.md](../architecture/aws-resources.md) | Hoàn thành |
+| Kiểm tra AWS Foundation | Xác thực STS (`learnerlab`), xác nhận `LabRole`, `LabInstanceProfile` và Default VPC (`us-east-1`) | [aws-foundation-assessment.md](../aws-foundation-assessment.md) | Hoàn thành |
+| Tạo & bảo mật S3 Bucket | Tạo `weathercloud-analytics-hcm-20261210`, bật Block Public Access (4/4), SSE-S3, Versioning, `BucketOwnerEnforced` và 4 Tags | `weathercloud-analytics-hcm-20261210` | Hoàn thành |
+| Chuẩn bị mã nguồn Tuần 2–4 | Lưu trữ sẵn bộ adapter 3 API, Data Quality, Backfill, Dashboard trên nhánh dự phòng (chưa triển khai AWS) | Nhánh `backup/prepared-code` | Đã chuẩn bị cục bộ |
 
-\* \*\*Repository GitHub:\*\* https://github.com/chnghi/weathercloud-analytics (nhánh `develop`)
+---
 
+## 2. Kết quả triển khai thực tế trên AWS (Tuần 1)
 
+- **IAM**: Xác minh `LabRole` và `LabInstanceProfile` khả dụng; không tạo IAM User/Role mới.
+- **VPC**: Tái sử dụng Default VPC `vpc-0fcef5a32815d3a8f` (`172.31.0.0/16`) cùng 6 Subnets mặc định, Route Table `rtb-0021d09241827c5ea` và Internet Gateway `igw-066b6b348e5cf7834`.
+- **Amazon S3**: Bucket `weathercloud-analytics-hcm-20261210` tại `us-east-1` hoạt động an toàn với 4/4 Block Public Access, mã hóa `SSE-S3` (`AES256`), Versioning `Enabled`, Object Ownership `BucketOwnerEnforced` và đủ 4 Resource Tags (`Project=WeatherCloud-Analytics`, `Owner=student`, `Environment=Learner-Lab`, `Week=Week-01`).
 
-\## 1. Công việc đã hoàn thành trong Tuần 1
+---
 
-1\. \*\*Nghiên cứu \& Thiết kế kiến trúc:\*\*
+## 3. Bảng đối chiếu yêu cầu Tuần 1
 
-&#x20;  \* Chốt kiến trúc Serverless Data Pipeline trên AWS gồm 6 phân hệ (Ingestion, Data Quality, Storage \& Analytics, Orchestration, Monitoring \& Alerting, Visualization).
+| Yêu cầu Tuần 1 | Kết quả đạt được | Minh chứng trực tiếp |
+|---|---|---|
+| AWS Learner Lab hoạt động & đúng Region `us-east-1` | Lab Ready, Region `us-east-1` | [learner-lab.png](../../evidence/week-01/github-public/learner-lab.png) |
+| Kiểm tra IAM `LabRole` | Xác nhận `LabRole` khả dụng | [lab-role.png](../../evidence/week-01/github-public/lab-role.png) |
+| Kiểm tra VPC & Subnets | Default VPC & 6 Subnets `available` | [vpc-subnets.png](../../evidence/week-01/github-public/vpc-subnets.png) |
+| Tạo S3 Bucket riêng tại `us-east-1` | `weathercloud-analytics-hcm-20261210` | [s3-bucket.png](../../evidence/week-01/github-public/s3-bucket.png) |
+| Bật Block Public Access | 4/4 tùy chọn `On` | [block-public-access.png](../../evidence/week-01/github-public/block-public-access.png) |
+| Bật Default Encryption & Versioning | `SSE-S3 (AES256)` & `Enabled` | [encryption.png](../../evidence/week-01/github-public/encryption.png), [versioning.png](../../evidence/week-01/github-public/versioning.png) |
+| Gắn đủ 4 Resource Tags | `Project`, `Owner`, `Environment`, `Week` | [resource-tags.png](../../evidence/week-01/github-public/resource-tags.png) |
 
-&#x20;  \* Lựa chọn 3 nguồn dữ liệu công khai: \*\*Open-Meteo\*\* (thời tiết), \*\*OpenWeather\*\* (chất lượng không khí/AQI) và \*\*Visual Crossing\*\* (thời tiết đối chiếu).
+---
 
-&#x20;  \* Thiết kế Data Schema chuẩn hóa theo múi giờ UTC, tách biệt thang đo AQI và quy hoạch phân vùng S3 (`raw/`, `processed/`, `quarantine/`, `athena-results/`).
+## 4. Lịch sử Commit Tuần 1 (nhánh `develop`)
 
-2\. \*\*Thiết lập môi trường \& Quản lý mã nguồn:\*\*
+- `62874f3` — `docs(week1):tai lieu kien truc`
+- `1f75c89` — `docs(week1): danh gia AWS foundation`
+- `7b4f3a3` — `infra(week1): tao S3 bucket`
+- `4416402` — `infra(week1): cau hinh bao mat va resource tags`
+- `1d76212` — `docs(week1): hoan thien bao cao, nhat ky, khai bao AI va minh chung tuan 1`
+- `f7243ba` — `docs(week1): bo sung minh chung AWS`
+- `31d9d5a` — `docs(week1): hoan thien README va muc luc repository`
 
-&#x20;  \* Khởi tạo cấu trúc dự án chuẩn trên Python 3.11.9, cài đặt AWS CLI v2.
+---
 
-&#x20;  \* Thiết lập quy trình Git nhánh `develop`, commit và push theo từng mốc công việc riêng biệt.
+## 5. Khai báo sử dụng AI & Kế hoạch Tuần 2
 
-3\. \*\*Triển khai Hạ tầng Nền tảng AWS (Learner Lab - `us-east-1`):\*\*
-
-&#x20;  \* Xác minh định danh AWS STS và quyền sử dụng `LabRole` / `LabInstanceProfile` có sẵn (không tạo IAM User/Role mới).
-
-&#x20;  \* Kiểm tra và tái sử dụng Default VPC (`vpc-0fcef5a32815d3a8f`, CIDR `172.31.0.0/16`) cùng 6 Subnets mặc định để tối ưu chi phí.
-
-&#x20;  \* Khởi tạo S3 Bucket `weathercloud-analytics-hcm-20261210` với đầy đủ cấu hình bảo mật: Block Public Access (4/4), Default Encryption SSE-S3 (AES256), Bucket Versioning (Enabled), Object Ownership (`BucketOwnerEnforced`) và gắn đủ 4 Resource Tags (`Project`, `Owner`, `Environment`, `Week`).
-
-4\. \*\*Chuẩn bị kỹ thuật trước cho Tuần 2–3 (Mức mã nguồn cục bộ):\*\*
-
-&#x20;  \* Đã xây dựng sẵn bộ adapter kết nối 3 API, module kiểm tra chất lượng dữ liệu và kịch bản kiểm thử cục bộ trên nhánh lưu trữ `backup/prepared-code` (chưa triển khai lên AWS thật, sẽ tích hợp và kiểm chứng lần lượt trong Tuần 2–3).
-
-
-
-\## 2. Minh chứng \& Khai báo AI
-
-\* Đã thu thập đầy đủ \*\*8 ảnh minh chứng thực tế\*\* trên AWS Console tại `evidence/week-01/` (chi tiết trong `docs/evidence-checklist.md`).
-
-\* Khai báo chi tiết việc sử dụng công cụ AI (ChatGPT và Antigravity) tại `docs/ai-usage.md`.
-
-
-
-\## 3. Kế hoạch Tuần 2 (11/12/2026 – 18/12/2026)
-
-\* Đưa mã nguồn thu thập dữ liệu 3 API, Data Quality và Historical Backfill 30 ngày vào nhánh `develop`.
-
-\* Triển khai các hàm AWS Lambda, cấu hình Secrets Manager lưu API Key và kiểm thử luồng ghi dữ liệu thực tế lên S3 Bucket `weathercloud-analytics-hcm-20261210`.
-
-\* Thiết lập AWS Glue Data Catalog và truy vấn phân tích trên Amazon Athena.
-
+- **Khai báo AI**: Xem chi tiết tại [ai-usage.md](../ai-usage.md).
+- **Kế hoạch Tuần 2 (11/12/2026 – 18/12/2026)**:
+  - Đưa mã nguồn thu thập 3 API, Data Quality và Historical Backfill 30 ngày vào nhánh `develop`.
+  - Triển khai AWS Lambda, Secrets Manager lưu API Key và kiểm thử ghi dữ liệu lên `weathercloud-analytics-hcm-20261210`.
+  - Thiết lập AWS Glue Data Catalog và truy vấn phân tích trên Amazon Athena.
