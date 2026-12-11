@@ -38,3 +38,7 @@ evidence/**/*.png
 evidence/**/*.jpg
 evidence/**/*.jpeg
 evidence/**/*.webp
+
+# Cong khai anh minh chung da kiem tra
+!evidence/week-01/github-public/
+!evidence/week-01/github-public/*.png
