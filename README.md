@@ -147,6 +147,10 @@ Chi tiết xem [docs/aws-foundation-assessment.md](docs/aws-foundation-assessmen
 | `4416402` | `infra(week1): cau hinh bao mat va resource tags` |
 | `1d76212` | `docs(week1): hoan thien bao cao, nhat ky, khai bao AI va minh chung tuan 1` |
 | `f7243ba` | `docs(week1): bo sung minh chung AWS` |
+| `4d10369` | `docs(week1): hoan thien README va muc luc repository` |
+| `e7a8351` | `docs(week1): hoan thien bao cao va nhat ky tuan 1` |
+| `e68abeb` | `docs(week1): hoan thien danh muc minh chung AWS` |
+| `9bf079b` | `docs(week1): che email ca nhan tren anh minh chung cong khai` |
 
 ## 17. Kế hoạch bốn tuần
 

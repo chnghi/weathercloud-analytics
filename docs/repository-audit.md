@@ -7,7 +7,7 @@
 
 - `README.md`: Viết lại đầy đủ 20 mục, sơ đồ Mermaid, bảng kế hoạch 4 tuần và liên kết tài liệu.
 - `docs/README.md`: Tạo mới trang mục lục điều hướng tài liệu.
-- `docs/weekly-reports/week-01.md`: Chuẩn hóa định dạng Markdown, bổ sung bảng tổng hợp, bảng đối chiếu yêu cầu, lịch sử commit, link ảnh minh chứng và kế hoạch Tuần 2.
+- `docs/weekly-reports/week-01.md`: Chuẩn hóa định dạng Markdown, bổ sung sơ đồ Mermaid dự kiến toàn hệ thống, link ảnh minh chứng theo từng mục AWS, bảng vấn đề phát sinh (bao gồm sự cố nộp nhầm ZIP và xử lý ảnh), bảng nghiệm thu Tuần 1, lịch sử commit phân tách đã push/local và kế hoạch Tuần 2.
 - `docs/worklogs/week-01.md`: Khôi phục định dạng bảng Markdown chuẩn, giữ nguyên toàn bộ giờ làm việc thực tế của sinh viên (`8 giờ 20 phút`).
 - `docs/ai-usage.md`: Chuẩn hóa bảng khai báo ChatGPT (`GPT-6.2 Thinking`) và Antigravity (`Gemini 4 Hydrogen Medium`).
 - `docs/evidence-checklist.md`: Đồng bộ danh sách 8 ảnh minh chứng Tuần 1 kèm đường dẫn trực tiếp tới `evidence/week-01/github-public/*.png`.
