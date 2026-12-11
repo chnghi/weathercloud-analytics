@@ -140,20 +140,26 @@ flowchart TB
 
 ## 5. Lịch sử Git trên nhánh `develop`
 
-### Đã push lên `origin/develop`
-- `62874f3` — `docs(week1):tai lieu kien truc`
-- `1f75c89` — `docs(week1): danh gia AWS foundation`
-- `7b4f3a3` — `infra(week1): tao S3 bucket`
-- `4416402` — `infra(week1): cau hinh bao mat va resource tags`
-- `1d76212` — `docs(week1): hoan thien bao cao, nhat ky, khai bao AI va minh chung tuan 1`
-- `f7243ba` — `docs(week1): bo sung minh chung AWS`
-- `4d10369` — `docs(week1): hoan thien README va muc luc repository`
-- `e7a8351` — `docs(week1): hoan thien bao cao va nhat ky tuan 1`
-- `e68abeb` — `docs(week1): hoan thien danh muc minh chung AWS`
-- `9bf079b` — `docs(week1): che email ca nhan tren anh minh chung cong khai`
+| STT | Commit ID | Thời gian commit (UTC+7) | Thời gian push đã xác minh | Nội dung công việc |
+|---|---|---|---|---|
+| 1 | [`62874f3`](https://github.com/chnghi/weathercloud-analytics/commit/62874f3) | 10/12/2026 10:00:49 | Chưa xác minh | Tài liệu kiến trúc |
+| 2 | [`1f75c89`](https://github.com/chnghi/weathercloud-analytics/commit/1f75c89) | 10/12/2026 14:51:00 | Chưa xác minh | Đánh giá AWS Foundation |
+| 3 | [`7b4f3a3`](https://github.com/chnghi/weathercloud-analytics/commit/7b4f3a3) | 10/12/2026 15:10:23 | 10/12/2026 15:14:33 | Tạo S3 Bucket |
+| 4 | [`4416402`](https://github.com/chnghi/weathercloud-analytics/commit/4416402) | 10/12/2026 15:11:36 | Chưa xác minh | Cấu hình bảo mật và Resource Tags |
+| 5 | [`1d76212`](https://github.com/chnghi/weathercloud-analytics/commit/1d76212) | 10/12/2026 16:39:09 | 10/12/2026 16:39:19 | Hoàn thiện báo cáo, nhật ký, khai báo AI và minh chứng |
+| 6 | [`f7243ba`](https://github.com/chnghi/weathercloud-analytics/commit/f7243ba) | 11/12/2026 09:35:48 | Chưa xác minh | Bổ sung minh chứng AWS |
+| 7 | [`4d10369`](https://github.com/chnghi/weathercloud-analytics/commit/4d10369) | 11/12/2026 13:28:51 | Chưa xác minh | Hoàn thiện README và mục lục |
+| 8 | [`e7a8351`](https://github.com/chnghi/weathercloud-analytics/commit/e7a8351) | 11/12/2026 13:28:51 | Chưa xác minh | Hoàn thiện báo cáo và nhật ký |
+| 9 | [`e68abeb`](https://github.com/chnghi/weathercloud-analytics/commit/e68abeb) | 11/12/2026 13:28:51 | Chưa xác minh | Hoàn thiện danh mục minh chứng |
+| 10 | [`9bf079b`](https://github.com/chnghi/weathercloud-analytics/commit/9bf079b) | 11/12/2026 13:28:52 | 11/12/2026 13:53:53 | Che email cá nhân trên ảnh minh chứng |
+| 11 | [`0cc941f`](https://github.com/chnghi/weathercloud-analytics/commit/0cc941f) | 11/12/2026 14:34:08 | Chưa xác minh | Rà soát và hoàn thiện báo cáo nộp bài |
 
-### Commit local mới (chờ kiểm tra và push)
-- `docs(week1): ra soat va hoan thien bao cao nop bai` — Cập nhật sơ đồ Mermaid, liên kết minh chứng theo từng mục, bảng vấn đề phát sinh, bảng nghiệm thu và đồng bộ tài liệu Tuần 1.
+- Xem lịch sử commit đầy đủ trên GitHub: [commits/develop](https://github.com/chnghi/weathercloud-analytics/commits/develop)
+- **Ghi chú**:
+  - Thời gian trình bày theo giờ Việt Nam (`UTC+7`).
+  - Thời gian commit và thời gian push là hai thông tin khác nhau; thời gian commit không đại diện cho thời lượng làm việc thực tế của sinh viên.
+  - Dữ liệu GitHub Events API hiện chỉ xác minh được 3 mốc push (`7b4f3a3`, `1d76212`, `9bf079b`).
+  - Bảng lịch sử được chốt đến commit `0cc941f`.
 
 ---
 
