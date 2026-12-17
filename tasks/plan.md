@@ -17,7 +17,7 @@ Thời lượng: 8 giờ
 ## Tuần 2 - Xây dựng chức năng chính
 
 Thời gian: 11/12 - 18/12/2026
-Thời lượng dự kiến: 10 giờ
+Thời lượng dự kiến: 9 giờ
 
 - Viết code thu thập dữ liệu.
 - Thu thập dữ liệu lịch sử 30 ngày.
