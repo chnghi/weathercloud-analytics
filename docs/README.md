@@ -17,13 +17,16 @@ Trang điều hướng tổng hợp toàn bộ tài liệu của dự án trên 
 
 - [week-01.md](weekly-reports/week-01.md): Báo cáo tiến độ Tuần 1 (kết quả thực tế, bảng đối chiếu yêu cầu, lịch sử commit và kế hoạch Tuần 2).
 
-## 4. Worklogs (Nhật ký công việc)
+## 4. Worklogs & Phân công (Nhật ký & Tiến độ)
 
-- [week-01.md](worklogs/week-01.md): Nhật ký phân bổ thời gian làm việc thực tế của sinh viên trong Tuần 1.
+- [worklogs/week-01.md](worklogs/week-01.md): Nhật ký phân bổ thời gian làm việc thực tế của sinh viên trong Tuần 1 (`8 giờ 20 phút`).
+- [worklogs/week-02.md](worklogs/week-02.md): Nhật ký phân bổ thời gian làm việc thực tế của sinh viên trong Tuần 2 (`13 giờ 57 phút`).
+- [tasks/todo.md](../tasks/todo.md): Bảng phân công công việc và checklist tiến độ Tuần 1–2.
 
 ## 5. Evidence (Minh chứng)
 
 - [evidence-checklist.md](evidence-checklist.md): Danh sách 8 ảnh minh chứng AWS Console Tuần 1 kèm đường dẫn trực tiếp tới `evidence/week-01/github-public/`.
+- [`evidence/week-02/github-public/`](../evidence/week-02/github-public/): Thư mục `6` ảnh minh chứng AWS Console Tuần 2 (`01-lambda-functions.png` → `06-cloudwatch-logs.png`).
 
 ## 6. Testing & Deployment (Kiểm thử & Triển khai)
 

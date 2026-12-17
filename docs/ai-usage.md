@@ -15,3 +15,34 @@
 
 - Toàn bộ cấu hình hạ tầng AWS (`LabRole`, Default VPC, S3 Bucket, Encryption, Versioning, Tags) và lịch sử commit trên GitHub đều được sinh viên trực tiếp kiểm tra, hiểu rõ cơ chế hoạt động để phục vụ vấn đáp.
 - Không sử dụng AI để tạo dữ liệu giả hoặc ảnh minh chứng giả.
+
+---
+
+# Khai báo Sử dụng Công cụ AI — Tuần 2
+
+- **Giai đoạn**: Tuần 2 (`11/12/2026 – 18/12/2026`)
+
+## 1. Bảng khai báo AI
+
+| Công cụ AI | Phiên bản/Model | Mục đích sử dụng | Nội dung AI hỗ trợ | Công việc do sinh viên thực hiện |
+|---|---|---|---|---|
+| **ChatGPT** | GPT-6.2 Sol | Tham khảo kiến thức và giải pháp kỹ thuật | Gợi ý phương án triển khai, hướng dẫn xử lý lỗi và khung nội dung báo cáo | Đối chiếu yêu cầu đề tài, lựa chọn giải pháp phù hợp với AWS Learner Lab, kiểm tra kết quả và hoàn thiện báo cáo |
+| **Antigravity** | Gemini 4 Hydrogen Medium | Hỗ trợ kiểm thử và tài liệu kỹ thuật | Kịch bản kiểm thử và tài liệu kỹ thuật theo yêu cầu | Lập trình, điều phối các phiên triển khai, rà soát, thu thập minh chứng và cập nhật GitHub |
+
+## 2. Khai báo chi tiết
+
+**ChatGPT — GPT-6.2 Sol**
+- **Prompt**: Tham khảo giải pháp triển khai hệ thống thu thập và phân tích dữ liệu trên AWS, hướng dẫn xử lý các vấn đề kỹ thuật trong Tuần 2.
+- **AI tạo ra**: Gợi ý phương án triển khai, hướng dẫn xử lý lỗi và khung nội dung báo cáo.
+- **Sinh viên đã sửa**: Đối chiếu với yêu cầu đề tài, lựa chọn giải pháp phù hợp với AWS Learner Lab, kiểm tra kết quả và hoàn thiện nội dung báo cáo.
+
+**Antigravity — Gemini 4 Hydrogen Medium**
+- **Prompt**: Hỗ trợ kiểm thử các chức năng thuộc phạm vi Tuần 2 của WeatherCloud Analytics.
+- **AI tạo ra**: Kịch bản kiểm thử và tài liệu kỹ thuật theo yêu cầu.
+- **Sinh viên đã sửa**: Lập trình, điều phối các phiên triển khai, rà soát, thu thập minh chứng và cập nhật GitHub.
+
+## 3. Cam kết học thuật (Tuần 2)
+
+- Sinh viên giữ vai trò chủ trì, quyết định phương án triển khai và chịu trách nhiệm về kết quả đề tài.
+- Các kết quả do AI hỗ trợ được sinh viên kiểm tra và nghiệm thu trước khi sử dụng.
+- Không sử dụng AI để tạo dữ liệu, kết quả kiểm thử hoặc hình ảnh minh chứng giả.

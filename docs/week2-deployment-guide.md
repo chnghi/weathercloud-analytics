@@ -91,5 +91,5 @@ Tài liệu hướng dẫn từng bước cấu hình môi trường, triển kh
 2. [x] **Secrets Manager** (`02-secrets-manager.png`): Secret `weathercloud/api-keys` và 4 Resource Tags *(không mở `Retrieve secret value`)*.
 3. [x] **Amazon S3 Data Lake** (`03-s3-datalake.png`): Các thư mục `raw/`, `processed/`, `quarantine/`, `curated/` trong Bucket `weathercloud-analytics-hcm-20261210`.
 4. [x] **AWS Glue** (`04-glue-etl-job.png`): Lịch sử chạy Job `weathercloud-etl-tong-hop` trạng thái `Succeeded` (`2 m 25 s`, `2 DPUs`, `G.1X`, `Glue 4.0`, `Flex`).
-5. [x] **Amazon Athena** (`05a-athena-repair-partitions.png`): Kết quả truy vấn trên `weathercloud-workgroup` (`weathercloud_db.thoi_tiet_curated`) hiển thị số bản ghi (`721`/`721`) và `Data scanned: 31.54 KB`.
+5. [x] **Amazon Athena** (`05-athena-queries.png`): Kết quả truy vấn phân tích trên `weathercloud-workgroup` (`weathercloud_db.thoi_tiet_curated`) hiển thị `Completed`, `open_meteo` (`721`), `visual_crossing` (`721`), `Data scanned: 31.54 KB`, `Run time: 1.003 sec`.
 6. [x] **CloudWatch Logs** (`06-cloudwatch-logs.png`): Danh sách 4 Log Groups của dự án với `Retention = 2 weeks` (`14` ngày).

@@ -142,7 +142,7 @@ Hướng dẫn triển khai chi tiết CloudFormation, đóng gói Lambda, chạ
 ## 15. Danh sách minh chứng
 
 - **Tuần 1**: Đầy đủ 8 ảnh minh chứng AWS Console tại `evidence/week-01/github-public/` ([docs/evidence-checklist.md](docs/evidence-checklist.md)).
-- **Tuần 2**: Đã hoàn thành minh chứng kỹ thuật qua 5 báo cáo AWS CLI/Logs/Athena trong `docs/week2-*.md` và `6` ảnh AWS Console tại `evidence/week-02/github-public/`: `01-lambda-functions.png`, `02-secrets-manager.png`, `03-s3-datalake.png`, `04-glue-etl-job.png`, `05a-athena-repair-partitions.png`, `06-cloudwatch-logs.png` (chi tiết tại [docs/week2-deployment-guide.md](docs/week2-deployment-guide.md#6-checklist-ảnh-minh-chứng-aws-console-tuần-2)).
+- **Tuần 2**: Đã hoàn thành minh chứng kỹ thuật qua 5 báo cáo AWS CLI/Logs/Athena trong `docs/week2-*.md` và `6` ảnh AWS Console tại `evidence/week-02/github-public/`: `01-lambda-functions.png`, `02-secrets-manager.png`, `03-s3-datalake.png`, `04-glue-etl-job.png`, `05-athena-queries.png`, `06-cloudwatch-logs.png` (chi tiết tại [docs/week2-deployment-guide.md](docs/week2-deployment-guide.md#6-checklist-ảnh-minh-chứng-aws-console-tuần-2)).
 
 ## 16. Lịch sử phát triển GitHub
 
@@ -160,7 +160,28 @@ Hướng dẫn triển khai chi tiết CloudFormation, đóng gói Lambda, chạ
 | 10 | [`9bf079b`](https://github.com/chnghi/weathercloud-analytics/commit/9bf079b) | 11/12/2026 13:28:52 | 11/12/2026 13:53:53 | Che email cá nhân trên ảnh minh chứng |
 | 11 | [`0cc941f`](https://github.com/chnghi/weathercloud-analytics/commit/0cc941f) | 11/12/2026 14:34:08 | Chưa xác minh | Rà soát và hoàn thiện báo cáo nộp bài |
 
+### Tuần 2 (`11/12/2026 – 18/12/2026`, `15` commit)
+
+| STT | Commit ID | Thời gian commit (`UTC+7`) | Nội dung |
+|---:|---|---|---|
+| 1 | [`769f493`](https://github.com/chnghi/weathercloud-analytics/commit/769f493) | 17/12/2026 09:31:01 | `docs: cap nhat checklist va pham vi tuan 2` |
+| 2 | [`85b2bbe`](https://github.com/chnghi/weathercloud-analytics/commit/85b2bbe) | 17/12/2026 09:43:07 | `feat: bo sung pipeline thu thap va chuan hoa du lieu` |
+| 3 | [`822050f`](https://github.com/chnghi/weathercloud-analytics/commit/822050f) | 17/12/2026 09:43:50 | `test: kiem thu du lieu lich su va data quality` |
+| 4 | [`050bc24`](https://github.com/chnghi/weathercloud-analytics/commit/050bc24) | 17/12/2026 09:47:46 | `feat: chuan bi goi Lambda va ha tang AWS tuan 2` |
+| 5 | [`593f014`](https://github.com/chnghi/weathercloud-analytics/commit/593f014) | 17/12/2026 10:04:25 | `docs: ghi nhan cau hinh IAM S3 va Secrets Manager` |
+| 6 | [`c21d739`](https://github.com/chnghi/weathercloud-analytics/commit/c21d739) | 17/12/2026 10:08:00 | `docs(week2): hoan thien bao cao trien khai Lambda S3 Glue va Athena` |
+| 7 | [`200ec5b`](https://github.com/chnghi/weathercloud-analytics/commit/200ec5b) | 17/12/2026 14:20:36 | `test: kiem thu van hanh Lambda va idempotency tren AWS` |
+| 8 | [`d3b716f`](https://github.com/chnghi/weathercloud-analytics/commit/d3b716f) | 17/12/2026 14:36:23 | `test: xac minh chat luong du lieu S3 va historical backfill` |
+| 9 | [`07c369d`](https://github.com/chnghi/weathercloud-analytics/commit/07c369d) | 17/12/2026 14:42:29 | `docs(week2): go ban nhap worklog tuan 2 khoi develop` |
+| 10 | [`597220f`](https://github.com/chnghi/weathercloud-analytics/commit/597220f) | 17/12/2026 14:54:45 | `test: nghiem thu Glue ETL va truy van Athena` |
+| 11 | [`a598808`](https://github.com/chnghi/weathercloud-analytics/commit/a598808) | 17/12/2026 17:32:20 | `docs: ra soat bao mat IAM va chi phi AWS` |
+| 12 | [`2356c9d`](https://github.com/chnghi/weathercloud-analytics/commit/2356c9d) | 17/12/2026 17:53:14 | `docs: tong hop kiem thu va minh chung ky thuat tuan 2` |
+| 13 | [`5168b63`](https://github.com/chnghi/weathercloud-analytics/commit/5168b63) | 17/12/2026 18:17:29 | `docs: hoan thien huong dan trien khai va su dung tuan 2` |
+| 14 | [`be8fabd`](https://github.com/chnghi/weathercloud-analytics/commit/be8fabd) | 17/12/2026 18:36:12 | `docs: tong ket nghiem thu va ban giao tuan 2` |
+| 15 | [`d2309ea`](https://github.com/chnghi/weathercloud-analytics/commit/d2309ea) | 17/12/2026 23:33:49 | `docs: bo sung anh minh chung AWS tuan 2` |
+
 - Xem lịch sử commit đầy đủ trên GitHub: [commits/develop](https://github.com/chnghi/weathercloud-analytics/commits/develop)
+- Báo cáo tổng kết Tuần 2: [docs/week2-final-report.md](docs/week2-final-report.md) | Nhật ký Tuần 2: [docs/worklogs/week-02.md](docs/worklogs/week-02.md) | Phân công: [tasks/todo.md](tasks/todo.md)
 - **Ghi chú**:
   - Thời gian trình bày theo giờ Việt Nam (`UTC+7`).
   - Thời gian commit và thời gian push là hai thông tin khác nhau; thời gian commit không đại diện cho thời lượng làm việc thực tế của sinh viên.

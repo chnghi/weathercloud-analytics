@@ -1,9 +1,12 @@
 # Báo cáo Tổng kết, Nghiệm thu và Bàn giao Tuần 2 — WeatherCloud Analytics
 
-- **Sinh viên thực hiện**: Châu Hữu Nghị (MSSV: `24110036`)
+- **Tên dự án**: WeatherCloud Analytics (`Weather/Air-quality Data Collection and Analysis System`)
+- **Sinh viên thực hiện**: Châu Hữu Nghị (MSSV: `24110036`) — **Trưởng nhóm**
+- **Giảng viên hướng dẫn**: Huỳnh Xuân Phụng
 - **Nhánh phát triển**: `develop` | **AWS Region**: `us-east-1` (AWS Academy Learner Lab, Account: `********2909`)
-- **Ngày tổng kết**: `17/12/2026`
-- **Trạng thái nghiệm thu**: **Đã hoàn thành nghiệm thu kỹ thuật và bổ sung đầy đủ `6` ảnh minh chứng AWS Console Tuần 2** trong `evidence/week-02/github-public/`.
+- **Thời gian báo cáo Tuần 2**: `11/12/2026 – 18/12/2026` (**Tổng thời lượng**: `13 giờ 57 phút`, xem [nhật ký Tuần 2](worklogs/week-02.md))
+- **Tài liệu liên quan**: [Phân công công việc](../tasks/todo.md) | [Khai báo AI](ai-usage.md) | [Hướng dẫn triển khai](week2-deployment-guide.md)
+- **Trạng thái nghiệm thu**: **Đã hoàn thành nghiệm thu kỹ thuật và bổ sung đầy đủ `6` ảnh minh chứng AWS Console Tuần 2** trong [`evidence/week-02/github-public/`](../evidence/week-02/github-public/).
 
 ---
 
@@ -70,28 +73,32 @@
 ## 7. Phân loại Commit Tuần 1 và Danh sách Commit Thực tế Thuộc Tuần 2 (Nhánh `develop`)
 
 - **Các commit thuộc Tuần 1** (`10–11/12/2026`, chốt đến `167c082`, chi tiết tại `README.md`): Thiết lập AWS Foundation, S3 Bucket, bảo mật, minh chứng và báo cáo Tuần 1.
-- **Các commit thuộc Tuần 2** (`17/12/2026`, từ `769f493` đến `5168b63`, trước Commit 14 tổng kết bàn giao):
+- **Các commit thuộc Tuần 2** (`17/12/2026`, đầy đủ `15` commit từ `769f493` đến `d2309ea` trước đợt hoàn thiện hồ sơ nộp bài):
 
-| STT | Commit | Thời gian (UTC+7) | Nội dung |
-|---|---|---|---|
-| 1 | `769f493` | 17/12/2026 09:31:01 | `docs: cap nhat checklist va pham vi tuan 2` |
-| 2 | `85b2bbe` | 17/12/2026 09:43:07 | `feat: bo sung pipeline thu thap va chuan hoa du lieu` |
-| 3 | `822050f` | 17/12/2026 09:43:50 | `test: kiem thu du lieu lich su va data quality` |
-| 4 | `050bc24` | 17/12/2026 09:47:46 | `feat: chuan bi goi Lambda va ha tang AWS tuan 2` |
-| 5 | `593f014` | 17/12/2026 10:04:25 | `docs: ghi nhan cau hinh IAM S3 va Secrets Manager` |
-| 6 | `c21d739` | 17/12/2026 10:08:00 | `docs(week2): hoan thien bao cao trien khai Lambda S3 Glue va Athena` |
-| 7 | `200ec5b` | 17/12/2026 14:20:36 | `test: kiem thu van hanh Lambda va idempotency tren AWS` |
-| 8 | `d3b716f` | 17/12/2026 14:36:23 | `test: xac minh chat luong du lieu S3 va historical backfill` |
-| 9 | `07c369d` | 17/12/2026 14:42:29 | `docs(week2): go ban nhap worklog tuan 2 khoi develop` |
-| 10 | `597220f` | 17/12/2026 14:54:45 | `test: nghiem thu Glue ETL va truy van Athena` |
-| 11 | `a598808` | 17/12/2026 17:32:20 | `docs: ra soat bao mat IAM va chi phi AWS` |
-| 12 | `2356c9d` | 17/12/2026 17:53:14 | `docs: tong hop kiem thu va minh chung ky thuat tuan 2` |
-| 13 | `5168b63` | 17/12/2026 18:17:29 | `docs: hoan thien huong dan trien khai va su dung tuan 2` |
+| STT | Commit ID | Thời gian commit (`UTC+7`) | Nội dung |
+|---:|---|---|---|
+| 1 | [`769f493`](https://github.com/chnghi/weathercloud-analytics/commit/769f493) | 17/12/2026 09:31:01 | `docs: cap nhat checklist va pham vi tuan 2` |
+| 2 | [`85b2bbe`](https://github.com/chnghi/weathercloud-analytics/commit/85b2bbe) | 17/12/2026 09:43:07 | `feat: bo sung pipeline thu thap va chuan hoa du lieu` |
+| 3 | [`822050f`](https://github.com/chnghi/weathercloud-analytics/commit/822050f) | 17/12/2026 09:43:50 | `test: kiem thu du lieu lich su va data quality` |
+| 4 | [`050bc24`](https://github.com/chnghi/weathercloud-analytics/commit/050bc24) | 17/12/2026 09:47:46 | `feat: chuan bi goi Lambda va ha tang AWS tuan 2` |
+| 5 | [`593f014`](https://github.com/chnghi/weathercloud-analytics/commit/593f014) | 17/12/2026 10:04:25 | `docs: ghi nhan cau hinh IAM S3 va Secrets Manager` |
+| 6 | [`c21d739`](https://github.com/chnghi/weathercloud-analytics/commit/c21d739) | 17/12/2026 10:08:00 | `docs(week2): hoan thien bao cao trien khai Lambda S3 Glue va Athena` |
+| 7 | [`200ec5b`](https://github.com/chnghi/weathercloud-analytics/commit/200ec5b) | 17/12/2026 14:20:36 | `test: kiem thu van hanh Lambda va idempotency tren AWS` |
+| 8 | [`d3b716f`](https://github.com/chnghi/weathercloud-analytics/commit/d3b716f) | 17/12/2026 14:36:23 | `test: xac minh chat luong du lieu S3 va historical backfill` |
+| 9 | [`07c369d`](https://github.com/chnghi/weathercloud-analytics/commit/07c369d) | 17/12/2026 14:42:29 | `docs(week2): go ban nhap worklog tuan 2 khoi develop` |
+| 10 | [`597220f`](https://github.com/chnghi/weathercloud-analytics/commit/597220f) | 17/12/2026 14:54:45 | `test: nghiem thu Glue ETL va truy van Athena` |
+| 11 | [`a598808`](https://github.com/chnghi/weathercloud-analytics/commit/a598808) | 17/12/2026 17:32:20 | `docs: ra soat bao mat IAM va chi phi AWS` |
+| 12 | [`2356c9d`](https://github.com/chnghi/weathercloud-analytics/commit/2356c9d) | 17/12/2026 17:53:14 | `docs: tong hop kiem thu va minh chung ky thuat tuan 2` |
+| 13 | [`5168b63`](https://github.com/chnghi/weathercloud-analytics/commit/5168b63) | 17/12/2026 18:17:29 | `docs: hoan thien huong dan trien khai va su dung tuan 2` |
+| 14 | [`be8fabd`](https://github.com/chnghi/weathercloud-analytics/commit/be8fabd) | 17/12/2026 18:36:12 | `docs: tong ket nghiem thu va ban giao tuan 2` |
+| 15 | [`d2309ea`](https://github.com/chnghi/weathercloud-analytics/commit/d2309ea) | 17/12/2026 23:33:49 | `docs: bo sung anh minh chung AWS tuan 2` |
+
+- Xem lịch sử commit đầy đủ trên GitHub: [commits/develop](https://github.com/chnghi/weathercloud-analytics/commits/develop)
 
 ---
 
 ## 8. Hạn chế còn tồn tại & Công việc cho Tuần 3
 
-- **Minh chứng AWS Console đã bổ sung (`evidence/week-02/github-public/`)**: Đầy đủ `6` ảnh (`01-lambda-functions.png`, `02-secrets-manager.png`, `03-s3-datalake.png`, `04-glue-etl-job.png`, `05a-athena-repair-partitions.png`, `06-cloudwatch-logs.png`), đã kiểm tra không chứa API Key, AWS credentials hay session token.
+- **Minh chứng AWS Console đã bổ sung (`evidence/week-02/github-public/`)**: Đầy đủ `6` ảnh (`01-lambda-functions.png`, `02-secrets-manager.png`, `03-s3-datalake.png`, `04-glue-etl-job.png`, `05-athena-queries.png`, `06-cloudwatch-logs.png`), đã kiểm tra không chứa API Key, AWS credentials hay session token.
 - **Giới hạn đã xác minh**: Thử nghiệm idempotency Lambda mới xác minh trường hợp chạy lại cùng đầu vào `raw/`; môi trường Learner Lab dùng `LabRole` chung và phiên lab tạm thời.
 - **Kế hoạch Tuần 3**: Triển khai điều phối tự động (`EventBridge` 60 phút/lần, `Step Functions` Retry/Catch), xử lý lỗi bất đồng bộ (`SQS DLQ`, `SNS` cảnh báo AQI/lỗi nguồn), giám sát `CloudWatch` custom metrics/Alarms và chuẩn bị dữ liệu cho Dashboard.
