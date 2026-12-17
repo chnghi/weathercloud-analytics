@@ -7,8 +7,8 @@
 
 | Ngày | Bắt đầu | Kết thúc | Nội dung công việc | Kết quả thực tế |
 |---|---|---|---|---|
-| 17/12/2026 | 09:30 | 09:35 | **Giai đoạn 1**: Rà soát nhánh `develop` & `backup/prepared-code`, cập nhật `tasks/todo.md`, lập `docs/week2-scope.md`. | Hoàn thành danh sách file khôi phục có chọn lọc cho Tuần 2. |
-| | | | **Giai đoạn 2**: Khôi phục pipeline thu thập 3 API, chuẩn hóa, Data Quality & lưu trữ. | *Đang chờ thực hiện* |
+| 17/12/2026 | 09:30 | 09:35 | **Giai đoạn 1**: Rà soát nhánh `develop` & `backup/prepared-code`, cập nhật `tasks/todo.md`, lập `docs/week2-scope.md`. | Hoàn thành danh sách file khôi phục có chọn lọc cho Tuần 2 (`769f493`). |
+| 17/12/2026 | 09:42 | 09:45 | **Giai đoạn 2**: Khôi phục pipeline thu thập 3 API, chuẩn hóa UTC, Data Quality, lưu trữ & Backfill 30 ngày. | Đã khôi phục 15 tệp mã nguồn và kiểm tra `compileall` + `import` thành công. |
 | | | | **Giai đoạn 3**: Kiểm thử dữ liệu lịch sử 30 ngày & `pytest`. | *Đang chờ thực hiện* |
 | | | | **Giai đoạn 4**: Chuẩn bị gói Lambda ZIP, CloudFormation Tuần 2, Glue ETL & Athena SQL. | *Đang chờ thực hiện* |
 | | | | **Giai đoạn 5–6**: Kiểm tra AWS Learner Lab & triển khai Lambda, S3 Data Lake, Glue/Athena. | *Đang chờ xác thực AWS* |

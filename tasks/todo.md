@@ -48,9 +48,9 @@
 - [x] Khởi tạo worklog Tuần 2 (`docs/worklogs/week-02.md`).
 
 ### Giai đoạn 2: Khôi phục pipeline thu thập & chuẩn hóa dữ liệu
-- [ ] Khôi phục 3 API adapters (`open_meteo`, `openweather`, `visual_crossing`, `base_adapter`).
-- [ ] Khôi phục module cấu hình, chuẩn hóa UTC, Data Quality, Quarantine và lưu trữ S3/local.
-- [ ] Khôi phục script thu thập hiện tại và Historical Backfill 30 ngày.
+- [x] Khôi phục 3 API adapters (`open_meteo`, `openweather`, `visual_crossing`, `base_adapter`).
+- [x] Khôi phục module cấu hình, chuẩn hóa UTC, Data Quality, Quarantine và lưu trữ S3/local.
+- [x] Khôi phục script thu thập hiện tại và Historical Backfill 30 ngày.
 
 ### Giai đoạn 3: Kiểm thử dữ liệu lịch sử & Data Quality
 - [ ] Đối chiếu bộ dữ liệu 30 ngày (`09/11`–`08/12/2026`, 2.832 bản ghi hợp lệ).
