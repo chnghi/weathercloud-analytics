@@ -1,0 +1,169 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Ha tang AWS Pham vi Tuan 2 cho WeatherCloud Analytics (su dung LabRole va S3 Bucket da tao o Tuan 1).
+
+Parameters:
+  LabRoleArn:
+    Type: String
+    Description: ARN cua LabRole co san trong AWS Learner Lab
+  TenBucketS3:
+    Type: String
+    Default: weathercloud-analytics-hcm-20261210
+    Description: Ten S3 Bucket da tao o Tuan 1
+  S3BucketCode:
+    Type: String
+    Default: ""
+    Description: Ten S3 Bucket chua goi weathercloud-lambda.zip (de trong neu dung bootstrap inline)
+  S3KeyCode:
+    Type: String
+    Default: code/weathercloud-lambda.zip
+    Description: Duong dan S3 cua goi Lambda deployment package
+
+Conditions:
+  CoBucketCode: !Not [!Equals [!Ref S3BucketCode, ""]]
+
+Resources:
+  # 1. AWS Secrets Manager (luu tru API Key an toan, cap nhat gia tri that sau khi deploy)
+  WeatherCloudApiSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: weathercloud/api-keys
+      Description: API Keys cho OpenWeather va Visual Crossing
+      SecretString: '{"OPENWEATHER_API_KEY":"","VISUAL_CROSSING_API_KEY":""}'
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-02
+
+  # 2. Cac ham AWS Lambda pham vi Tuan 2 (su dung LabRole)
+  LambdaThuThap:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: weathercloud-thu-thap
+      Runtime: python3.11
+      Handler: !If [CoBucketCode, "src.lambda_handlers.lambda_thu_thap.lambda_handler", "index.lambda_handler"]
+      Role: !Ref LabRoleArn
+      Timeout: 120
+      MemorySize: 256
+      Environment:
+        Variables:
+          S3_BUCKET_NAME: !Ref TenBucketS3
+          AWS_SECRET_NAME: !Ref WeatherCloudApiSecret
+          LOCATION_NAME: Ho Chi Minh City
+          LATITUDE: "10.8231"
+          LONGITUDE: "106.6297"
+      Code: !If
+        - CoBucketCode
+        - S3Bucket: !Ref S3BucketCode
+          S3Key: !Ref S3KeyCode
+        - ZipFile: |
+            def lambda_handler(event, context):
+                return {"thong_bao": "Can cap nhat ma nguon tu outputs/weathercloud-lambda.zip"}
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-02
+
+  LambdaChuanHoa:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: weathercloud-kiem-tra-chuan-hoa
+      Runtime: python3.11
+      Handler: !If [CoBucketCode, "src.lambda_handlers.lambda_chuan_hoa.lambda_handler", "index.lambda_handler"]
+      Role: !Ref LabRoleArn
+      Timeout: 60
+      MemorySize: 256
+      Environment:
+        Variables:
+          S3_BUCKET_NAME: !Ref TenBucketS3
+          LOCATION_NAME: Ho Chi Minh City
+          LATITUDE: "10.8231"
+          LONGITUDE: "106.6297"
+      Code: !If
+        - CoBucketCode
+        - S3Bucket: !Ref S3BucketCode
+          S3Key: !Ref S3KeyCode
+        - ZipFile: |
+            def lambda_handler(event, context):
+                return {"thong_bao": "Can cap nhat ma nguon tu outputs/weathercloud-lambda.zip"}
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-02
+
+  # 3. AWS Glue Data Catalog & ETL Job
+  WeatherCloudGlueDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput:
+        Name: weathercloud_db
+        Description: Co so du lieu WeatherCloud Analytics
+
+  WeatherCloudGlueJob:
+    Type: AWS::Glue::Job
+    Properties:
+      Name: weathercloud-etl-tong-hop
+      Role: !Ref LabRoleArn
+      GlueVersion: "4.0"
+      WorkerType: G.1X
+      NumberOfWorkers: 2
+      ExecutionClass: FLEX
+      Command:
+        Name: glueetl
+        PythonVersion: "3"
+        ScriptLocation: !Sub s3://${TenBucketS3}/scripts/glue/glue_etl_tong_hop.py
+      DefaultArguments:
+        "--S3_BUCKET": !Ref TenBucketS3
+        "--enable-metrics": "true"
+      Tags:
+        Project: WeatherCloud-Analytics
+        Owner: student
+        Environment: Learner-Lab
+        Week: Week-02
+
+  # 4. Amazon Athena Workgroup
+  WeatherCloudAthenaWorkgroup:
+    Type: AWS::Athena::WorkGroup
+    Properties:
+      Name: weathercloud-workgroup
+      State: ENABLED
+      WorkGroupConfiguration:
+        ResultConfiguration:
+          OutputLocation: !Sub s3://${TenBucketS3}/athena-results/
+        BytesScannedCutoffPerQuery: 104857600
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-02
+
+Outputs:
+  SecretArn:
+    Value: !Ref WeatherCloudApiSecret
+  LambdaThuThapArn:
+    Value: !GetAtt LambdaThuThap.Arn
+  LambdaChuanHoaArn:
+    Value: !GetAtt LambdaChuanHoa.Arn
+  GlueDatabaseName:
+    Value: !Ref WeatherCloudGlueDatabase
+  AthenaWorkgroupName:
+    Value: !Ref WeatherCloudAthenaWorkgroup

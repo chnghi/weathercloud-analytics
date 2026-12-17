@@ -57,9 +57,9 @@
 - [x] Chạy toàn bộ `pytest` thuộc phạm vi Tuần 2 (24/24 test PASS).
 
 ### Giai đoạn 4: Chuẩn bị hạ tầng AWS Tuần 2
-- [ ] Khôi phục Lambda handlers Tuần 2 (`lambda_thu_thap`, `lambda_chuan_hoa`).
-- [ ] Rà soát và tách cấu hình CloudFormation phạm vi Tuần 2 (không gồm Step Functions/EventBridge/SNS/Dashboard).
-- [ ] Đóng gói Lambda ZIP tương thích Linux x86_64 Python 3.11 và chuẩn bị Glue ETL + Athena SQL.
+- [x] Khôi phục Lambda handlers Tuần 2 (`lambda_thu_thap`, `lambda_chuan_hoa`).
+- [x] Rà soát và tách cấu hình CloudFormation phạm vi Tuần 2 (`infrastructure/cloudformation/weathercloud-tuan2.yaml`, đã kiểm tra `cfn-lint` sạch).
+- [x] Đóng gói Lambda ZIP tương thích Linux x86_64 Python 3.11 (`1.27 MB`, 308 tệp) và chuẩn bị Glue ETL + Athena SQL.
 
 ### Giai đoạn 5–6: Kiểm tra Learner Lab & Triển khai Lambda/S3/Glue/Athena
 - [ ] Xác thực `learnerlab` profile và kiểm tra quyền AWS.
