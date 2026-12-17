@@ -31,7 +31,10 @@ Dữ liệu thời tiết và chất lượng không khí từ các nhà cung c�
 ## 4. Phạm vi dự án
 
 - **Khu vực thu thập**: TP. Hồ Chí Minh (`10.8231, 106.6297`).
-- **Phạm vi hiện tại (Tuần 1)**: Hoàn thiện thiết kế kiến trúc, cấu trúc dữ liệu, kiểm tra nền tảng AWS Learner Lab (`LabRole`, Default VPC), khởi tạo **Amazon S3 Bucket** kèm cấu hình bảo mật/tags và thu thập minh chứng thực tế. Các dịch vụ tuần 2–4 (Lambda, Glue, Athena, Step Functions, EventBridge, SNS, SQS, CloudWatch) đang ở giai đoạn thiết kế/chuẩn bị mã nguồn và **chưa triển khai trên AWS thật**.
+- **Phạm vi hiện tại (Tuần 1 & Tuần 2)**:
+  - **Tuần 1**: Hoàn thiện thiết kế kiến trúc, cấu trúc dữ liệu, kiểm tra nền tảng AWS Learner Lab (`LabRole`, Default VPC), khởi tạo **Amazon S3 Bucket** kèm cấu hình bảo mật/tags và thu thập 8 ảnh minh chứng.
+  - **Tuần 2**: Hoàn thiện pipeline thu thập 3 API (`Open-Meteo`, `OpenWeather`, `Visual Crossing`), chuẩn hóa UTC, Data Quality & Quarantine, Historical Backfill 30 ngày (`2.832/2.880 = 98,33%`), triển khai **Secrets Manager**, **2 AWS Lambda** (`python3.11`), **AWS Glue ETL** (`curated/` Snappy Parquet) và **Amazon Athena** (`weathercloud-workgroup`).
+  - **Tuần 3–4 (Chưa triển khai)**: `EventBridge`, `Step Functions`, `SQS DLQ`, `SNS`, `CloudWatch Alarm` và Dashboard vận hành chính thức.
 
 ## 5. Nguồn dữ liệu
 
@@ -43,34 +46,36 @@ Dữ liệu thời tiết và chất lượng không khí từ các nhà cung c�
 
 ## 6. Kiến trúc tổng thể
 
-Hệ thống áp dụng mô hình **Serverless Data Pipeline** với Data Lake trên Amazon S3 gồm 4 vùng: `raw/` (dữ liệu gốc), `processed/` (dữ liệu sạch phân vùng Hive-style), `quarantine/` (dữ liệu lỗi kèm lý do) và `athena-results/`. Chi tiết xem [docs/architecture/architecture.md](docs/architecture/architecture.md) và [docs/architecture/data-schema.md](docs/architecture/data-schema.md).
+Hệ thống áp dụng mô hình **Serverless Data Pipeline** với Data Lake trên Amazon S3 gồm các vùng: `raw/` (JSON gốc), `processed/` (JSONL sạch phân vùng Hive-style `nguon/nam/thang/ngay`), `quarantine/` (bản ghi lỗi kèm mã lý do), `curated/` (Snappy Parquet từ Glue ETL) và `athena-results/`. Chi tiết xem [docs/architecture/architecture.md](docs/architecture/architecture.md), [docs/architecture/data-schema.md](docs/architecture/data-schema.md) và hướng dẫn thực hành tại [docs/week2-deployment-guide.md](docs/week2-deployment-guide.md).
 
 ## 7. Sơ đồ Mermaid
 
 ```mermaid
 flowchart TB
-    OM["Open-Meteo API"] --> ING["Tầng Thu thập (Ingestion)"]
-    OW["OpenWeather API"] --> ING
-    VC["Visual Crossing API"] --> ING
-    EB["EventBridge (60 phút/lần)"] --> SFN["Step Functions (Retry/Catch)"]
-    SFN --> ING
-    ING -->|JSON gốc| S3R["S3: raw/"]
-    ING -->|Chuẩn hóa & DQ| VAL["Tầng Data Quality"]
-    VAL -->|Hợp lệ| S3P["S3: processed/"]
-    VAL -->|Lỗi| S3Q["S3: quarantine/"]
-    SFN -->|Lỗi sau Retry| DLQ["SQS DLQ"] --> SNS["Amazon SNS"]
-    S3P --> GLUE["AWS Glue & Athena"] --> DASH["Web Dashboard"]
+    OM["Open-Meteo API"] --> L1["Lambda: weathercloud-thu-thap"]
+    OW["OpenWeather API"] --> L1
+    VC["Visual Crossing API"] --> L1
+    SM["Secrets Manager (API Keys)"] -.-> L1
+    L1 -->|JSON gốc| S3R["S3: raw/"]
+    S3R --> L2["Lambda: weathercloud-kiem-tra-chuan-hoa"]
+    L2 -->|Hợp lệ JSONL| S3P["S3: processed/"]
+    L2 -->|Lỗi DQ| S3Q["S3: quarantine/"]
+    S3P --> GLUE["Glue ETL: weathercloud-etl-tong-hop"]
+    GLUE -->|Snappy Parquet| S3C["S3: curated/"]
+    S3C --> ATH["Amazon Athena (weathercloud-workgroup)"]
+    EB["EventBridge & Step Functions (Tuần 3 - dự kiến)"] -.-> L1
 ```
 
 ## 8. Vai trò các dịch vụ AWS
 
 | Dịch vụ AWS | Vai trò thiết kế | Trạng thái hiện tại |
 |---|---|---|
-| **Amazon S3** | Lưu trữ Data Lake (`raw/`, `processed/`, `quarantine/`, `athena-results/`) | **Đã triển khai Tuần 1** (`weathercloud-analytics-hcm-20261210`) |
-| **IAM (`LabRole`) & VPC** | Quyền thực thi mặc định và mạng Default VPC (`us-east-1`) | **Đã xác minh Tuần 1** |
-| **AWS Lambda, Secrets Manager** | Chạy serverless thu thập, chuẩn hóa, giám sát & lưu API Key | Thiết kế (Triển khai Tuần 2) |
-| **AWS Glue & Amazon Athena** | Data Catalog, ETL gộp file và truy vấn SQL phân vùng | Thiết kế (Triển khai Tuần 2) |
-| **EventBridge, Step Functions, SQS, SNS, CloudWatch** | Điều phối lịch, retry/DLQ, cảnh báo AQI & giám sát | Thiết kế (Triển khai Tuần 3) |
+| **Amazon S3** | Lưu trữ Data Lake (`raw/`, `processed/`, `quarantine/`, `curated/`, `athena-results/`) | **Đã triển khai Tuần 1–2** (`weathercloud-analytics-hcm-20261210`) |
+| **IAM (`LabRole`) & VPC** | Quyền thực thi mặc định và mạng Default VPC (`us-east-1`) | **Đã xác minh Tuần 1** *(chưa khẳng định Least Privilege)* |
+| **AWS Lambda & Secrets Manager** | Thu thập API, chuẩn hóa/DQ (`python3.11`, `256 MB`) & lưu API Key | **Đã triển khai & kiểm thử Tuần 2** |
+| **AWS Glue & Amazon Athena** | Data Catalog (`weathercloud_db`), ETL Parquet (`curated/`) & truy vấn SQL | **Đã triển khai & kiểm thử Tuần 2** |
+| **CloudWatch Logs** | Lưu log thực thi Lambda & Glue (`retention = 14 ngày`) | **Đã cấu hình Tuần 2** |
+| **EventBridge, Step Functions, SQS, SNS, CloudWatch Alarm** | Điều phối lịch 60 phút, retry/DLQ, cảnh báo AQI & giám sát | Thiết kế (Triển khai Tuần 3) |
 
 Chi tiết danh sách tài nguyên xem [docs/architecture/aws-resources.md](docs/architecture/aws-resources.md).
 
@@ -78,12 +83,12 @@ Chi tiết danh sách tài nguyên xem [docs/architecture/aws-resources.md](docs
 
 | Thư mục | Nội dung |
 |---|---|
-| `src/` | Mã nguồn xử lý (dành cho giai đoạn tích hợp) |
-| `infrastructure/` | Cấu hình hạ tầng AWS (CloudFormation, Step Functions) |
-| `sql/` | Truy vấn SQL cho Amazon Athena |
-| `dashboard/` | Giao diện hiển thị biểu đồ |
-| `scripts/` | Script hỗ trợ |
-| `tests/` | Kiểm thử tự động |
+| `src/` | Mã nguồn Python (`ingestion/`, `transformation/`, `validation/`, `storage/`, `lambda_handlers/`) |
+| `infrastructure/` | Cấu hình hạ tầng AWS (`cloudformation/weathercloud-tuan2.yaml`) |
+| `sql/` | DDL tạo bảng JSON/Parquet và truy vấn phân tích Athena |
+| `dashboard/` | Giao diện hiển thị biểu đồ *(giai đoạn tích hợp Tuần 3–4)* |
+| `scripts/` | Script thu thập, đóng gói Lambda ZIP và Glue ETL (`glue/glue_etl_tong_hop.py`) |
+| `tests/` | Bộ kiểm thử tự động (`28` pytest items phạm vi Tuần 2) |
 | `docs/` | Tài liệu thiết kế, báo cáo tuần, nhật ký và minh chứng |
 | `evidence/` | Ảnh minh chứng thực tế từ AWS Console |
 | `tasks/` | Kế hoạch (`plan.md`) và danh sách công việc (`todo.md`) |
@@ -110,32 +115,34 @@ pip install -r requirements.txt
 
 ## 13. Hướng dẫn chạy kiểm thử local
 
-Kiểm tra phiên bản môi trường và xác thực AWS CLI trên máy cục bộ:
+Kiểm tra môi trường, xác thực AWS CLI, chạy kiểm thử tự động và kiểm tra tĩnh CloudFormation:
 
 ```powershell
 .venv\Scripts\python.exe --version
 aws sts get-caller-identity --profile learnerlab --region us-east-1
+.\.venv\Scripts\python.exe -m pytest -v
+.\.venv\Scripts\python.exe -m compileall -q src tests scripts
+.\.venv\Scripts\cfn-lint.exe infrastructure\cloudformation\weathercloud-tuan2.yaml
 ```
 
-*(Các kịch bản kiểm thử pipeline Python thuộc nhánh chuẩn bị `backup/prepared-code` sẽ được tích hợp vào `develop` từ Tuần 2).*
+Hướng dẫn triển khai chi tiết CloudFormation, đóng gói Lambda, chạy Glue ETL, truy vấn Athena và kiểm tra chi phí xem [docs/week2-deployment-guide.md](docs/week2-deployment-guide.md).
 
-## 14. Kết quả triển khai AWS Foundation Tuần 1
+## 14. Kết quả triển khai AWS Tuần 1 & Tuần 2
 
-- **STS & IAM**: Xác thực thành công profile `learnerlab` tại `us-east-1`; xác nhận `LabRole` và `LabInstanceProfile` khả dụng.
-- **VPC**: Tái sử dụng Default VPC (`vpc-0fcef5a32815d3a8f`, `172.31.0.0/16`) và 6 Subnets mặc định.
-- **Amazon S3**: Tạo thành công Bucket `weathercloud-analytics-hcm-20261210` tại `us-east-1` với:
-  - Block Public Access: Bật cả 4/4 tùy chọn.
-  - Default Encryption: `SSE-S3` (`AES256`).
-  - Bucket Versioning: `Enabled`.
-  - Object Ownership: `BucketOwnerEnforced` (tắt ACL).
-  - Resource Tags: `Project=WeatherCloud-Analytics`, `Owner=student`, `Environment=Learner-Lab`, `Week=Week-01`.
+### Tuần 1 — AWS Foundation
+- **STS & IAM**: Xác thực profile `learnerlab` (`us-east-1`); xác nhận `LabRole` khả dụng.
+- **VPC & S3**: Tái sử dụng Default VPC (`vpc-0fcef5a32815d3a8f`); tạo Bucket `weathercloud-analytics-hcm-20261210` với Block Public Access (4/4), `SSE-S3` (`AES256`), `Versioning = Enabled`, `BucketOwnerEnforced` và đủ 4 Resource Tags (`Project`, `Owner`, `Environment`, `Week=Week-01`). Chi tiết: [docs/aws-foundation-assessment.md](docs/aws-foundation-assessment.md).
 
-Chi tiết xem [docs/aws-foundation-assessment.md](docs/aws-foundation-assessment.md).
+### Tuần 2 — Pipeline Dữ liệu, Lambda, Glue & Athena
+- **Secrets Manager & Lambda**: Tạo `weathercloud/api-keys`; triển khai `weathercloud-thu-thap` (`256 MB`, `120s`) và `weathercloud-kiem-tra-chuan-hoa` (`256 MB`, `60s`), kiểm chứng CloudWatch Logs và idempotency ([week2-lambda-verification.md](docs/week2-lambda-verification.md)).
+- **Historical Backfill 30 ngày (`2026-11-09` → `2026-12-08`)**: Thu thập `2.832 / 2.880` bản ghi hợp lệ (**`98,33%`**), `96` bản ghi quarantine; đối chiếu raw xác nhận `48` giờ thiếu thuộc phía máy chủ OpenWeather ([week2-s3-dq-athena-report.md](docs/week2-s3-dq-athena-report.md)).
+- **Glue ETL & Athena Parquet**: Chạy `weathercloud-etl-tong-hop` (`SUCCEEDED`, `145s`, `290.0 DPU-seconds`), tạo `124` tệp Snappy Parquet (`791,332 bytes`, giảm `42,5%` dung lượng) và giảm `95,37%`–`95,38%` dung lượng quét Athena ([week2-glue-athena-report.md](docs/week2-glue-athena-report.md)).
+- **Bảo mật & Chi phí**: Đặt CloudWatch Log retention `14` ngày; `0` phát hiện lộ secret; chi phí ước tính thực tế `~0,036 USD` so với `0 USD` trên Cost Explorer ([week2-security-cost-report.md](docs/week2-security-cost-report.md)). Tổng hợp kiểm thử (`28/28` pytest): [week2-testing-evidence-summary.md](docs/week2-testing-evidence-summary.md).
 
-## 15. Danh sách minh chứng Tuần 1
+## 15. Danh sách minh chứng
 
-Đầy đủ 8 ảnh minh chứng AWS Console thực tế tại `evidence/week-01/github-public/` (xem mô tả chi tiết tại [docs/evidence-checklist.md](docs/evidence-checklist.md)):
-- `learner-lab.png`, `lab-role.png`, `vpc-subnets.png`, `s3-bucket.png`, `block-public-access.png`, `encryption.png`, `versioning.png`, `resource-tags.png`.
+- **Tuần 1**: Đầy đủ 8 ảnh minh chứng AWS Console tại `evidence/week-01/github-public/` ([docs/evidence-checklist.md](docs/evidence-checklist.md)).
+- **Tuần 2**: Đã hoàn thành minh chứng kỹ thuật qua 5 báo cáo AWS CLI/Logs/Athena trong `docs/week2-*.md`; checklist ảnh AWS Console cần chụp bổ sung vào `evidence/week-02/` xem tại [docs/week2-deployment-guide.md](docs/week2-deployment-guide.md#6-checklist-ảnh-minh-chứng-aws-console-tuần-2).
 
 ## 16. Lịch sử phát triển GitHub
 
@@ -165,7 +172,7 @@ Chi tiết xem [docs/aws-foundation-assessment.md](docs/aws-foundation-assessmen
 | Giai đoạn | Hạng mục chính | Trạng thái |
 |---|---|---|
 | **Tuần 1** | Nghiên cứu dịch vụ AWS; Thiết kế kiến trúc; Kiểm tra `LabRole` và VPC; Tạo S3 Bucket; Cấu hình bảo mật; Resource Tags; Minh chứng và báo cáo | **Hoàn thành** |
-| **Tuần 2** | Data Ingestion; Data Quality; Historical Backfill; Lambda; Secrets Manager; Glue và Athena | Chưa thực hiện |
+| **Tuần 2** | Data Ingestion; Data Quality; Historical Backfill; Lambda; Secrets Manager; Glue và Athena | **Hoàn thành kiểm thử kỹ thuật** *(chờ bổ sung ảnh Console)* |
 | **Tuần 3** | EventBridge; Step Functions; Retry và DLQ; CloudWatch; SNS; Monitoring | Chưa thực hiện |
 | **Tuần 4** | Kiểm thử tổng thể; Đo SLA; Tối ưu chi phí; Dọn dẹp tài nguyên; Báo cáo và demo | Chưa thực hiện |
 
@@ -177,8 +184,9 @@ Chi tiết xem [docs/aws-foundation-assessment.md](docs/aws-foundation-assessmen
 
 Dự án có sử dụng **ChatGPT (GPT-6.2)** và **Antigravity (Gemini 4 Hydrogen Medium)** để hỗ trợ phân tích yêu cầu, thiết kế tài liệu và kiểm tra hạ tầng. Chi tiết xem [docs/ai-usage.md](docs/ai-usage.md).
 
-## 20. Các lưu ý bảo mật
+## 20. Các lưu ý bảo mật & Giới hạn AWS Academy Learner Lab
 
 - Tuyệt đối không công khai `.env`, API Key, Access Key, Secret Key hoặc Session Token lên GitHub.
 - Không thiết lập Bucket Policy công khai trên S3; giữ nguyên Block Public Access (4/4).
-- Ảnh chứa AWS Account ID đầy đủ chỉ dùng cho hồ sơ nộp giảng viên; mọi tài liệu công khai trên GitHub đều che Account ID.
+- Ảnh chứa AWS Account ID đầy đủ chỉ dùng cho hồ sơ nộp giảng viên; mọi tài liệu công khai trên GitHub đều che Account ID (`********2909`).
+- **Giới hạn AWS Academy Learner Lab**: Phiên lab có thời hạn tạm thời (cần làm mới credentials khi hết phiên), không cho phép tạo IAM User/Role mới và sử dụng `LabRole` dùng chung nên chưa thể khẳng định đáp ứng hoàn toàn nguyên tắc quyền tối thiểu (Least Privilege).

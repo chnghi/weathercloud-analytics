@@ -27,7 +27,12 @@ Trang điều hướng tổng hợp toàn bộ tài liệu của dự án trên 
 
 ## 6. Testing & Deployment (Kiểm thử & Triển khai)
 
-- *Sẽ được bổ sung tương ứng khi triển khai mã nguồn và dịch vụ AWS từ Tuần 2–4.*
+- [week2-deployment-guide.md](week2-deployment-guide.md): Hướng dẫn cấu hình môi trường, triển khai CloudFormation Tuần 2, kiểm thử Lambda, Glue ETL, Athena, CloudWatch Logs và checklist ảnh Console.
+- [week2-lambda-verification.md](week2-lambda-verification.md): Báo cáo kiểm thử Lambda, Secrets Manager, CloudWatch Logs và idempotency (Phiên 1).
+- [week2-s3-dq-athena-report.md](week2-s3-dq-athena-report.md): Báo cáo kiểm tra S3 Data Lake, Historical Backfill 30 ngày (`98,33%`), 96 quarantine và Athena (Phiên 2).
+- [week2-glue-athena-report.md](week2-glue-athena-report.md): Báo cáo nghiệm thu Glue ETL Parquet (`curated/`) và hiệu năng giảm `95,37%` quét Athena (Phiên 3).
+- [week2-security-cost-report.md](week2-security-cost-report.md): Báo cáo rà soát bảo mật IAM `LabRole`, S3, Secrets Manager, Log retention 14 ngày và chi phí AWS (Phiên 4).
+- [week2-testing-evidence-summary.md](week2-testing-evidence-summary.md): Tổng hợp bộ test `28/28` pytest (làm rõ chênh lệch `40` vs `28`), `compileall`, `cfn-lint` và minh chứng Tuần 2 (Phiên 5).
 
 ## 7. AI Usage (Khai báo sử dụng AI)
 
