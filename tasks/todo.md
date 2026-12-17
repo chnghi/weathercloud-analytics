@@ -62,5 +62,6 @@
 - [x] Đóng gói Lambda ZIP tương thích Linux x86_64 Python 3.11 (`1.27 MB`, 308 tệp) và chuẩn bị Glue ETL + Athena SQL.
 
 ### Giai đoạn 5–6: Kiểm tra Learner Lab & Triển khai Lambda/S3/Glue/Athena
-- [ ] Xác thực `learnerlab` profile và kiểm tra quyền AWS.
-- [ ] Triển khai Secrets Manager, Lambda, S3 Data Lake, Glue & Athena (khi được người dùng xác thực AWS).
+- [x] Xác thực `learnerlab` profile và kiểm tra quyền AWS (`sts`, `LabRole`, `secretsmanager`, `lambda`, `glue`, `athena`).
+- [x] Kiểm tra lại S3 Bucket `weathercloud-analytics-hcm-20261210` và khởi tạo Secrets Manager `weathercloud/api-keys`.
+- [ ] Triển khai Lambda, S3 Data Lake (2.832 bản ghi lịch sử), Glue & Athena.
