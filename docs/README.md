@@ -33,6 +33,7 @@ Trang điều hướng tổng hợp toàn bộ tài liệu của dự án trên 
 - [week2-glue-athena-report.md](week2-glue-athena-report.md): Báo cáo nghiệm thu Glue ETL Parquet (`curated/`) và hiệu năng giảm `95,37%` quét Athena (Phiên 3).
 - [week2-security-cost-report.md](week2-security-cost-report.md): Báo cáo rà soát bảo mật IAM `LabRole`, S3, Secrets Manager, Log retention 14 ngày và chi phí AWS (Phiên 4).
 - [week2-testing-evidence-summary.md](week2-testing-evidence-summary.md): Tổng hợp bộ test `28/28` pytest (làm rõ chênh lệch `40` vs `28`), `compileall`, `cfn-lint` và minh chứng Tuần 2 (Phiên 5).
+- [week2-final-report.md](week2-final-report.md): Báo cáo tổng kết, nghiệm thu và bàn giao toàn bộ kết quả Tuần 2 (Phiên 7).
 
 ## 7. AI Usage (Khai báo sử dụng AI)
 
