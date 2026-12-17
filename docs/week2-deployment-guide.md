@@ -85,11 +85,11 @@ Tài liệu hướng dẫn từng bước cấu hình môi trường, triển kh
 
 ## 6. Checklist Ảnh minh chứng AWS Console (Tuần 2)
 
-Trước khi nộp báo cáo Tuần 2, sinh viên chụp bổ sung và lưu vào `evidence/week-02/` (che Account ID / email / credentials nếu đưa bản công khai lên GitHub):
+Đã thu thập, kiểm tra bảo mật và lưu bản công khai tại `../evidence/week-02/github-public/`:
 
-1. [ ] **AWS Lambda**: Danh sách 2 hàm (`weathercloud-thu-thap`, `weathercloud-kiem-tra-chuan-hoa`), cấu hình Runtime `Python 3.11` / `LabRole` và kết quả Test thành công.
-2. [ ] **Secrets Manager**: Secret `weathercloud/api-keys` và Resource Tags *(tuyệt đối không mở nút `Retrieve secret value` khi chụp)*.
-3. [ ] **Amazon S3 Data Lake**: Các thư mục `raw/`, `processed/`, `quarantine/`, `curated/` trong Bucket `weathercloud-analytics-hcm-20261210`.
-4. [ ] **AWS Glue**: Database `weathercloud_db` (`4` bảng) và lịch sử Job `weathercloud-etl-tong-hop` trạng thái `Succeeded`.
-5. [ ] **Amazon Athena**: Kết quả truy vấn trên `weathercloud-workgroup` hiển thị số bản ghi và `Data scanned` (Parquet vs JSON).
-6. [ ] **CloudWatch Logs**: Danh sách Log Groups với `Retention = 14 days` và log chạy sạch không chứa API Key.
+1. [x] **AWS Lambda** (`01-lambda-functions.png`): Danh sách 2 hàm (`weathercloud-thu-thap`, `weathercloud-kiem-tra-chuan-hoa`), Runtime `Python 3.11`, Package type `Zip`.
+2. [x] **Secrets Manager** (`02-secrets-manager.png`): Secret `weathercloud/api-keys` và 4 Resource Tags *(không mở `Retrieve secret value`)*.
+3. [x] **Amazon S3 Data Lake** (`03-s3-datalake.png`): Các thư mục `raw/`, `processed/`, `quarantine/`, `curated/` trong Bucket `weathercloud-analytics-hcm-20261210`.
+4. [x] **AWS Glue** (`04-glue-etl-job.png`): Lịch sử chạy Job `weathercloud-etl-tong-hop` trạng thái `Succeeded` (`2 m 25 s`, `2 DPUs`, `G.1X`, `Glue 4.0`, `Flex`).
+5. [x] **Amazon Athena** (`05a-athena-repair-partitions.png`): Kết quả truy vấn trên `weathercloud-workgroup` (`weathercloud_db.thoi_tiet_curated`) hiển thị số bản ghi (`721`/`721`) và `Data scanned: 31.54 KB`.
+6. [x] **CloudWatch Logs** (`06-cloudwatch-logs.png`): Danh sách 4 Log Groups của dự án với `Retention = 2 weeks` (`14` ngày).

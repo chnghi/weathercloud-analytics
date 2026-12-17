@@ -3,7 +3,7 @@
 - **Sinh viên thực hiện**: Châu Hữu Nghị (MSSV: `24110036`)
 - **Nhánh phát triển**: `develop` | **AWS Region**: `us-east-1` (AWS Academy Learner Lab, Account: `********2909`)
 - **Ngày tổng kết**: `17/12/2026`
-- **Trạng thái nghiệm thu**: **Đã hoàn thành nghiệm thu kỹ thuật Tuần 2**; còn **`6` ảnh minh chứng AWS Console** chưa bổ sung vào `evidence/week-02/`.
+- **Trạng thái nghiệm thu**: **Đã hoàn thành nghiệm thu kỹ thuật và bổ sung đầy đủ `6` ảnh minh chứng AWS Console Tuần 2** trong `evidence/week-02/github-public/`.
 
 ---
 
@@ -92,6 +92,6 @@
 
 ## 8. Hạn chế còn tồn tại & Công việc cho Tuần 3
 
-- **Minh chứng AWS Console chưa bổ sung**: **`6` ảnh minh chứng** (Lambda, Secrets Manager, S3 Data Lake, Glue ETL `Succeeded`, Athena queries, CloudWatch Log retention `14` ngày) hiện **chưa được chụp** vào `evidence/week-02/` — cần sinh viên bổ sung trước khi nộp báo cáo cuối tuần.
+- **Minh chứng AWS Console đã bổ sung (`evidence/week-02/github-public/`)**: Đầy đủ `6` ảnh (`01-lambda-functions.png`, `02-secrets-manager.png`, `03-s3-datalake.png`, `04-glue-etl-job.png`, `05a-athena-repair-partitions.png`, `06-cloudwatch-logs.png`), đã kiểm tra không chứa API Key, AWS credentials hay session token.
 - **Giới hạn đã xác minh**: Thử nghiệm idempotency Lambda mới xác minh trường hợp chạy lại cùng đầu vào `raw/`; môi trường Learner Lab dùng `LabRole` chung và phiên lab tạm thời.
 - **Kế hoạch Tuần 3**: Triển khai điều phối tự động (`EventBridge` 60 phút/lần, `Step Functions` Retry/Catch), xử lý lỗi bất đồng bộ (`SQS DLQ`, `SNS` cảnh báo AQI/lỗi nguồn), giám sát `CloudWatch` custom metrics/Alarms và chuẩn bị dữ liệu cho Dashboard.

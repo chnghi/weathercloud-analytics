@@ -42,3 +42,5 @@ evidence/**/*.webp
 # Cong khai anh minh chung da kiem tra
 !evidence/week-01/github-public/
 !evidence/week-01/github-public/*.png
+!evidence/week-02/github-public/
+!evidence/week-02/github-public/*.png

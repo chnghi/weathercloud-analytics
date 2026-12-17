@@ -142,7 +142,7 @@ Hướng dẫn triển khai chi tiết CloudFormation, đóng gói Lambda, chạ
 ## 15. Danh sách minh chứng
 
 - **Tuần 1**: Đầy đủ 8 ảnh minh chứng AWS Console tại `evidence/week-01/github-public/` ([docs/evidence-checklist.md](docs/evidence-checklist.md)).
-- **Tuần 2**: Đã hoàn thành minh chứng kỹ thuật qua 5 báo cáo AWS CLI/Logs/Athena trong `docs/week2-*.md`; checklist ảnh AWS Console cần chụp bổ sung vào `evidence/week-02/` xem tại [docs/week2-deployment-guide.md](docs/week2-deployment-guide.md#6-checklist-ảnh-minh-chứng-aws-console-tuần-2).
+- **Tuần 2**: Đã hoàn thành minh chứng kỹ thuật qua 5 báo cáo AWS CLI/Logs/Athena trong `docs/week2-*.md` và `6` ảnh AWS Console tại `evidence/week-02/github-public/`: `01-lambda-functions.png`, `02-secrets-manager.png`, `03-s3-datalake.png`, `04-glue-etl-job.png`, `05a-athena-repair-partitions.png`, `06-cloudwatch-logs.png` (chi tiết tại [docs/week2-deployment-guide.md](docs/week2-deployment-guide.md#6-checklist-ảnh-minh-chứng-aws-console-tuần-2)).
 
 ## 16. Lịch sử phát triển GitHub
 
@@ -172,7 +172,7 @@ Hướng dẫn triển khai chi tiết CloudFormation, đóng gói Lambda, chạ
 | Giai đoạn | Hạng mục chính | Trạng thái |
 |---|---|---|
 | **Tuần 1** | Nghiên cứu dịch vụ AWS; Thiết kế kiến trúc; Kiểm tra `LabRole` và VPC; Tạo S3 Bucket; Cấu hình bảo mật; Resource Tags; Minh chứng và báo cáo | **Hoàn thành** |
-| **Tuần 2** | Data Ingestion; Data Quality; Historical Backfill; Lambda; Secrets Manager; Glue và Athena | **Hoàn thành kiểm thử kỹ thuật** *(chờ bổ sung ảnh Console)* |
+| **Tuần 2** | Data Ingestion; Data Quality; Historical Backfill; Lambda; Secrets Manager; Glue và Athena | **Hoàn thành** |
 | **Tuần 3** | EventBridge; Step Functions; Retry và DLQ; CloudWatch; SNS; Monitoring | Chưa thực hiện |
 | **Tuần 4** | Kiểm thử tổng thể; Đo SLA; Tối ưu chi phí; Dọn dẹp tài nguyên; Báo cáo và demo | Chưa thực hiện |
 
