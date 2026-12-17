@@ -53,8 +53,8 @@
 - [x] Khôi phục script thu thập hiện tại và Historical Backfill 30 ngày.
 
 ### Giai đoạn 3: Kiểm thử dữ liệu lịch sử & Data Quality
-- [ ] Đối chiếu bộ dữ liệu 30 ngày (`09/11`–`08/12/2026`, 2.832 bản ghi hợp lệ).
-- [ ] Chạy toàn bộ `pytest` thuộc phạm vi Tuần 2.
+- [x] Đối chiếu bộ dữ liệu 30 ngày (`09/11`–`08/12/2026`, 2.832 bản ghi hợp lệ: 1.440 thời tiết, 1.392 không khí, 96 quarantine).
+- [x] Chạy toàn bộ `pytest` thuộc phạm vi Tuần 2 (24/24 test PASS).
 
 ### Giai đoạn 4: Chuẩn bị hạ tầng AWS Tuần 2
 - [ ] Khôi phục Lambda handlers Tuần 2 (`lambda_thu_thap`, `lambda_chuan_hoa`).
