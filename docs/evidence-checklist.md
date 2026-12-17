@@ -13,3 +13,13 @@
 | 06 | Default Encryption | `encryption.png` | Mã hóa mặc định `SSE-S3` (`AES256`) | [encryption.png](../evidence/week-01/github-public/encryption.png) | Hoàn thành |
 | 07 | Bucket Versioning | `versioning.png` | Trạng thái `Bucket Versioning: Enabled` | [versioning.png](../evidence/week-01/github-public/versioning.png) | Hoàn thành |
 | 08 | Resource Tags | `resource-tags.png` | Đủ 4 tags (`Project`, `Owner`, `Environment`, `Week`) | [resource-tags.png](../evidence/week-01/github-public/resource-tags.png) | Hoàn thành |
+
+---
+
+## Minh chứng Tuần 2 (Cần chụp trên AWS Console vào `evidence/week-2/`)
+
+- [ ] 01. **Secrets Manager**: Secret `weathercloud/api-keys` (không mở giá trị secret khi chụp).
+- [ ] 02. **AWS Lambda**: Danh sách 2 hàm `weathercloud-thu-thap` & `weathercloud-kiem-tra-chuan-hoa` (Python 3.11) và kết quả Test Invoke thành công.
+- [ ] 03. **S3 Data Lake**: Các thư mục `raw/`, `processed/`, `quarantine/`, `code/`, `scripts/`, `athena-results/` trong bucket `weathercloud-analytics-hcm-20261210`.
+- [ ] 04. **AWS Glue**: Database `weathercloud_db` (2 bảng `thoi_tiet`, `chat_luong_khong_khi`) và Job `weathercloud-etl-tong-hop`.
+- [ ] 05. **Amazon Athena**: Kết quả truy vấn `SELECT nguon, COUNT(*) ...` trên Workgroup `weathercloud-workgroup` (`721`/`721`/`721`/`673`).

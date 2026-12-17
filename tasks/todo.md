@@ -64,4 +64,4 @@
 ### Giai đoạn 5–6: Kiểm tra Learner Lab & Triển khai Lambda/S3/Glue/Athena
 - [x] Xác thực `learnerlab` profile và kiểm tra quyền AWS (`sts`, `LabRole`, `secretsmanager`, `lambda`, `glue`, `athena`).
 - [x] Kiểm tra lại S3 Bucket `weathercloud-analytics-hcm-20261210` và khởi tạo Secrets Manager `weathercloud/api-keys`.
-- [ ] Triển khai Lambda, S3 Data Lake (2.832 bản ghi lịch sử), Glue & Athena.
+- [x] Triển khai và kiểm thử thực tế 2 Lambda (`weathercloud-thu-thap`, `weathercloud-kiem-tra-chuan-hoa`), tải 2.832 bản ghi lịch sử lên S3 Data Lake, tạo Glue `weathercloud_db`/`weathercloud-etl-tong-hop` và truy vấn thành công trên Athena `weathercloud-workgroup`.
