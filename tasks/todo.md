@@ -1,4 +1,5 @@
 # Tiến độ dự án
+
 ## Tuần 1
 
 ### Nghiên cứu
@@ -7,8 +8,8 @@
 - [x] Lựa chọn công nghệ.
 - [x] Lựa chọn 3 nhà cung cấp API.
 - [x] Thiết kế kiến trúc sơ bộ.
-- [ ] Thiết kế kiến trúc chi tiết.
-- [ ] Thiết kế cấu trúc dữ liệu.
+- [x] Thiết kế kiến trúc chi tiết.
+- [x] Thiết kế cấu trúc dữ liệu.
 
 ### Môi trường lập trình
 - [x] Cài đặt Python.
@@ -20,24 +21,46 @@
 - [x] Tạo .gitignore.
 - [x] Tạo các file nền tảng.
 - [x] Cấu hình biến môi trường.
-- [ ] Kiểm tra cấu trúc dự án.
-- [ ] Hoàn thiện README.
-- [ ] Tạo GitHub Repository.
+- [x] Kiểm tra cấu trúc dự án.
+- [x] Hoàn thiện README.
+- [x] Tạo GitHub Repository.
 
-### Kiểm thử API
-- [ ] Open-Meteo.
-- [ ] OpenWeather.
-- [ ] Visual Crossing.
+### AWS Foundation
+- [x] Kiểm tra Learner Lab.
+- [x] Kiểm tra LabRole & LabInstanceProfile.
+- [x] Kiểm tra Default VPC & Subnets.
+- [x] Khởi tạo S3 (`weathercloud-analytics-hcm-20261210`).
+- [x] Cấu hình bảo mật S3 & Resource Tags.
 
-### AWS
-- [ ] Kiểm tra Learner Lab.
-- [ ] Kiểm tra LabRole.
-- [ ] Kiểm tra quyền sử dụng dịch vụ.
-- [ ] Khởi tạo S3.
-- [ ] Cấu hình Resource Tags.
+### Báo cáo Tuần 1
+- [x] Thu thập ảnh minh chứng (`evidence/week-01/github-public/`).
+- [x] Ghi nhật ký công việc (`docs/worklogs/week-01.md`).
+- [x] Khai báo sử dụng AI (`docs/ai-usage.md`).
+- [x] Hoàn thiện báo cáo tuần 1 (`docs/weekly-reports/week-01.md`).
 
-### Báo cáo
-- [ ] Thu thập ảnh minh chứng.
-- [ ] Ghi nhật ký công việc.
-- [ ] Khai báo sử dụng AI.
-- [ ] Hoàn thiện báo cáo tuần 1.
+---
+
+## Tuần 2 — Xây dựng chức năng chính (11/12 – 18/12/2026)
+
+### Giai đoạn 1: Rà soát và chuẩn bị repository
+- [x] Kiểm tra Git status, nhánh `develop` và `backup/prepared-code`.
+- [x] Cập nhật checklist Tuần 1 và phạm vi Tuần 2 (`docs/week2-scope.md`).
+- [x] Khởi tạo worklog Tuần 2 (`docs/worklogs/week-02.md`).
+
+### Giai đoạn 2: Khôi phục pipeline thu thập & chuẩn hóa dữ liệu
+- [ ] Khôi phục 3 API adapters (`open_meteo`, `openweather`, `visual_crossing`, `base_adapter`).
+- [ ] Khôi phục module cấu hình, chuẩn hóa UTC, Data Quality, Quarantine và lưu trữ S3/local.
+- [ ] Khôi phục script thu thập hiện tại và Historical Backfill 30 ngày.
+
+### Giai đoạn 3: Kiểm thử dữ liệu lịch sử & Data Quality
+- [ ] Đối chiếu bộ dữ liệu 30 ngày (`09/11`–`08/12/2026`, 2.832 bản ghi hợp lệ).
+- [ ] Chạy toàn bộ `pytest` thuộc phạm vi Tuần 2.
+
+### Giai đoạn 4: Chuẩn bị hạ tầng AWS Tuần 2
+- [ ] Khôi phục Lambda handlers Tuần 2 (`lambda_thu_thap`, `lambda_chuan_hoa`).
+- [ ] Rà soát và tách cấu hình CloudFormation phạm vi Tuần 2 (không gồm Step Functions/EventBridge/SNS/Dashboard).
+- [ ] Đóng gói Lambda ZIP tương thích Linux x86_64 Python 3.11 và chuẩn bị Glue ETL + Athena SQL.
+
+### Giai đoạn 5–6: Kiểm tra Learner Lab & Triển khai Lambda/S3/Glue/Athena
+- [ ] Xác thực `learnerlab` profile và kiểm tra quyền AWS.
+- [ ] Triển khai Secrets Manager, Lambda, S3 Data Lake, Glue & Athena (khi được người dùng xác thực AWS).

@@ -1,0 +1,16 @@
+# Nhật ký công việc Tuần 2 (11/12/2026 – 18/12/2026)
+
+- **Sinh viên thực hiện**: Châu Hữu Nghị (MSSV: `24110036`)
+- **Mục tiêu Tuần 2**: Hoàn thiện pipeline thu thập dữ liệu 3 API, chuẩn hóa, Data Quality, Historical Backfill 30 ngày, đóng gói Lambda và triển khai S3 Data Lake / Glue / Athena.
+
+## Bảng theo dõi thực hiện các giai đoạn
+
+| Ngày | Bắt đầu | Kết thúc | Nội dung công việc | Kết quả thực tế |
+|---|---|---|---|---|
+| 17/12/2026 | 09:30 | 09:35 | **Giai đoạn 1**: Rà soát nhánh `develop` & `backup/prepared-code`, cập nhật `tasks/todo.md`, lập `docs/week2-scope.md`. | Hoàn thành danh sách file khôi phục có chọn lọc cho Tuần 2. |
+| | | | **Giai đoạn 2**: Khôi phục pipeline thu thập 3 API, chuẩn hóa, Data Quality & lưu trữ. | *Đang chờ thực hiện* |
+| | | | **Giai đoạn 3**: Kiểm thử dữ liệu lịch sử 30 ngày & `pytest`. | *Đang chờ thực hiện* |
+| | | | **Giai đoạn 4**: Chuẩn bị gói Lambda ZIP, CloudFormation Tuần 2, Glue ETL & Athena SQL. | *Đang chờ thực hiện* |
+| | | | **Giai đoạn 5–6**: Kiểm tra AWS Learner Lab & triển khai Lambda, S3 Data Lake, Glue/Athena. | *Đang chờ xác thực AWS* |
+
+> **Lưu ý**: Không tự điền tổng số giờ làm việc giả của sinh viên; sinh viên tự tổng hợp giờ thực tế sau khi hoàn thành phiên làm việc.
