@@ -182,6 +182,18 @@ Resources:
                 "Type": "Task",
                 "Resource": "${LambdaGiamSatArn}",
                 "TimeoutSeconds": 70,
+                "Retry": [
+                  {
+                    "ErrorEquals": [
+                      "Lambda.ServiceException",
+                      "Lambda.TooManyRequestsException",
+                      "Lambda.SdkClientException"
+                    ],
+                    "IntervalSeconds": 2,
+                    "MaxAttempts": 2,
+                    "BackoffRate": 2.0
+                  }
+                ],
                 "Catch": [
                   {
                     "ErrorEquals": ["States.ALL"],
@@ -204,6 +216,13 @@ Resources:
                     "thoi_gian_loi.$": "$$.State.EnteredTime"
                   }
                 },
+                "Catch": [
+                  {
+                    "ErrorEquals": ["States.ALL"],
+                    "ResultPath": "$.loi_sqs",
+                    "Next": "GuiCanhBaoLoiSNS"
+                  }
+                ],
                 "Next": "GuiCanhBaoLoiSNS"
               },
               "GuiCanhBaoLoiSNS": {
@@ -214,6 +233,13 @@ Resources:
                   "Subject": "[WeatherCloud] Loi thuc thi Pipeline",
                   "Message.$": "States.Format('Pipeline gap loi va da day vao SQS DLQ. Chi tiet: {}', States.JsonToString($))"
                 },
+                "Catch": [
+                  {
+                    "ErrorEquals": ["States.ALL"],
+                    "ResultPath": "$.loi_sns",
+                    "Next": "KetThucLoi"
+                  }
+                ],
                 "Next": "KetThucLoi"
               },
               "KetThucLoi": {
