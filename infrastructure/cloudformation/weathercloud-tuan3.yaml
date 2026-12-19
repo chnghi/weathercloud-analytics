@@ -8,6 +8,10 @@ Parameters:
   LambdaThuThapArn:
     Type: String
     Description: ARN cua ham Lambda thu thap da trien khai o Tuan 2
+  LambdaThuThapName:
+    Type: String
+    Default: weathercloud-thu-thap
+    Description: Ten ham Lambda thu thap da trien khai o Tuan 2
   LambdaChuanHoaArn:
     Type: String
     Description: ARN cua ham Lambda chuan hoa da trien khai o Tuan 2
@@ -313,6 +317,141 @@ Resources:
             MaximumRetryAttempts: 2
           DeadLetterConfig:
             Arn: !GetAtt WeatherCloudEventBridgeDLQ.Arn
+
+  # 8. Amazon CloudWatch Alarms (lien ket SNS Topic canh bao, khong tao Dashboard o Tuan 3)
+  AlarmSqsDlqCoTinNhan:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: weathercloud-dlq-co-loi
+      AlarmDescription: Canh bao khi co thong diep loi trong SQS DLQ cua pipeline
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt WeatherCloudDLQ.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref WeatherCloudSnsTopic
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
+
+  AlarmStepFunctionsThatBai:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: weathercloud-pipeline-that-bai
+      AlarmDescription: Canh bao khi State Machine weathercloud-pipeline co lan chay that bai
+      Namespace: AWS/States
+      MetricName: ExecutionsFailed
+      Dimensions:
+        - Name: StateMachineArn
+          Value: !Ref WeatherCloudStateMachine
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref WeatherCloudSnsTopic
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
+
+  AlarmLambdaThuThapLoi:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: weathercloud-lambda-thu-thap-loi
+      AlarmDescription: Canh bao khi Lambda thu thap weathercloud-thu-thap phat sinh loi
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref LambdaThuThapName
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref WeatherCloudSnsTopic
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
+
+  AlarmDuLieuCuHoacMatNguon:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: weathercloud-du-lieu-cu-stale
+      AlarmDescription: Canh bao khi phat hien nguon du lieu bi cu qua han 90 phut (Stale Data)
+      Namespace: WeatherCloud/Pipeline
+      MetricName: SoNguonDuLieuCu
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref WeatherCloudSnsTopic
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
+
+  AlarmTyLeDuLieuHopLeThap:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: weathercloud-ty-le-hop-le-thap
+      AlarmDescription: Canh bao khi ty le du lieu hop le sau Data Quality duoi 80 phan tram
+      Namespace: WeatherCloud/Pipeline
+      MetricName: TyLeDuLieuHopLe
+      Statistic: Minimum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 80
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref WeatherCloudSnsTopic
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
 
 Outputs:
   LambdaGiamSatArn:

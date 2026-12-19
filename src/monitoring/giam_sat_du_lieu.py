@@ -32,20 +32,63 @@ def kiem_tra_du_lieu_cu(ds_thoi_gian_utc: list[str], nguong_phut: int = 90) -> b
     return (datetime.now(timezone.utc) - moc_moi_nhat) > timedelta(minutes=nguong_phut)
 
 
+def _tinh_chi_so_du_lieu(
+    ds_khong_khi: list[dict[str, Any]],
+    thong_ke_dq: dict[str, Any],
+    cac_loi_nguon: list[dict[str, Any]],
+) -> tuple[float, float, float, float, float]:
+    """Tính số nguồn thành công/lỗi, số bản ghi hợp lệ/quarantine và tỷ lệ hợp lệ."""
+    so_nguon_loi = len({str(x.get("nguon", "khac")) for x in cac_loi_nguon})
+    so_nguon_thanh_cong = max(0, len(CAC_NGUON_MAC_DINH) - so_nguon_loi)
+
+    so_hop_le = float(thong_ke_dq.get("hop_le", len(ds_khong_khi)))
+    so_quarantine = float(thong_ke_dq.get("quarantine", 0))
+    if "ty_le_hop_le" in thong_ke_dq:
+        ty_le_hop_le = float(thong_ke_dq["ty_le_hop_le"])
+    else:
+        tong = so_hop_le + so_quarantine
+        if tong > 0:
+            ty_le_hop_le = round((so_hop_le / tong) * 100.0, 2)
+        else:
+            ty_le_hop_le = 0.0 if so_nguon_loi > 0 else 100.0
+
+    return float(so_nguon_thanh_cong), float(so_nguon_loi), so_hop_le, so_quarantine, ty_le_hop_le
+
+
 def _gui_metric_cloudwatch(
     cw_client: Any,
     thanh_cong_toan_phan: bool,
     cac_loi_nguon: list[dict[str, Any]],
+    ds_khong_khi: list[dict[str, Any]],
+    thong_ke_dq: dict[str, Any],
+    ds_nguon_cu: list[str],
 ) -> None:
-    """Gửi metric CloudWatch phân biệt thành công toàn phần, một phần và lỗi theo nguồn."""
-    metrics = [
+    """Gửi bộ Custom Metrics pipeline, chất lượng dữ liệu và Stale Data lên CloudWatch."""
+    so_thanh_cong, so_loi, so_hop_le, so_quarantine, ty_le_hop_le = _tinh_chi_so_du_lieu(
+        ds_khong_khi, thong_ke_dq, cac_loi_nguon
+    )
+
+    metrics: list[dict[str, Any]] = [
         {"MetricName": "ThanhCongToanPhan", "Value": 1.0 if thanh_cong_toan_phan else 0.0, "Unit": "Count"},
         {"MetricName": "ThanhCongMotPhan", "Value": 0.0 if thanh_cong_toan_phan else 1.0, "Unit": "Count"},
+        {"MetricName": "SoNguonThanhCong", "Value": so_thanh_cong, "Unit": "Count"},
+        {"MetricName": "SoNguonLoi", "Value": so_loi, "Unit": "Count"},
+        {"MetricName": "SoBanGhiHopLe", "Value": so_hop_le, "Unit": "Count"},
+        {"MetricName": "SoBanGhiQuarantine", "Value": so_quarantine, "Unit": "Count"},
+        {"MetricName": "TyLeDuLieuHopLe", "Value": ty_le_hop_le, "Unit": "Percent"},
+        {"MetricName": "SoNguonDuLieuCu", "Value": float(len(ds_nguon_cu)), "Unit": "Count"},
     ]
-    for loi in cac_loi_nguon:
+    for nguon_loi in sorted({str(loi.get("nguon", "khac")) for loi in cac_loi_nguon}):
         metrics.append({
             "MetricName": "LoiTheoNguon",
-            "Dimensions": [{"Name": "Nguon", "Value": str(loi.get("nguon", "khac"))}],
+            "Dimensions": [{"Name": "Nguon", "Value": nguon_loi}],
+            "Value": 1.0,
+            "Unit": "Count",
+        })
+    for nguon_cu in sorted(set(ds_nguon_cu)):
+        metrics.append({
+            "MetricName": "DuLieuCuTheoNguon",
+            "Dimensions": [{"Name": "Nguon", "Value": nguon_cu}],
             "Value": 1.0,
             "Unit": "Count",
         })
@@ -68,6 +111,7 @@ def lambda_handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
     ds_khong_khi = event.get("ban_ghi_khong_khi", [])
     moc_theo_nguon: dict[str, list[str]] = event.get("moc_theo_nguon", {})
     cac_loi_thu_thap: list[dict[str, Any]] = event.get("cac_loi_thu_thap", [])
+    thong_ke_dq: dict[str, Any] = event.get("thong_ke_dq", {})
 
     canh_bao_da_gui: list[str] = []
 
@@ -88,12 +132,12 @@ def lambda_handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
                 MessageBody=json.dumps({"loai": "LOI_MOT_PHAN_API", "cac_loi": cac_loi_thu_thap}, ensure_ascii=False),
             )
 
-    _gui_metric_cloudwatch(cw_client, len(cac_loi_thu_thap) == 0, cac_loi_thu_thap)
-
     # 2. Stale Data Detection theo từng nguồn
+    ds_nguon_cu: list[str] = []
     if moc_theo_nguon:
         for nguon in CAC_NGUON_MAC_DINH:
             if kiem_tra_du_lieu_cu(moc_theo_nguon.get(nguon, []), nguong_phut=90):
+                ds_nguon_cu.append(nguon)
                 gui_canh_bao_sns(
                     sns_client,
                     topic_arn,
@@ -104,6 +148,7 @@ def lambda_handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
     else:
         ds_moc_tg = [bg["thoi_gian_utc"] for bg in ds_khong_khi if "thoi_gian_utc" in bg]
         if kiem_tra_du_lieu_cu(ds_moc_tg, nguong_phut=90):
+            ds_nguon_cu.append("tong_hop")
             gui_canh_bao_sns(
                 sns_client,
                 topic_arn,
@@ -111,6 +156,16 @@ def lambda_handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
                 "Không có dữ liệu chất lượng không khí mới trong 90 phút qua.",
             )
             canh_bao_da_gui.append("DU_LIEU_CU")
+
+    # 3. Đẩy bộ Custom Metrics lên CloudWatch
+    _gui_metric_cloudwatch(
+        cw_client,
+        len(cac_loi_thu_thap) == 0,
+        cac_loi_thu_thap,
+        ds_khong_khi,
+        thong_ke_dq,
+        ds_nguon_cu,
+    )
 
     # 3. Cảnh báo AQI cao theo đúng tiêu chuẩn
     for bg in ds_khong_khi:
