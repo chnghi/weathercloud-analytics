@@ -5,9 +5,9 @@
 - **Giảng viên hướng dẫn**: Huỳnh Xuân Phụng
 - **Nhánh phát triển**: `develop` | **AWS Region**: `us-east-1` (AWS Academy Learner Lab, Account: `********2909`)
 - **Thời gian báo cáo Tuần 3**: `18/12/2026 – 25/12/2026` (Triển khai thực tế: `19/12/2026`)
-- **Tổng thời lượng**: `10 giờ 50 phút` (`2 giờ 00 phút` nghiên cứu tài liệu + `8 giờ 50 phút` thiết kế giải pháp, triển khai và hoàn thiện, xem [nhật ký Tuần 3](worklogs/week-03.md))
-- **Tài liệu liên quan**: [Phân công công việc](../tasks/todo.md) | [Khai báo AI](ai-usage.md) | [Báo cáo Tích hợp, Bảo mật & Chi phí Tuần 3](week3-integration-security-cost-report.md)
-- **Trạng thái nghiệm thu**: **Đã hoàn thành nghiệm thu kỹ thuật và bổ sung đầy đủ `14` ảnh minh chứng AWS Console Tuần 3** trong [`evidence/week-03/github-public/`](../evidence/week-03/github-public/).
+- **Tổng thời lượng**: `11 giờ 30 phút` (`2 giờ 00 phút` nghiên cứu tài liệu + `9 giờ 30 phút` thiết kế giải pháp, triển khai và hoàn thiện, xem [nhật ký Tuần 3](worklogs/week-03.md))
+- **Tài liệu liên quan**: [Phân công công việc](../tasks/todo.md) | [Khai báo AI](ai-usage.md) | [Hướng dẫn triển khai Tuần 3](week3-deployment-guide.md) | [Báo cáo Tích hợp, Bảo mật & Chi phí Tuần 3](week3-integration-security-cost-report.md)
+- **Trạng thái nghiệm thu**: **Đã hoàn thành nghiệm thu kỹ thuật và bổ sung đầy đủ `15` ảnh minh chứng AWS Console Tuần 3** trong [`evidence/week-03/github-public/`](../evidence/week-03/github-public/).
 
 ---
 
@@ -43,7 +43,7 @@
   - Phiên 6 (E2E): execution `c8256539-45c9-49a2-bde9-d4a1261f65d5` `SUCCEEDED` trong `8,255s`, thu thập `4/4` bản ghi hợp lệ (`0` quarantine) lên S3 `processed/.../ngay=19/*_20261219_12.jsonl`.
 - **Luồng lỗi, Retry/Catch, SQS DLQ, SNS & CloudWatch Alarm:**
   - Execution kiểm thử lỗi `b07020d5-f02f-4eb7-9100-6ddd97fc4b03` (`15,706s`, `Failed`) thực thi 1 lần gọi ban đầu + 3 lần Retry → Catch đẩy vào `weathercloud-dlq` (Message ID `aa51e784-f3ba-4849-91d2-b28a0490e0bf`) → gửi email thật `[WeatherCloud] Loi thuc thi Pipeline`.
-  - Alarm `weathercloud-dlq-co-loi` tự động chuyển `INSUFFICIENT_DATA → ALARM` lúc `19:18:50.970+07:00` do thông điệp minh chứng Phiên 3 trong `weathercloud-dlq`, thực thi SNS Action `Succeeded` lúc `19:18:51.020+07:00`; `4` Alarm còn lại ở trạng thái `OK`.
+  - Alarm `weathercloud-dlq-co-loi` tự động chuyển `INSUFFICIENT_DATA → ALARM` lúc `19:18:50.970+07:00` do thông điệp minh chứng Phiên 3 trong `weathercloud-dlq`, thực thi SNS Action `Succeeded` lúc `19:18:51.020+07:00` (gửi email cảnh báo thật); `4` Alarm còn lại ở trạng thái `OK`. Do giữ lại có chủ đích `1` message minh chứng Phiên 3 trong `weathercloud-dlq`, sau khi reset tạm về `OK` ở cuối Phiên 5, CloudWatch tự đánh giá lại Alarm này sang `ALARM` ở Phiên 6.
 - **Ghi nhận phạm vi trung thực:**
   - EventBridge mới kiểm chứng `1` lần kích hoạt tự động với `rate(60 minutes)` (chưa đo khoảng cách giữa 2 chu kỳ) và giữ `DISABLED` ngoài lúc kiểm thử; `FailedInvocations` trả về `No data available` (`[]`).
   - `weathercloud-eventbridge-dlq` đã cấu hình và gắn quyền SQS Policy, chưa kiểm thử luồng chuyển sự kiện lỗi thực tế.
@@ -52,7 +52,7 @@
 
 ---
 
-## 4. Lịch sử 5 Commit Kỹ thuật Tuần 3 (Nhánh `develop`)
+## 4. Lịch sử 6 Commit đã Push Tuần 3 (Nhánh `develop`)
 
 | STT | Commit | Thời gian UTC+7 | Nội dung |
 |---:|---|---|---|
@@ -61,10 +61,11 @@
 | 3 | [`6d1ded5`](https://github.com/chnghi/weathercloud-analytics/commit/6d1ded5) | 19/12/2026 18:26:59 | Triển khai EventBridge tự động thu thập dữ liệu |
 | 4 | [`0e030e8`](https://github.com/chnghi/weathercloud-analytics/commit/0e030e8) | 19/12/2026 19:32:02 | Triển khai CloudWatch Custom Metrics và Alarms |
 | 5 | [`60d846f`](https://github.com/chnghi/weathercloud-analytics/commit/60d846f) | 19/12/2026 22:01:42 | Kiểm thử tích hợp, bảo mật IAM và chi phí AWS |
+| 6 | [`31a2b50`](https://github.com/chnghi/weathercloud-analytics/commit/31a2b50) | 19/12/2026 22:36:24 | Hoàn thiện hồ sơ báo cáo tiến độ tuần 3 |
 
 ---
 
-## 5. Danh mục 14 Ảnh Minh chứng AWS Console (`evidence/week-03/github-public/`)
+## 5. Danh mục 15 Ảnh Minh chứng AWS Console (`evidence/week-03/github-public/`)
 
 | STT | Tên tệp | Nội dung minh chứng |
 |---:|---|---|
@@ -82,6 +83,7 @@
 | 12 | [`12-cloudwatch-custom-metrics.png`](../evidence/week-03/github-public/12-cloudwatch-custom-metrics.png) | Biểu đồ Custom Metrics `WeatherCloud/Pipeline` có datapoint thực tế |
 | 13 | [`13-cloudwatch-alarms-list.png`](../evidence/week-03/github-public/13-cloudwatch-alarms-list.png) | Danh sách 5 CloudWatch Alarms cùng trạng thái và ngưỡng |
 | 14 | [`14-cloudwatch-alarm-detail.png`](../evidence/week-03/github-public/14-cloudwatch-alarm-detail.png) | Chi tiết `weathercloud-dlq-co-loi` (`In alarm` & SNS Action) |
+| 15 | [`15-cloudwatch-alarm-sns-email.png`](../evidence/week-03/github-public/15-cloudwatch-alarm-sns-email.png) | Email cảnh báo thật từ CloudWatch Alarm `weathercloud-dlq-co-loi` qua SNS |
 
 ---
 

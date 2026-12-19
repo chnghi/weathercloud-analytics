@@ -57,18 +57,18 @@
 
 | Công cụ AI | Phiên bản/Model | Mục đích sử dụng | Nội dung AI hỗ trợ | Công việc do sinh viên thực hiện |
 |---|---|---|---|---|
-| **ChatGPT** | GPT-6.2 Thinking | Tham khảo kiến trúc và phương án triển khai điều phối, giám sát Tuần 3 | Gợi ý phương án triển khai theo phiên và tiêu chí nghiệm thu kỹ thuật | Đối chiếu yêu cầu đề tài, lựa chọn cấu hình phù hợp AWS Learner Lab và nghiệm thu kết quả từng phiên |
-| **Antigravity** | Gemini 4 Hydrogen Medium | Hỗ trợ kiểm thử và thu thập minh chứng AWS Console | Kịch bản kiểm thử, báo cáo đối chiếu kỹ thuật và hỗ trợ chụp ảnh minh chứng qua Chrome DevTools MCP | Phụ trách thiết kế, lập trình, điều phối từng phiên triển khai, kiểm duyệt minh chứng và kiểm soát mọi thao tác commit/push trên GitHub |
+| **ChatGPT** | GPT-6.2 Thinking | Tham khảo kiến trúc và phương án triển khai điều phối, giám sát, kiểm thử tích hợp và khung báo cáo Tuần 3 | Gợi ý phương án triển khai theo phiên, tiêu chí nghiệm thu kỹ thuật, cấu hình chỉ số giám sát và khung nội dung báo cáo | Đối chiếu yêu cầu đề tài, lựa chọn cấu hình phù hợp AWS Learner Lab, kiểm tra kết quả thực tế và hoàn thiện nội dung báo cáo |
+| **Antigravity** | Gemini 4 Hydrogen Medium | Hỗ trợ kiểm thử, thu thập ảnh minh chứng AWS Console và rà soát tài liệu kỹ thuật | Kịch bản kiểm thử, báo cáo đối chiếu kỹ thuật và hỗ trợ chụp ảnh minh chứng qua Chrome DevTools MCP | Phụ trách thiết kế, lập trình, điều phối từng phiên triển khai, kiểm duyệt minh chứng và kiểm soát mọi thao tác commit/push trên GitHub |
 
 ## 2. Khai báo chi tiết (Tuần 3)
 
 **ChatGPT — GPT-6.2 Thinking**
-- **Prompt**: Tham khảo kiến trúc và phương án triển khai AWS Step Functions, Retry/Catch, SQS DLQ, SNS và Amazon EventBridge trong Tuần 3.
-- **AI tạo ra**: Gợi ý phương án triển khai theo phiên và tiêu chí nghiệm thu kỹ thuật.
-- **Sinh viên đã sửa**: Đối chiếu yêu cầu đề tài, lựa chọn cấu hình phù hợp AWS Learner Lab và nghiệm thu kết quả từng phiên.
+- **Prompt**: Tham khảo kiến trúc và phương án triển khai AWS Step Functions, Retry/Catch, SQS DLQ, SNS, Amazon EventBridge, CloudWatch Custom Metrics & Alarms, kiểm thử tích hợp và khung báo cáo Tuần 3.
+- **AI tạo ra**: Gợi ý phương án triển khai theo phiên, tiêu chí nghiệm thu kỹ thuật, cấu hình chỉ số giám sát và khung nội dung báo cáo.
+- **Sinh viên đã sửa**: Đối chiếu yêu cầu đề tài, lựa chọn cấu hình phù hợp AWS Learner Lab, kiểm tra kết quả thực tế và hoàn thiện nội dung báo cáo.
 
 **Antigravity — Gemini 4 Hydrogen Medium**
-- **Prompt**: Hỗ trợ kiểm thử, thu thập ảnh minh chứng AWS Console thuộc phạm vi Tuần 3 của WeatherCloud Analytics.
+- **Prompt**: Hỗ trợ kiểm thử, thu thập ảnh minh chứng AWS Console và rà soát tài liệu kỹ thuật thuộc phạm vi Tuần 3 của WeatherCloud Analytics.
 - **AI tạo ra**: Kịch bản kiểm thử, báo cáo đối chiếu kỹ thuật và hỗ trợ chụp ảnh minh chứng qua Chrome DevTools MCP.
 - **Sinh viên đã sửa**: Phụ trách thiết kế, lập trình, điều phối từng phiên triển khai, kiểm duyệt minh chứng và kiểm soát mọi thao tác commit/push trên GitHub.
 
