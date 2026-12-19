@@ -126,5 +126,5 @@ def test_step_functions_va_cloudformation_tuan3():
     assert states["KetThucLoi"]["Type"] == "Fail"
 
     cfn = Path("infrastructure/cloudformation/weathercloud-tuan3.yaml").read_text(encoding="utf-8")
-    for khong_duoc_co in ("AWS::IAM::Role", "AWS::S3::Bucket", "AWS::Glue::Job", "AWS::Events::Rule"):
+    for khong_duoc_co in ("AWS::IAM::Role", "AWS::S3::Bucket", "AWS::Glue::Job"):
         assert khong_duoc_co not in cfn

@@ -262,6 +262,58 @@ Resources:
         - Key: Week
           Value: Week-03
 
+  # 6. Amazon SQS DLQ rieng cho loi chuyen su kien EventBridge -> Target
+  WeatherCloudEventBridgeDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: weathercloud-eventbridge-dlq
+      MessageRetentionPeriod: 1209600
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
+
+  WeatherCloudEventBridgeDLQPolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues:
+        - !Ref WeatherCloudEventBridgeDLQ
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: ChoPhepEventBridgeGuiLoiChuyenSuKien
+            Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sqs:SendMessage
+            Resource: !GetAtt WeatherCloudEventBridgeDLQ.Arn
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !GetAtt EventBridgeThuThap60Phut.Arn
+
+  # 7. Amazon EventBridge Scheduled Rule (60 phut/lan - mac dinh DISABLED)
+  EventBridgeThuThap60Phut:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: weathercloud-lich-thu-thap-60p
+      Description: Lich thu thap du lieu dinh ky 60 phut/lan cho WeatherCloud Analytics
+      ScheduleExpression: rate(60 minutes)
+      State: DISABLED
+      Targets:
+        - Id: WeatherCloudStepFunctionsTarget
+          Arn: !Ref WeatherCloudStateMachine
+          RoleArn: !Ref LabRoleArn
+          RetryPolicy:
+            MaximumEventAgeInSeconds: 3600
+            MaximumRetryAttempts: 2
+          DeadLetterConfig:
+            Arn: !GetAtt WeatherCloudEventBridgeDLQ.Arn
+
 Outputs:
   LambdaGiamSatArn:
     Value: !GetAtt LambdaGiamSat.Arn
@@ -271,3 +323,7 @@ Outputs:
     Value: !Ref WeatherCloudDLQ
   SnsTopicArn:
     Value: !Ref WeatherCloudSnsTopic
+  EventBridgeRuleArn:
+    Value: !GetAtt EventBridgeThuThap60Phut.Arn
+  EventBridgeDlqUrl:
+    Value: !Ref WeatherCloudEventBridgeDLQ
