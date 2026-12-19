@@ -1,0 +1,101 @@
+{
+  "Comment": "Luong xu ly Serverless WeatherCloud Analytics voi Retry, Catch va SQS DLQ",
+  "StartAt": "ThuThapDuLieuAPI",
+  "States": {
+    "ThuThapDuLieuAPI": {
+      "Type": "Task",
+      "Resource": "${LambdaThuThapArn}",
+      "TimeoutSeconds": 130,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.TooManyRequestsException",
+            "Lambda.SdkClientException",
+            "LoiAPI",
+            "LoiGioiHanAPI"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.loi_thu_thap",
+          "Next": "GuiVaoSQSDLQ"
+        }
+      ],
+      "Next": "ChuanHoaVaKiemTraChatLuong"
+    },
+    "ChuanHoaVaKiemTraChatLuong": {
+      "Type": "Task",
+      "Resource": "${LambdaChuanHoaArn}",
+      "TimeoutSeconds": 70,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.TooManyRequestsException",
+            "Lambda.SdkClientException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.loi_chuan_hoa",
+          "Next": "GuiVaoSQSDLQ"
+        }
+      ],
+      "Next": "GiamSatVaCanhBaoAQI"
+    },
+    "GiamSatVaCanhBaoAQI": {
+      "Type": "Task",
+      "Resource": "${LambdaGiamSatArn}",
+      "TimeoutSeconds": 70,
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.loi_giam_sat",
+          "Next": "GuiVaoSQSDLQ"
+        }
+      ],
+      "Next": "KetThucThanhCong"
+    },
+    "KetThucThanhCong": {
+      "Type": "Succeed"
+    },
+    "GuiVaoSQSDLQ": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sqs:sendMessage",
+      "Parameters": {
+        "QueueUrl": "${SqsDlqUrl}",
+        "MessageBody": {
+          "du_lieu_dau_vao.$": "$",
+          "thoi_gian_loi.$": "$$.State.EnteredTime"
+        }
+      },
+      "Next": "GuiCanhBaoLoiSNS"
+    },
+    "GuiCanhBaoLoiSNS": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {
+        "TopicArn": "${SnsTopicArn}",
+        "Subject": "[WeatherCloud] Loi thuc thi Pipeline",
+        "Message.$": "States.Format('Pipeline gap loi va da day vao SQS DLQ. Chi tiet: {}', States.JsonToString($))"
+      },
+      "Next": "KetThucLoi"
+    },
+    "KetThucLoi": {
+      "Type": "Fail",
+      "Error": "LoiPipeline",
+      "Cause": "Thuc thi pipeline that bai, su kien da duoc luu vao SQS DLQ."
+    }
+  }
+}

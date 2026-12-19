@@ -1,0 +1,247 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Ha tang AWS Pham vi Tuan 3 (Phien 2) cho WeatherCloud Analytics - Lambda giam sat, Step Functions, SQS DLQ va SNS.
+
+Parameters:
+  LabRoleArn:
+    Type: String
+    Description: ARN cua LabRole co san trong AWS Learner Lab
+  LambdaThuThapArn:
+    Type: String
+    Description: ARN cua ham Lambda thu thap da trien khai o Tuan 2
+  LambdaChuanHoaArn:
+    Type: String
+    Description: ARN cua ham Lambda chuan hoa da trien khai o Tuan 2
+  S3BucketCode:
+    Type: String
+    Default: weathercloud-analytics-hcm-20261210
+    Description: Ten S3 Bucket chua goi weathercloud-lambda.zip
+  S3KeyCode:
+    Type: String
+    Default: code/weathercloud-lambda.zip
+    Description: Duong dan S3 cua goi Lambda deployment package
+  EmailCanhBao:
+    Type: String
+    Default: ""
+    Description: Email nhan canh bao SNS (de trong neu chua dang ky trong phien nay)
+
+Conditions:
+  CoEmailCanhBao: !Not [!Equals [!Ref EmailCanhBao, ""]]
+
+Resources:
+  # 1. Amazon SQS Dead-Letter Queue
+  WeatherCloudDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: weathercloud-dlq
+      MessageRetentionPeriod: 1209600
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
+
+  # 2. Amazon SNS Topic canh bao
+  WeatherCloudSnsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: weathercloud-canh-bao-topic
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
+
+  WeatherCloudSnsEmailSub:
+    Type: AWS::SNS::Subscription
+    Condition: CoEmailCanhBao
+    Properties:
+      TopicArn: !Ref WeatherCloudSnsTopic
+      Protocol: email
+      Endpoint: !Ref EmailCanhBao
+
+  # 3. CloudWatch Log Group voi retention 14 ngay cho Lambda giam sat
+  LogGroupLambdaGiamSat:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/weathercloud-giam-sat
+      RetentionInDays: 14
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
+
+  # 4. AWS Lambda giam sat va canh bao (su dung LabRole)
+  LambdaGiamSat:
+    Type: AWS::Lambda::Function
+    DependsOn: LogGroupLambdaGiamSat
+    Properties:
+      FunctionName: weathercloud-giam-sat
+      Runtime: python3.11
+      Architectures:
+        - x86_64
+      Handler: src.monitoring.giam_sat_du_lieu.lambda_handler
+      Role: !Ref LabRoleArn
+      Timeout: 60
+      MemorySize: 256
+      Environment:
+        Variables:
+          SNS_TOPIC_ARN: !Ref WeatherCloudSnsTopic
+          SQS_DLQ_URL: !Ref WeatherCloudDLQ
+      Code:
+        S3Bucket: !Ref S3BucketCode
+        S3Key: !Ref S3KeyCode
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
+
+  # 5. AWS Step Functions State Machine (Standard Workflow)
+  WeatherCloudStateMachine:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      StateMachineName: weathercloud-pipeline
+      StateMachineType: STANDARD
+      RoleArn: !Ref LabRoleArn
+      DefinitionString: !Sub
+        - |
+          {
+            "Comment": "Luong xu ly Serverless WeatherCloud Analytics voi Retry, Catch va SQS DLQ",
+            "StartAt": "ThuThapDuLieuAPI",
+            "States": {
+              "ThuThapDuLieuAPI": {
+                "Type": "Task",
+                "Resource": "${LambdaThuThapArn}",
+                "TimeoutSeconds": 130,
+                "Retry": [
+                  {
+                    "ErrorEquals": [
+                      "Lambda.ServiceException",
+                      "Lambda.TooManyRequestsException",
+                      "Lambda.SdkClientException",
+                      "LoiAPI",
+                      "LoiGioiHanAPI"
+                    ],
+                    "IntervalSeconds": 2,
+                    "MaxAttempts": 3,
+                    "BackoffRate": 2.0
+                  }
+                ],
+                "Catch": [
+                  {
+                    "ErrorEquals": ["States.ALL"],
+                    "ResultPath": "$.loi_thu_thap",
+                    "Next": "GuiVaoSQSDLQ"
+                  }
+                ],
+                "Next": "ChuanHoaVaKiemTraChatLuong"
+              },
+              "ChuanHoaVaKiemTraChatLuong": {
+                "Type": "Task",
+                "Resource": "${LambdaChuanHoaArn}",
+                "TimeoutSeconds": 70,
+                "Retry": [
+                  {
+                    "ErrorEquals": [
+                      "Lambda.ServiceException",
+                      "Lambda.TooManyRequestsException",
+                      "Lambda.SdkClientException"
+                    ],
+                    "IntervalSeconds": 2,
+                    "MaxAttempts": 2,
+                    "BackoffRate": 2.0
+                  }
+                ],
+                "Catch": [
+                  {
+                    "ErrorEquals": ["States.ALL"],
+                    "ResultPath": "$.loi_chuan_hoa",
+                    "Next": "GuiVaoSQSDLQ"
+                  }
+                ],
+                "Next": "GiamSatVaCanhBaoAQI"
+              },
+              "GiamSatVaCanhBaoAQI": {
+                "Type": "Task",
+                "Resource": "${LambdaGiamSatArn}",
+                "TimeoutSeconds": 70,
+                "Catch": [
+                  {
+                    "ErrorEquals": ["States.ALL"],
+                    "ResultPath": "$.loi_giam_sat",
+                    "Next": "GuiVaoSQSDLQ"
+                  }
+                ],
+                "Next": "KetThucThanhCong"
+              },
+              "KetThucThanhCong": {
+                "Type": "Succeed"
+              },
+              "GuiVaoSQSDLQ": {
+                "Type": "Task",
+                "Resource": "arn:aws:states:::sqs:sendMessage",
+                "Parameters": {
+                  "QueueUrl": "${SqsDlqUrl}",
+                  "MessageBody": {
+                    "du_lieu_dau_vao.$": "$",
+                    "thoi_gian_loi.$": "$$.State.EnteredTime"
+                  }
+                },
+                "Next": "GuiCanhBaoLoiSNS"
+              },
+              "GuiCanhBaoLoiSNS": {
+                "Type": "Task",
+                "Resource": "arn:aws:states:::sns:publish",
+                "Parameters": {
+                  "TopicArn": "${SnsTopicArn}",
+                  "Subject": "[WeatherCloud] Loi thuc thi Pipeline",
+                  "Message.$": "States.Format('Pipeline gap loi va da day vao SQS DLQ. Chi tiet: {}', States.JsonToString($))"
+                },
+                "Next": "KetThucLoi"
+              },
+              "KetThucLoi": {
+                "Type": "Fail",
+                "Error": "LoiPipeline",
+                "Cause": "Thuc thi pipeline that bai, su kien da duoc luu vao SQS DLQ."
+              }
+            }
+          }
+        - LambdaGiamSatArn: !GetAtt LambdaGiamSat.Arn
+          SqsDlqUrl: !Ref WeatherCloudDLQ
+          SnsTopicArn: !Ref WeatherCloudSnsTopic
+      Tags:
+        - Key: Project
+          Value: WeatherCloud-Analytics
+        - Key: Owner
+          Value: student
+        - Key: Environment
+          Value: Learner-Lab
+        - Key: Week
+          Value: Week-03
+
+Outputs:
+  LambdaGiamSatArn:
+    Value: !GetAtt LambdaGiamSat.Arn
+  StateMachineArn:
+    Value: !Ref WeatherCloudStateMachine
+  SqsDlqUrl:
+    Value: !Ref WeatherCloudDLQ
+  SnsTopicArn:
+    Value: !Ref WeatherCloudSnsTopic
