@@ -21,12 +21,14 @@ Trang điều hướng tổng hợp toàn bộ tài liệu của dự án trên 
 
 - [worklogs/week-01.md](worklogs/week-01.md): Nhật ký phân bổ thời gian làm việc thực tế của sinh viên trong Tuần 1 (`8 giờ 20 phút`).
 - [worklogs/week-02.md](worklogs/week-02.md): Nhật ký phân bổ thời gian làm việc thực tế của sinh viên trong Tuần 2 (`13 giờ 57 phút`).
-- [tasks/todo.md](../tasks/todo.md): Bảng phân công công việc và checklist tiến độ Tuần 1–2.
+- [worklogs/week-03.md](worklogs/week-03.md): Nhật ký phân bổ thời gian làm việc thực tế của sinh viên trong Tuần 3 (`10 giờ 50 phút`).
+- [tasks/todo.md](../tasks/todo.md): Bảng phân công công việc và checklist tiến độ Tuần 1–3.
 
 ## 5. Evidence (Minh chứng)
 
 - [evidence-checklist.md](evidence-checklist.md): Danh sách 8 ảnh minh chứng AWS Console Tuần 1 kèm đường dẫn trực tiếp tới `evidence/week-01/github-public/`.
 - [`evidence/week-02/github-public/`](../evidence/week-02/github-public/): Thư mục `6` ảnh minh chứng AWS Console Tuần 2 (`01-lambda-functions.png` → `06-cloudwatch-logs.png`).
+- [`evidence/week-03/github-public/`](../evidence/week-03/github-public/): Thư mục `14` ảnh minh chứng AWS Console Tuần 3 (`01-lambda-monitoring.png` → `14-cloudwatch-alarm-detail.png`).
 
 ## 6. Testing & Deployment (Kiểm thử & Triển khai)
 
@@ -37,6 +39,8 @@ Trang điều hướng tổng hợp toàn bộ tài liệu của dự án trên 
 - [week2-security-cost-report.md](week2-security-cost-report.md): Báo cáo rà soát bảo mật IAM `LabRole`, S3, Secrets Manager, Log retention 14 ngày và chi phí AWS (Phiên 4).
 - [week2-testing-evidence-summary.md](week2-testing-evidence-summary.md): Tổng hợp bộ test `28/28` pytest (làm rõ chênh lệch `40` vs `28`), `compileall`, `cfn-lint` và minh chứng Tuần 2 (Phiên 5).
 - [week2-final-report.md](week2-final-report.md): Báo cáo tổng kết, nghiệm thu và bàn giao toàn bộ kết quả Tuần 2 (Phiên 7).
+- [week3-integration-security-cost-report.md](week3-integration-security-cost-report.md): Báo cáo kiểm thử tích hợp E2E, rà soát bảo mật IAM `LabRole`, Log Retention 14 ngày và chi phí AWS Tuần 3 (Phiên 6).
+- [week3-final-report.md](week3-final-report.md): Báo cáo tổng kết, nghiệm thu và bàn giao toàn bộ kết quả Tuần 3 (Phiên 7).
 
 ## 7. AI Usage (Khai báo sử dụng AI)
 

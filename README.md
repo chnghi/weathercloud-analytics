@@ -143,6 +143,7 @@ Hướng dẫn triển khai chi tiết CloudFormation, đóng gói Lambda, chạ
 
 - **Tuần 1**: Đầy đủ 8 ảnh minh chứng AWS Console tại `evidence/week-01/github-public/` ([docs/evidence-checklist.md](docs/evidence-checklist.md)).
 - **Tuần 2**: Đã hoàn thành minh chứng kỹ thuật qua 5 báo cáo AWS CLI/Logs/Athena trong `docs/week2-*.md` và `6` ảnh AWS Console tại `evidence/week-02/github-public/`: `01-lambda-functions.png`, `02-secrets-manager.png`, `03-s3-datalake.png`, `04-glue-etl-job.png`, `05-athena-queries.png`, `06-cloudwatch-logs.png` (chi tiết tại [docs/week2-deployment-guide.md](docs/week2-deployment-guide.md#6-checklist-ảnh-minh-chứng-aws-console-tuần-2)).
+- **Tuần 3**: Đầy đủ `14` ảnh minh chứng AWS Console tại [`evidence/week-03/github-public/`](evidence/week-03/github-public/) (`01-lambda-monitoring.png` → `14-cloudwatch-alarm-detail.png`), báo cáo tích hợp/bảo mật/chi phí ([docs/week3-integration-security-cost-report.md](docs/week3-integration-security-cost-report.md)) và báo cáo tổng kết ([docs/week3-final-report.md](docs/week3-final-report.md)).
 
 ## 16. Lịch sử phát triển GitHub
 
@@ -182,6 +183,18 @@ Hướng dẫn triển khai chi tiết CloudFormation, đóng gói Lambda, chạ
 
 - Xem lịch sử commit đầy đủ trên GitHub: [commits/develop](https://github.com/chnghi/weathercloud-analytics/commits/develop)
 - Báo cáo tổng kết Tuần 2: [docs/week2-final-report.md](docs/week2-final-report.md) | Nhật ký Tuần 2: [docs/worklogs/week-02.md](docs/worklogs/week-02.md) | Phân công: [tasks/todo.md](tasks/todo.md)
+
+### Tuần 3 (`18/12/2026 – 25/12/2026`, `5` commit kỹ thuật)
+
+| STT | Commit | Thời gian UTC+7 | Nội dung |
+|---:|---|---|---|
+| 1 | [`853b2ef`](https://github.com/chnghi/weathercloud-analytics/commit/853b2ef) | 19/12/2026 12:32:45 | Triển khai Lambda giám sát và Step Functions |
+| 2 | [`63ca0fd`](https://github.com/chnghi/weathercloud-analytics/commit/63ca0fd) | 19/12/2026 13:45:36 | Kiểm thử Retry, Catch, SQS DLQ và SNS |
+| 3 | [`6d1ded5`](https://github.com/chnghi/weathercloud-analytics/commit/6d1ded5) | 19/12/2026 18:26:59 | Triển khai EventBridge tự động thu thập dữ liệu |
+| 4 | [`0e030e8`](https://github.com/chnghi/weathercloud-analytics/commit/0e030e8) | 19/12/2026 19:32:02 | Triển khai CloudWatch Custom Metrics và Alarms |
+| 5 | [`60d846f`](https://github.com/chnghi/weathercloud-analytics/commit/60d846f) | 19/12/2026 22:01:42 | Kiểm thử tích hợp, bảo mật IAM và chi phí AWS |
+
+- Báo cáo tổng kết Tuần 3: [docs/week3-final-report.md](docs/week3-final-report.md) | Tích hợp, Bảo mật & Chi phí: [docs/week3-integration-security-cost-report.md](docs/week3-integration-security-cost-report.md) | Nhật ký Tuần 3: [docs/worklogs/week-03.md](docs/worklogs/week-03.md) | Khai báo AI: [docs/ai-usage.md](docs/ai-usage.md) | Minh chứng: [`evidence/week-03/github-public/`](evidence/week-03/github-public/) (`14` ảnh) | Trạng thái kiểm thử: **`63/63` pytest PASS**.
 - **Ghi chú**:
   - Thời gian trình bày theo giờ Việt Nam (`UTC+7`).
   - Thời gian commit và thời gian push là hai thông tin khác nhau; thời gian commit không đại diện cho thời lượng làm việc thực tế của sinh viên.
@@ -194,7 +207,7 @@ Hướng dẫn triển khai chi tiết CloudFormation, đóng gói Lambda, chạ
 |---|---|---|
 | **Tuần 1** | Nghiên cứu dịch vụ AWS; Thiết kế kiến trúc; Kiểm tra `LabRole` và VPC; Tạo S3 Bucket; Cấu hình bảo mật; Resource Tags; Minh chứng và báo cáo | **Hoàn thành** |
 | **Tuần 2** | Data Ingestion; Data Quality; Historical Backfill; Lambda; Secrets Manager; Glue và Athena | **Hoàn thành** |
-| **Tuần 3** | EventBridge; Step Functions; Retry và DLQ; CloudWatch; SNS; Monitoring | Chưa thực hiện |
+| **Tuần 3** | EventBridge; Step Functions; Retry và DLQ; CloudWatch Custom Metrics & Alarms; SNS; Kiểm thử E2E (`63/63` pytest) | **Hoàn thành** |
 | **Tuần 4** | Kiểm thử tổng thể; Đo SLA; Tối ưu chi phí; Dọn dẹp tài nguyên; Báo cáo và demo | Chưa thực hiện |
 
 ## 18. Thành viên và vai trò

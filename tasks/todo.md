@@ -90,6 +90,34 @@
 
 ---
 
-## Tuần 3–4 — Điều phối, Giám sát & Dashboard *(Chưa triển khai)*
+## Tuần 3 — Điều phối, Xử lý lỗi, Tự động hóa & Giám sát (18/12 – 25/12/2026)
 
-- [ ] EventBridge, Step Functions, SQS DLQ, SNS, CloudWatch Alarm và kết nối Dashboard dữ liệu AWS.
+### Triển khai và kiểm thử kỹ thuật Tuần 3
+- [x] Rà soát nền tảng Tuần 2 (`8ece800`) và tách hạ tầng CloudFormation Tuần 3 (`infrastructure/cloudformation/weathercloud-tuan3.yaml`, `cfn-lint` sạch).
+- [x] Triển khai Lambda giám sát `weathercloud-giam-sat` và Step Functions Standard Workflow `weathercloud-pipeline` (execution thành công `8,340s`).
+- [x] Kiểm thử Retry, Catch, SQS DLQ (`weathercloud-dlq`), SNS Email (`weathercloud-canh-bao-topic`, nhánh lỗi `15,706s` và hồi quy `8,247s`).
+- [x] Triển khai Amazon EventBridge `weathercloud-lich-thu-thap-60p` (`rate(60 minutes)`, `DISABLED` ngoài lúc test) & `weathercloud-eventbridge-dlq` (kích hoạt tự động `8,177s`).
+- [x] Triển khai 8 CloudWatch Custom Metrics (`WeatherCloud/Pipeline`), Stale Data Detection (`> 90` phút) & 5 CloudWatch Alarms (`weathercloud-dlq-co-loi` kích hoạt `ALARM -> SNS Succeeded`).
+- [x] Kiểm thử tích hợp E2E (`8,255s`, `4/4` bản ghi S3), rà soát IAM `LabRole`, 5 Log Groups retention 14 ngày & chi phí Cost Explorer (`0,0972 USD`).
+- [x] Kiểm thử tự động toàn dự án (`63/63` pytest PASS, `compileall=0`, `cfn-lint=0`) và thu thập đủ `14` ảnh minh chứng AWS Console (`evidence/week-03/github-public/`).
+- [x] Hoàn thiện nhật ký (`docs/worklogs/week-03.md`), khai báo AI (`docs/ai-usage.md`), báo cáo tổng kết (`docs/week3-final-report.md`) và đồng bộ `README.md`.
+
+### Bảng phân công công việc Tuần 3
+
+- **Người phụ trách**: Châu Hữu Nghị — MSSV `24110036` — **Trưởng nhóm**
+
+| STT | Hạng mục công việc | Sản phẩm đầu ra | Trạng thái |
+|---:|---|---|---|
+| 1 | Rà soát nền tảng Tuần 2 & thiết kế kiến trúc Tuần 3 | Kế thừa `8ece800`, stack `weathercloud-tuan3.yaml` | Hoàn thành |
+| 2 | Triển khai Lambda `weathercloud-giam-sat` & Step Functions `weathercloud-pipeline` | Commit `853b2ef`, execution `8,340s`, ảnh `01`–`03` | Hoàn thành |
+| 3 | Kiểm thử Retry, Catch, SQS `weathercloud-dlq` & SNS `weathercloud-canh-bao-topic` | Commit `63ca0fd`, nhánh lỗi `15,706s` + email thật + hồi quy `8,247s`, ảnh `04`–`07` | Hoàn thành |
+| 4 | Triển khai Amazon EventBridge `rate(60 minutes)` & `weathercloud-eventbridge-dlq` | Commit `6d1ded5`, kích hoạt tự động `8,177s`, Rule `DISABLED`, ảnh `08`–`11` | Hoàn thành |
+| 5 | Thiết kế và triển khai CloudWatch Custom Metrics (8 chỉ số), Stale Data Detection & 5 CloudWatch Alarms | Commit `0e030e8`, `weathercloud-dlq-co-loi` kích hoạt `ALARM -> SNS Succeeded`, ảnh `12`–`14` | Hoàn thành |
+| 6 | Kiểm thử tích hợp E2E, rà soát IAM `LabRole`, 5 Log Groups retention 14 ngày & chi phí AWS | Commit `60d846f`, E2E `8,255s`, `63/63` pytest, Cost Explorer `0,0972 USD` | Hoàn thành |
+| 7 | Hoàn thiện tài liệu, nhật ký, khai báo AI và báo cáo tổng kết Tuần 3 | Worklog, AI usage, báo cáo tổng kết Tuần 3 & README | Hoàn thành |
+
+---
+
+## Tuần 4 — Kiểm thử tổng thể, Dashboard & Bàn giao *(25/12/2026 – 01/01/2027, Chưa triển khai)*
+
+- [ ] CloudWatch Dashboard tổng hợp, đo SLA toàn hệ thống, S3 Lifecycle 90 ngày, kiểm thử tổng thể và hoàn thiện bàn giao đồ án.

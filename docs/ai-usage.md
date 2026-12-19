@@ -46,3 +46,34 @@
 - Sinh viên giữ vai trò chủ trì, quyết định phương án triển khai và chịu trách nhiệm về kết quả đề tài.
 - Các kết quả do AI hỗ trợ được sinh viên kiểm tra và nghiệm thu trước khi sử dụng.
 - Không sử dụng AI để tạo dữ liệu, kết quả kiểm thử hoặc hình ảnh minh chứng giả.
+
+---
+
+# Khai báo Sử dụng Công cụ AI — Tuần 3
+
+- **Giai đoạn**: Tuần 3 (`18/12/2026 – 25/12/2026`)
+
+## 1. Bảng khai báo AI (Tuần 3)
+
+| Công cụ AI | Phiên bản/Model | Mục đích sử dụng | Nội dung AI hỗ trợ | Công việc do sinh viên thực hiện |
+|---|---|---|---|---|
+| **ChatGPT** | GPT-6.2 Thinking | Tham khảo kiến trúc và phương án triển khai điều phối, giám sát Tuần 3 | Gợi ý phương án triển khai theo phiên và tiêu chí nghiệm thu kỹ thuật | Đối chiếu yêu cầu đề tài, lựa chọn cấu hình phù hợp AWS Learner Lab và nghiệm thu kết quả từng phiên |
+| **Antigravity** | Gemini 4 Hydrogen Medium | Hỗ trợ kiểm thử và thu thập minh chứng AWS Console | Kịch bản kiểm thử, báo cáo đối chiếu kỹ thuật và hỗ trợ chụp ảnh minh chứng qua Chrome DevTools MCP | Phụ trách thiết kế, lập trình, điều phối từng phiên triển khai, kiểm duyệt minh chứng và kiểm soát mọi thao tác commit/push trên GitHub |
+
+## 2. Khai báo chi tiết (Tuần 3)
+
+**ChatGPT — GPT-6.2 Thinking**
+- **Prompt**: Tham khảo kiến trúc và phương án triển khai AWS Step Functions, Retry/Catch, SQS DLQ, SNS và Amazon EventBridge trong Tuần 3.
+- **AI tạo ra**: Gợi ý phương án triển khai theo phiên và tiêu chí nghiệm thu kỹ thuật.
+- **Sinh viên đã sửa**: Đối chiếu yêu cầu đề tài, lựa chọn cấu hình phù hợp AWS Learner Lab và nghiệm thu kết quả từng phiên.
+
+**Antigravity — Gemini 4 Hydrogen Medium**
+- **Prompt**: Hỗ trợ kiểm thử, thu thập ảnh minh chứng AWS Console thuộc phạm vi Tuần 3 của WeatherCloud Analytics.
+- **AI tạo ra**: Kịch bản kiểm thử, báo cáo đối chiếu kỹ thuật và hỗ trợ chụp ảnh minh chứng qua Chrome DevTools MCP.
+- **Sinh viên đã sửa**: Phụ trách thiết kế, lập trình, điều phối từng phiên triển khai, kiểm duyệt minh chứng và kiểm soát mọi thao tác commit/push trên GitHub.
+
+## 3. Cam kết học thuật (Tuần 3)
+
+- Sinh viên giữ vai trò chủ trì, quyết định phương án triển khai và chịu trách nhiệm về kết quả đề tài.
+- Các kết quả do AI hỗ trợ được sinh viên kiểm tra và nghiệm thu trước khi sử dụng.
+- Không sử dụng AI để tạo dữ liệu, kết quả kiểm thử hoặc hình ảnh minh chứng giả.
