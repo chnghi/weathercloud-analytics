@@ -94,9 +94,68 @@ def test_du_bao_24h_tai_cutoff_va_thong_ke() -> None:
 
 
 def test_chuan_bi_du_lieu_va_svg_san_co(tmp_path: Path) -> None:
-    summary = chuan_bi_du_lieu(Path("dashboard/data/latest.json"), tmp_path)
+    """Kiem thu chuan bi chuoi 720h bang synthetic snapshot deterministic (khong dung latest.json cuc bo)."""
+    from datetime import datetime, timedelta, timezone
+
+    # Synthetic snapshot chi phuc vu unit test doc lap tren CI (khong phai du lieu nghien cuu thuc nghiem).
+    t0 = datetime(2026, 11, 9, 0, 0, tzinfo=timezone.utc)
+    aq_records = []
+    weather_records = []
+    for i in range(720):
+        ts = (t0 + timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        aq_records.append(
+            {
+                "id_ban_ghi": f"open_meteo_khong_khi_{i}",
+                "nguon": "open_meteo",
+                "loai_du_lieu": "chat_luong_khong_khi",
+                "dia_diem": "Ho Chi Minh City",
+                "thoi_gian_utc": ts,
+                "aqi": 40.0 + (i % 24),
+                "tieu_chuan_aqi": "european_aqi",
+                "thang_aqi": "0-500",
+                "pm2_5": 20.0 + (i % 24) * 0.5,
+                "pm10": 22.0 + (i % 24) * 0.5,
+                "che_do_thu_thap": "lich_su",
+            }
+        )
+        weather_records.append(
+            {
+                "id_ban_ghi": f"open_meteo_thoi_tiet_{i}",
+                "nguon": "open_meteo",
+                "loai_du_lieu": "thoi_tiet",
+                "dia_diem": "Ho Chi Minh City",
+                "thoi_gian_utc": ts,
+                "nhiet_do_c": 27.0 + (i % 12) * 0.3,
+                "do_am_phan_tram": 80.0 - (i % 10),
+                "luong_mua_mm": 0.0,
+                "toc_do_gio_kmh": 4.0 + (i % 5),
+                "che_do_thu_thap": "lich_su",
+            }
+        )
+
+    syn_snap = tmp_path / "synthetic_snapshot.json"
+    syn_snap.write_text(
+        json.dumps(
+            {
+                "cap_nhat_luc_utc": "2026-12-27T11:28:23Z",
+                "dia_diem": "Ho Chi Minh City",
+                "thoi_tiet": weather_records,
+                "chat_luong_khong_khi": aq_records,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "prep"
+    summary = chuan_bi_du_lieu(syn_snap, out_dir)
+    assert summary["selected_source"] == "open_meteo"
     assert summary["contiguous_series"]["length_hours"] == 720
     assert summary["contiguous_series"]["missing_weather_join_count"] == 0
+    assert summary["contiguous_series"]["start_utc"] == "2026-11-09T00:00:00Z"
+    assert summary["contiguous_series"]["end_utc"] == "2026-12-08T23:00:00Z"
+    assert (out_dir / "prepared_series.json").exists()
+    assert (out_dir / "dataset_summary.json").exists()
+    assert (out_dir / "window_manifest.json").exists()
 
     charts = tao_tat_ca_bieu_do(Path("docs/forecasting/results"), tmp_path / "charts")
     assert len(charts) == 4

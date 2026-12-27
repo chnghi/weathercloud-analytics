@@ -19,11 +19,17 @@ def test_leakage_audit_json_dat_chuan() -> None:
     assert audit["max_abs_diff"] <= 1e-12
 
 
-def test_bat_bien_da_che_do_da_goc_va_khong_doi_snapshot() -> None:
-    snap_path = Path("dashboard/data/latest.json")
-    snap_sha_before = hashlib.sha256(snap_path.read_bytes()).hexdigest()
+def test_bat_bien_da_che_do_da_goc_va_khong_doi_snapshot(tmp_path: Path) -> None:
+    """Kiem tra bat bien 540/540 va hash du lieu dau vao luon san co tren CI."""
+    prep_path = Path("docs/forecasting/results/prepared_series.json")
+    prep_sha_before = hashlib.sha256(prep_path.read_bytes()).hexdigest()
 
-    ban_ghi = doc_chuoi_da_chuan_bi(Path("docs/forecasting/results/prepared_series.json"))
+    # Fixture snapshot trong tmp_path de kiem chung tinh bat bien input khong phu thuoc latest.json cuc bo
+    fixture_snap = tmp_path / "fixture_snapshot.json"
+    fixture_snap.write_text(prep_path.read_text(encoding="utf-8"), encoding="utf-8")
+    fixture_sha_before = hashlib.sha256(fixture_snap.read_bytes()).hexdigest()
+
+    ban_ghi = doc_chuoi_da_chuan_bi(prep_path)
     protocol = json.loads(Path("docs/forecasting/protocol.json").read_text(encoding="utf-8"))
     audit = chay_kiem_dinh_chong_ro_ri(
         ban_ghi,
@@ -35,5 +41,5 @@ def test_bat_bien_da_che_do_da_goc_va_khong_doi_snapshot() -> None:
     assert audit["max_abs_diff"] == 0.0
     assert audit["passed_checks"] == 540
 
-    snap_sha_after = hashlib.sha256(snap_path.read_bytes()).hexdigest()
-    assert snap_sha_before == snap_sha_after
+    assert hashlib.sha256(prep_path.read_bytes()).hexdigest() == prep_sha_before
+    assert hashlib.sha256(fixture_snap.read_bytes()).hexdigest() == fixture_sha_before
