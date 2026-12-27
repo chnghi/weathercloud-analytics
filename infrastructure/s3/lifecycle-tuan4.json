@@ -1,0 +1,36 @@
+{
+  "Rules": [
+    {
+      "ID": "weathercloud-raw-transition-90d",
+      "Filter": {
+        "And": {
+          "Prefix": "raw/",
+          "ObjectSizeGreaterThan": 131072
+        }
+      },
+      "Status": "Enabled",
+      "Transitions": [
+        {
+          "Days": 90,
+          "StorageClass": "STANDARD_IA"
+        }
+      ]
+    },
+    {
+      "ID": "weathercloud-processed-transition-90d",
+      "Filter": {
+        "And": {
+          "Prefix": "processed/",
+          "ObjectSizeGreaterThan": 131072
+        }
+      },
+      "Status": "Enabled",
+      "Transitions": [
+        {
+          "Days": 90,
+          "StorageClass": "STANDARD_IA"
+        }
+      ]
+    }
+  ]
+}
