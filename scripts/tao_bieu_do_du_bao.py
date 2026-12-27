@@ -81,7 +81,8 @@ def ve_bieu_do_so_sanh_mae(metrics_rows: list[dict[str, Any]], out_path: Path) -
         lx += 145
 
     svg.append("</svg>\n")
-    out_path.write_text("\n".join(svg), encoding="utf-8")
+    with out_path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(svg))
 
 
 def ve_bieu_do_horizon_pm25(horizon_rows: list[dict[str, Any]], out_path: Path) -> None:
@@ -134,7 +135,8 @@ def ve_bieu_do_horizon_pm25(horizon_rows: list[dict[str, Any]], out_path: Path) 
         lx += 155
 
     svg.append("</svg>\n")
-    out_path.write_text("\n".join(svg), encoding="utf-8")
+    with out_path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(svg))
 
 
 def ve_bieu_do_du_bao_24h(forecast_data: dict[str, Any], out_path: Path) -> None:
@@ -181,7 +183,8 @@ def ve_bieu_do_du_bao_24h(forecast_data: dict[str, Any], out_path: Path) -> None
     svg.append('  <text x="503" y="393" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Point Forecast (Ridge AR)</text>')
 
     svg.append("</svg>\n")
-    out_path.write_text("\n".join(svg), encoding="utf-8")
+    with out_path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(svg))
 
 
 def ve_bieu_do_actual_vs_pred(pred_rows: list[dict[str, Any]], out_path: Path) -> None:
@@ -227,7 +230,8 @@ def ve_bieu_do_actual_vs_pred(pred_rows: list[dict[str, Any]], out_path: Path) -
     svg.append('  <text x="465" y="393" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">90% Empirical PI</text>')
 
     svg.append("</svg>\n")
-    out_path.write_text("\n".join(svg), encoding="utf-8")
+    with out_path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(svg))
 
 
 def tao_tat_ca_bieu_do(results_dir: Path, charts_dir: Path) -> list[Path]:

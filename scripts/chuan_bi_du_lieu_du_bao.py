@@ -218,27 +218,23 @@ def chuan_bi_du_lieu(snapshot_path: Path, thu_muc_ket_qua: Path) -> dict[str, An
     }
 
     thu_muc_ket_qua.mkdir(parents=True, exist_ok=True)
-    (thu_muc_ket_qua / "prepared_series.json").write_text(
-        json.dumps(
-            {
-                "source_snapshot_sha256": snapshot_sha256,
-                "source": "open_meteo",
-                "records": ban_ghi_chuan,
-            },
-            indent=2,
-            ensure_ascii=False,
+    with (thu_muc_ket_qua / "prepared_series.json").open("w", encoding="utf-8", newline="\n") as f:
+        f.write(
+            json.dumps(
+                {
+                    "source_snapshot_sha256": snapshot_sha256,
+                    "source": "open_meteo",
+                    "records": ban_ghi_chuan,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+            + "\n"
         )
-        + "\n",
-        encoding="utf-8",
-    )
-    (thu_muc_ket_qua / "dataset_summary.json").write_text(
-        json.dumps(tom_tat, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    (thu_muc_ket_qua / "window_manifest.json").write_text(
-        json.dumps(cua_so, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    with (thu_muc_ket_qua / "dataset_summary.json").open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(tom_tat, indent=2, ensure_ascii=False) + "\n")
+    with (thu_muc_ket_qua / "window_manifest.json").open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(cua_so, indent=2, ensure_ascii=False) + "\n")
     return tom_tat
 
 

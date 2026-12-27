@@ -371,18 +371,27 @@ def danh_gia_toan_bo(
         "leakage_total_checks": leakage_audit["total_checks"],
         "leakage_max_abs_diff": leakage_audit["max_abs_diff"],
     }
-    (output_dir / "model_comparison.json").write_text(
-        json.dumps(comparison, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    _ghi_text_lf(
+        output_dir / "model_comparison.json",
+        json.dumps(comparison, indent=2, ensure_ascii=False) + "\n",
     )
-    (output_dir / "leakage_audit.json").write_text(
-        json.dumps(leakage_audit, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    _ghi_text_lf(
+        output_dir / "leakage_audit.json",
+        json.dumps(leakage_audit, indent=2, ensure_ascii=False) + "\n",
     )
-    (output_dir / "forecast_24h.json").write_text(
-        json.dumps(forecast_24h, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    _ghi_text_lf(
+        output_dir / "forecast_24h.json",
+        json.dumps(forecast_24h, indent=2, ensure_ascii=False) + "\n",
     )
 
     _ghi_sha256_manifest(output_dir)
     return comparison
+
+
+def _ghi_text_lf(duong_dan: Path, noi_dung: str) -> None:
+    """Ghi van ban UTF-8 voi line ending LF (\\n) nhat quan da nen tang."""
+    with duong_dan.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(noi_dung)
 
 
 def _ghi_csv(duong_dan: Path, rows: list[dict[str, Any]]) -> None:
@@ -390,7 +399,7 @@ def _ghi_csv(duong_dan: Path, rows: list[dict[str, Any]]) -> None:
         return
     fieldnames = list(rows[0].keys())
     with duong_dan.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -401,7 +410,7 @@ def _ghi_sha256_manifest(output_dir: Path) -> None:
         if p.is_file() and p.name != "SHA256SUMS.txt":
             digest = hashlib.sha256(p.read_bytes()).hexdigest()
             manifest_lines.append(f"{digest}  {p.name}")
-    (output_dir / "SHA256SUMS.txt").write_text("\n".join(manifest_lines) + "\n", encoding="utf-8")
+    _ghi_text_lf(output_dir / "SHA256SUMS.txt", "\n".join(manifest_lines) + "\n")
 
 
 def main() -> None:

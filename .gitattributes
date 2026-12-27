@@ -1,0 +1,7 @@
+# Bao dam artifact van ban du bao giu nguyen byte LF (\n) giua Windows va Linux
+docs/forecasting/results/*.csv text eol=lf
+docs/forecasting/results/*.json text eol=lf
+docs/forecasting/results/*.txt text eol=lf
+docs/forecasting/charts/*.svg text eol=lf
+docs/forecasting/*.json text eol=lf
+docs/forecasting/*.md text eol=lf
