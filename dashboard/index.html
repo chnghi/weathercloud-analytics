@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherCloud Analytics — Weather &amp; Air Quality Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="thanh-tieu-de">
+    <div class="khung-noi-dung header-flex">
+      <div>
+        <h1>WeatherCloud Analytics</h1>
+        <p class="mo-ta">Weather &amp; Air Quality Dashboard — TP. Hồ Chí Minh (Hiển thị: Asia/Ho_Chi_Minh)</p>
+      </div>
+      <div class="bo-loc-nhom">
+        <div class="bo-loc-box">
+          <label for="bo-loc-thoi-gian">Thời gian:</label>
+          <select id="bo-loc-thoi-gian">
+            <option value="24h">24 giờ cuối</option>
+            <option value="7d">7 ngày cuối</option>
+            <option value="30d" selected>30 ngày</option>
+            <option value="all">Tất cả</option>
+          </select>
+        </div>
+        <div class="bo-loc-box">
+          <label for="bo-loc-nguon">Nguồn:</label>
+          <select id="bo-loc-nguon">
+            <option value="all" selected>Tất cả nguồn</option>
+            <option value="open_meteo">Open-Meteo</option>
+            <option value="openweather">OpenWeather</option>
+            <option value="visual_crossing">Visual Crossing</option>
+          </select>
+        </div>
+        <button id="nut-tai-lai" type="button" class="nut-tai-lai" title="Tải lại tệp snapshot cục bộ data/latest.json">
+          Tải lại snapshot
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="khung-noi-dung">
+    <section id="trang-thai-he-thong" class="thanh-trang-thai">
+      <span id="nhan-trang-thai">Đang tải dữ liệu...</span>
+      <span id="thoi-gian-cap-nhat">Xuất snapshot lúc: --</span>
+    </section>
+
+    <section class="luoi-the">
+      <article class="the-chi-so">
+        <h3>Địa điểm quan sát</h3>
+        <p class="gia-tri gia-tri-chu" id="kpi-dia-diem">TP. Hồ Chí Minh</p>
+        <span class="don-vi" id="kpi-nguon-du-lieu">Nguồn: --</span>
+      </article>
+      <article class="the-chi-so">
+        <h3>Quan sát gần nhất</h3>
+        <p class="gia-tri gia-tri-chu" id="kpi-quan-sat-luc">--</p>
+        <span class="don-vi" id="kpi-trang-thai-du-lieu">Chờ dữ liệu</span>
+      </article>
+      <article class="the-chi-so">
+        <h3>Nhiệt độ</h3>
+        <p class="gia-tri" id="kpi-nhiet-do">--</p>
+        <span class="don-vi">°C</span>
+      </article>
+      <article class="the-chi-so">
+        <h3>Độ ẩm</h3>
+        <p class="gia-tri" id="kpi-do-am">--</p>
+        <span class="don-vi">%</span>
+      </article>
+      <article class="the-chi-so">
+        <h3>Tốc độ gió</h3>
+        <p class="gia-tri" id="kpi-toc-do-gio">--</p>
+        <span class="don-vi">km/h</span>
+      </article>
+      <article class="the-chi-so">
+        <h3>Chỉ số AQI</h3>
+        <p class="gia-tri" id="kpi-aqi">--</p>
+        <span class="don-vi" id="kpi-aqi-chuan">Chưa có tiêu chuẩn</span>
+      </article>
+      <article class="the-chi-so">
+        <h3>PM2.5 / PM10</h3>
+        <p class="gia-tri" id="kpi-pm">--</p>
+        <span class="don-vi">µg/m³</span>
+      </article>
+    </section>
+
+    <section class="thong-tin-nguon">
+      <h2>Thống kê tổng hợp (Trung bình / Cao nhất / Thấp nhất)</h2>
+      <div class="khung-bang">
+        <table class="bang-du-lieu">
+          <thead>
+            <tr>
+              <th>Chỉ số</th>
+              <th>Đơn vị</th>
+              <th>Trung bình</th>
+              <th>Cao nhất</th>
+              <th>Thấp nhất</th>
+            </tr>
+          </thead>
+          <tbody id="bang-thong-ke-chi-so">
+            <tr><td colspan="5">Chưa có dữ liệu.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="luoi-bieu-do">
+      <div class="hop-bieu-do">
+        <h2>Xu hướng Nhiệt độ (°C) — So sánh nguồn</h2>
+        <canvas id="bieu-do-nhiet-do"></canvas>
+      </div>
+      <div class="hop-bieu-do">
+        <h2>Xu hướng Độ ẩm (%) &amp; Tốc độ gió (km/h)</h2>
+        <canvas id="bieu-do-do-am-gio"></canvas>
+      </div>
+      <div class="hop-bieu-do">
+        <h2>Bụi mịn PM2.5 &amp; PM10 (µg/m³) — So sánh nguồn</h2>
+        <canvas id="bieu-do-bui-min"></canvas>
+      </div>
+      <div class="hop-bieu-do">
+        <h2>Chỉ số AQI theo từng thang đo độc lập</h2>
+        <p class="ghi-chu-nho">Không trộn hoặc tính trung bình giữa European AQI (0–500, trục trái) và OpenWeather AQI (1–5, trục phải).</p>
+        <canvas id="bieu-do-aqi"></canvas>
+      </div>
+    </section>
+
+    <section class="thong-tin-nguon">
+      <h2>Chất lượng dữ liệu &amp; Nguồn Snapshot AWS</h2>
+      <p class="ghi-chu-nho" id="ghi-chu-snapshot">
+        Nguồn dữ liệu: Snapshot JSON xuất từ Amazon S3 <code>processed/</code> (không phải kết nối realtime).
+        Để đồng bộ dữ liệu mới nhất từ AWS, chạy <code>python scripts/xuat_dashboard_tu_aws.py</code>.
+      </p>
+      <div class="khung-bang">
+        <table class="bang-du-lieu">
+          <thead>
+            <tr>
+              <th>Nguồn &amp; Luồng</th>
+              <th>Mốc thời gian</th>
+              <th>Bản ghi hợp lệ</th>
+              <th>Quarantine (S3)</th>
+              <th>Thiếu mốc</th>
+              <th>Độ phủ tập hiện tại</th>
+            </tr>
+          </thead>
+          <tbody id="bang-do-day-du">
+            <tr><td colspan="6">Chưa có dữ liệu để thống kê.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="thong-tin-nguon">
+      <h2>Thông tin nguồn cung cấp dữ liệu</h2>
+      <div class="bang-nguon">
+        <div><strong>Open-Meteo:</strong> Thời tiết (nhiệt độ °C, độ ẩm %, mưa mm, gió km/h) &amp; Chất lượng không khí (European AQI 0–500, PM2.5, PM10 µg/m³).</div>
+        <div><strong>OpenWeather:</strong> Air Pollution API (thang AQI 1–5, PM2.5, PM10, CO, NO2, SO2, O3 µg/m³).</div>
+        <div><strong>Visual Crossing:</strong> Timeline Weather API (nhiệt độ °C, độ ẩm %, lượng mưa mm, tốc độ gió km/h).</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
