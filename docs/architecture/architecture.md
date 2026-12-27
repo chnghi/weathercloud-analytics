@@ -185,3 +185,15 @@ Dựa theo khuyến nghị chính thức của AWS Step Functions & SQS:
 | **4. Performance Efficiency** *(Hiệu năng)* | Chuyển đổi JSONL sang Parquet (nén Snappy) bằng Glue ETL (`partitionOverwriteMode = dynamic`), phân vùng Hive-style (`nguon/nam/thang/ngay`), Athena chỉ quét partition cần thiết. | Execution Duration trung bình `8,303s`; Athena Q2–Q3 chỉ quét `627–840 B` trên phân vùng `ngay=27` (`34`–`35`). | Coalesce(1) mỗi partition phù hợp dữ liệu nhỏ hiện tại; khi dữ liệu lớn sẽ cần tinh chỉnh số partition/file size. | Dùng Apache Iceberg hoặc tối ưu kích thước file Parquet (~128 MB/file) và tự động hóa compaction theo ngày. |
 | **5. Cost Optimization** *(Tối ưu chi phí)* | Mô hình Serverless (Lambda, Step Functions, Athena trả theo sử dụng), tắt EventBridge khi không đo SLA, CloudWatch Log Retention 14 ngày, S3 Lifecycle 90 ngày → `STANDARD_IA`, Glue chạy theo nhu cầu. | Tổng chi phí tháng 12 đến `27/12/2026` là `$0,3508 USD`; S3 Lifecycle (`06`–`08`), Log Retention 14 ngày (`17`), EventBridge `DISABLED` (`25`). | Cost Allocation Tags bị `AccessDenied` trên Learner Lab; S3 `curated/` tích lũy `124` noncurrent versions sau khi Glue ghi đè lại partition. | Kích hoạt AWS Budgets Alert, Cost Allocation Tags, gom file nhỏ trước khi transition và thêm `NoncurrentVersionExpiration` phù hợp. |
 | **6. Sustainability** *(Bền vững)* | Kiến trúc Serverless theo sự kiện (không duy trì EC2/RDS chạy 24/7), lưu trữ Parquet nén Snappy giảm băng thông quét Athena, Local Snapshot Dashboard tránh hosting dư thừa. | `0` máy chủ ảo chạy nền; Athena quét dữ liệu ở mức byte/KB trên partition thay vì full-scan JSON. | Dữ liệu `curated/` vẫn tạo noncurrent versions khi Glue ETL chạy lại toàn bộ `processed/`. | Chạy Glue ETL tăng dần (incremental/bookmark) theo ngày thay vì đọc lại toàn bộ lịch sử `processed/`. |
+
+
+---
+
+## Kiến trúc Đề xuất Production & Tài liệu Quyết định (Phiên 8F)
+
+- **Sơ đồ Production đề xuất (tách biệt với triển khai Learner Lab):**
+  - [weathercloud-production-architecture.drawio](file:///d:/CloudComputing/WeatherCloud-Analytics/docs/architecture/weathercloud-production-architecture.drawio)
+  - [weathercloud-production-architecture.png](file:///d:/CloudComputing/WeatherCloud-Analytics/docs/architecture/weathercloud-production-architecture.png)
+  - [weathercloud-production-architecture.pdf](file:///d:/CloudComputing/WeatherCloud-Analytics/docs/architecture/weathercloud-production-architecture.pdf)
+- **11 Architecture Decision Records (ADRs):** [docs/architecture/decisions/README.md](file:///d:/CloudComputing/WeatherCloud-Analytics/docs/architecture/decisions/README.md).
+- **AWS Well-Architected 6-Pillar Review:** [docs/architecture/well-architected-review.md](file:///d:/CloudComputing/WeatherCloud-Analytics/docs/architecture/well-architected-review.md).

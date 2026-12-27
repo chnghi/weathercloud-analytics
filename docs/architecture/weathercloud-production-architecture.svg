@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="WeatherCloud Analytics Proposed Production Architecture">
+  <rect width="1280" height="720" rx="14" fill="#0f172a"/>
+  <text x="32" y="42" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">WeatherCloud Analytics — Proposed Production Architecture</text>
+  <text x="32" y="68" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Target Production Design (Separated from AWS Academy Learner Lab): Least-Privilege IAM, Dev/Test/Prod Isolation, Incremental ETL, Secure Dashboard &amp; FinOps</text>
+
+  <!-- CI/CD Banner -->
+  <rect x="32" y="92" width="1216" height="52" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="640" y="123" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">CI/CD &amp; IaC: GitHub Actions (OIDC) → CFN Dev / Test / Prod Stacks → Manual Deployment Approval Gate</text>
+
+  <!-- Column 1: Ingestion & Trigger -->
+  <rect x="32" y="172" width="220" height="110" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="142" y="204" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">External Weather &amp; AQI APIs</text>
+  <text x="142" y="228" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Open-Meteo, OpenWeather,</text>
+  <text x="142" y="246" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Visual Crossing (Multi-City)</text>
+
+  <rect x="32" y="310" width="220" height="110" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="142" y="342" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Amazon EventBridge</text>
+  <text x="142" y="366" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Scheduled Rule (rate 60m)</text>
+  <text x="142" y="384" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">+ Delivery SQS DLQ</text>
+
+  <!-- Column 2: Orchestration & Security -->
+  <rect x="290" y="172" width="260" height="248" rx="10" fill="#1e293b" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="420" y="204" text-anchor="middle" fill="#f472b6" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">AWS Step Functions + 3 Lambdas</text>
+  <text x="420" y="232" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">1. ThuThap (Secrets + Retry)</text>
+  <text x="420" y="254" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">2. KiemTraChuanHoa (DQ + Idemp.)</text>
+  <text x="420" y="276" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">3. GiamSat (AQI + Freshness)</text>
+  <text x="420" y="310" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Catch → Pipeline SQS DLQ + SNS</text>
+  <rect x="312" y="334" width="216" height="66" rx="8" fill="#450a0a" stroke="#f87171" stroke-width="1"/>
+  <text x="420" y="358" text-anchor="middle" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Least-Privilege IAM + KMS CMK</text>
+  <text x="420" y="378" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="11">1 Role/Service (Replaces LabRole)</text>
+
+  <!-- Column 3: Data Lake, ETL & Forecasting -->
+  <rect x="590" y="172" width="330" height="140" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="755" y="204" text-anchor="middle" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Amazon S3 Data Lake (KMS SSE)</text>
+  <text x="755" y="228" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">raw/ → processed/ → quarantine/ → curated/</text>
+  <text x="755" y="250" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Versioning + 90d STANDARD_IA + Noncurrent Expiry</text>
+  <text x="755" y="272" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Block Public Access 4/4 + Cross-Region Backup</text>
+
+  <rect x="590" y="336" width="330" height="110" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="755" y="368" text-anchor="middle" fill="#a5b4fc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Glue Incremental ETL &amp; Catalog</text>
+  <text x="755" y="392" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Job Bookmarks (JSONL → Parquet)</text>
+  <text x="755" y="412" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Athena Partition Projection (nam/thang/ngay)</text>
+
+  <rect x="590" y="470" width="330" height="110" rx="10" fill="#1e293b" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="755" y="502" text-anchor="middle" fill="#2dd4bf" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Scheduled Forecasting Pipeline</text>
+  <text x="755" y="526" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Daily Batch (Lambda/ECS) → 24h Forecast + 90% PI</text>
+  <text x="755" y="546" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Automated Leakage Check &amp; Drift Monitoring</text>
+
+  <!-- Column 4: Serving, Dashboard & FinOps -->
+  <rect x="960" y="172" width="288" height="110" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="1104" y="204" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Amazon Athena Serverless</text>
+  <text x="1104" y="228" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">WorkGroup + QueryResultReuse</text>
+  <text x="1104" y="248" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Scan Limit Guardrails per Query</text>
+
+  <rect x="960" y="310" width="288" height="136" rx="10" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="1104" y="342" text-anchor="middle" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Secure Web Dashboard</text>
+  <text x="1104" y="366" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">CloudFront + WAF + Cognito Auth</text>
+  <text x="1104" y="388" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">API Gateway / Private S3 Origin</text>
+  <text x="1104" y="410" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">(Replaces Local Snapshot Mode)</text>
+
+  <rect x="960" y="470" width="288" height="110" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+  <text x="1104" y="502" text-anchor="middle" fill="#fde047" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Monitoring &amp; FinOps</text>
+  <text x="1104" y="526" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">CloudWatch Alarms + SNS Alerts</text>
+  <text x="1104" y="546" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">AWS Budgets + Cost Anomaly Detection</text>
+
+  <!-- Arrows -->
+  <line x1="252" y1="227" x2="290" y2="227" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="252" y1="365" x2="290" y2="295" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="550" y1="242" x2="590" y2="242" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="755" y1="312" x2="755" y2="336" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="920" y1="227" x2="960" y2="227" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="920" y1="391" x2="960" y2="378" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="920" y1="525" x2="960" y2="525" stroke="#94a3b8" stroke-width="2"/>
+
+  <!-- Footer Note -->
+  <text x="32" y="655" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Note: This diagram represents the proposed Production target architecture. The current Learner Lab deployment uses LabRole, DISABLED EventBridge, local Dashboard snapshot, and offline Forecasting.</text>
+</svg>

@@ -98,3 +98,14 @@
 - [39-cost-explorer-total-cost.png](../evidence/week-04/github-public/39-cost-explorer-total-cost.png) — Tổng chi phí tháng `12/2026` (`$0,35` từ `2026-12-01` đến `2026-12-27`).
 - [40-cost-explorer-service-breakdown.png](../evidence/week-04/github-public/40-cost-explorer-service-breakdown.png) — Phân bổ chi phí theo từng dịch vụ AWS (`CloudWatch $0,15`, `Secrets Manager $0,13`, `Cost Explorer $0,04`, `Glue $0,02`, `S3 $0,01`).
 - *Lý do không bổ sung ảnh Daily Cost và Cost Allocation Tags:* Giao diện Cost Explorer Daily Granularity dropdown không phản hồi thao tác tự động ổn định và Cost Allocation Tags bị `AccessDeniedException` trên môi trường Learner Lab; không chụp ảnh trùng lặp để tăng số lượng.
+
+
+---
+
+## 6. Bổ sung Phiên 8F: Kịch bản Production có Forecasting & Ngân sách Kiểm thử 8F-B
+
+- **Kịch bản D — Production có Dự báo Định kỳ (1 thành phố, chạy hằng ngày):** Kế thừa Kịch bản B (`~$6,73/tháng` trước / `~$0,67/tháng` sau Free Tier) + bổ sung `1` Lambda/EventBridge chạy dự báo hằng ngày (`30` lượt/tháng, `512 MB × 10s = 150 GB-s`, `~$0,0025/tháng`, nằm trong Free Tier Lambda) + `CloudFront/API Gateway` mức nhẹ (`~$0,10–$0,50/tháng` tùy lưu lượng) + `KMS CMK` (`$1,00/tháng` nếu thay thế `AES256`) + `AWS Budgets` (`2` budgets đầu miễn phí). *Lưu ý: Free Tier không được coi là cam kết vĩnh viễn cho mọi tài khoản.*
+- **Tách biệt chi phí 8F-B (Không cộng chồng vào hóa đơn Cost Explorer `$0,3508`):**
+  - Chi phí đã ghi nhận từ Cost Explorer (`01–27/12/2026`): **`$0,3508 USD`** (`Estimated`).
+  - Chi phí ước tính Athena Benchmark (18 SELECTs Phiên 8D): `< $0,01 USD` (lần chạy `27/12` có độ trễ billing).
+  - Chi phí ước tính các bài live test Phiên 8F-B (`EventBridge Delivery DLQ`, `Live Idempotency`, `S3 Versioning Recovery`, `1` lần `Cost Explorer` cuối kỳ): **`<= $0,02 USD`** (ngân sách lập kế hoạch tối đa `<= $0,10 USD`).

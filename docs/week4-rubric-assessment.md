@@ -5,23 +5,23 @@
 
 ---
 
-## 1. Bảng Điểm Dự kiến Qua 6 Mốc (Trước 8A → 8A → 8B → 8C → 8D → 8E)
+## 1. Bảng Điểm Dự kiến Qua 7 Mốc (Trước 8A → 8A → 8B → 8C → 8D → 8E → 8F)
 
-| STT | Tiêu chí | Tối đa | Sau 8B | Sau 8C | Sau 8D | Sau 8E | Căn cứ & Cải tiến thực tế tại 8E | Hạn chế còn lại |
-|---|---|---:|---:|---:|---:|---:|---|---|
-| 1 | **Architecture** | 15 | 14,5 | 14,5 | 14,5 | **14,5** | Đối chiếu nhất quán Draw.io/PNG/PDF, Well-Architected & CFN (`LabRole` Learner Lab). | `LabRole` dùng chung Learner Lab. |
-| 2 | **AWS Implementation** | 25 | 23,5 | 23,5 | 24,5 | **24,5** | Pipeline + Dashboard 4 viewports + Live Athena Benchmark 18/18 & mục Forecasting mới. | EventBridge DLQ chưa live fault test; S3 Lifecycle `< 90` ngày; Dashboard snapshot cục bộ. |
-| 3 | **Automation & Reproducibility** | 10 | 10,0 | 10,0 | 10,0 | **10,0** | GitHub Actions Run `52136972469` **SUCCESS** + offline analytics & forecasting + SHA-256 manifest. | Chưa deploy AWS account mới. |
-| 4 | **Security & Compliance** | 10 | 9,5 | 10,0 | 10,0 | **10,0** | `AST_SECURITY_ISSUES=[]`, `pip-audit` `0` lỗ hổng, `4/4` IAM JSON hợp lệ, secret scan sạch. | Policy mẫu tham chiếu Production (`LabRole` Learner Lab). |
-| 5 | **Testing & Monitoring** | 10 | 9,5 | 10,0 | 10,0 | **10,0** | Bổ sung 9 test forecasting & leakage audit (`540/540` kiểm tra bất biến `0.0`), 4 SVG & 8 ảnh (`47`–`54`). | SLA `n=3`; dữ liệu Open-Meteo là model history. |
-| 6 | **Cost Management & Cleanup** | 10 | 9,5 | 9,5 | 9,5 | **9,5** | Dự báo A/B nhất quán, `$0,3508`, Recovery Runbook, budget guard Athena `<= $0,10`. | Cleanup chưa thực thi để giữ tài nguyên bảo vệ (`CLEANUP NOT EXECUTED`). |
-| 7 | **Report** | 10 | 6,0 | 6,0 | 7,0 | **7,5** | Bổ sung [week4-forecasting-report.md](week4-forecasting-report.md), `docs/forecasting/*` (CSV/JSON/SVG/SHA-256). | **Phụ thuộc Phiên 9** (Báo cáo cuối kỳ 15–30 trang). |
-| 8 | **Video Demo** | 5 | 0,0 | 0,0 | 0,0 | **0,0** | Chưa quay video demo. | **Phụ thuộc Phiên 9**. |
-| 9 | **Process & AI Usage** | 5 | 4,0 | 4,0 | 4,0 | **4,0** | Minh bạch worklog 1–3 & `ai-usage.md`. | **Phụ thuộc Phiên 9** (Worklog Tuần 4 & AI cuối kỳ). |
-| | **TỔNG CỘNG** | **100** | **86,5** | **87,5** | **89,5** | **90,0** | **Khối kỹ thuật đạt 78,5 / 80** *(loại trừ 20 điểm Phiên 9)*. | Hoàn thiện Phiên 9 để hướng tới **96–99/100**. |
+| STT | Tiêu chí | Tối đa | Sau 8B | Sau 8C | Sau 8D | Sau 8E | Sau 8F | Căn cứ & Cải tiến thực tế tại 8F | Hạn chế còn lại |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | **Architecture** | 15 | 14,5 | 14,5 | 14,5 | 14,5 | **15,0** | Sơ đồ Production (Draw.io/SVG/PNG/PDF), **11 ADRs**, **Well-Architected 6 trụ cột**. | `LabRole` dùng chung trong Learner Lab. |
+| 2 | **AWS Implementation** | 25 | 23,5 | 23,5 | 24,5 | 24,5 | **25,0** | Hoàn thành 3 live test AWS 8F-B (EventBridge Delivery DLQ, Idempotency, S3 Recovery `613,46 ms`) + Cost Explorer + ảnh `59`–`63`. | Chạy cô lập bằng prefix/bus test trong giới hạn Learner Lab. |
+| 3 | **Automation & Reproducibility** | 10 | 10,0 | 10,0 | 10,0 | 10,0 | **10,0** | CI Run `52147462693` **SUCCESS** trên Linux + chuẩn hóa LF + `.gitattributes` + dual clean-clone. | Chưa deploy AWS account mới. |
+| 4 | **Security & Compliance** | 10 | 9,5 | 10,0 | 10,0 | 10,0 | **10,0** | `pip-audit` `0` lỗ hổng, `4/4` IAM JSON hợp lệ, secret scan sạch. | Policy mẫu tham chiếu Production (`LabRole` Learner Lab). |
+| 5 | **Testing & Monitoring** | 10 | 9,5 | 10,0 | 10,0 | 10,0 | **10,0** | `127/127` pytest PASS, test cleanup dry-run, 8F reliability & LF anti-regression + ảnh `55`–`63`. | SLA `n=3`; dữ liệu Open-Meteo là model history. |
+| 6 | **Cost Management & Cleanup** | 10 | 9,5 | 9,5 | 9,5 | 9,5 | **10,0** | Kịch bản Production có Forecasting, script `kiem_ke_va_don_dep_aws.py` dry-run + unit tests, cleanup sạch 8F-B. | Cleanup hệ thống chính chờ sau bảo vệ (`CLEANUP NOT EXECUTED`). |
+| 7 | **Report** | 10 | 6,0 | 6,0 | 7,0 | 7,5 | **7,5** | Bổ sung [week4-final-technical-validation.md](week4-final-technical-validation.md) & tài liệu kiến trúc. | **Phụ thuộc Phiên 9** (Báo cáo cuối kỳ 15–30 trang). |
+| 8 | **Video Demo** | 5 | 0,0 | 0,0 | 0,0 | 0,0 | **0,0** | Chưa quay video demo. | **Phụ thuộc Phiên 9**. |
+| 9 | **Process & AI Usage** | 5 | 4,0 | 4,0 | 4,0 | 4,0 | **4,0** | Minh bạch worklog 1–3 & `ai-usage.md`. | **Phụ thuộc Phiên 9** (Worklog Tuần 4 & AI cuối kỳ). |
+| | **TỔNG CỘNG** | **100** | **86,5** | **87,5** | **89,5** | **90,0** | **91,5** | **Khối kỹ thuật đạt 80,0 / 80** *(điểm tham chiếu, loại trừ 20 điểm Phiên 9)*. | Hoàn thiện Phiên 9 để hướng tới **96–99/100**. |
 
 ### Phân loại Điểm & Rủi ro Trừ điểm
-1. **Điểm có căn cứ từ sản phẩm hiện tại:** `78,5 / 80` (kỹ thuật) + `11,5 / 20` (tài liệu/quy trình hiện có) = **`90,0 / 100`**.
+1. **Điểm có căn cứ từ sản phẩm hiện tại:** `80,0 / 80` (kỹ thuật tham chiếu) + `11,5 / 20` (tài liệu/quy trình hiện có) = **`91,5 / 100`**.
 2. **Điểm phụ thuộc Phiên 9 & Giảng viên:** Báo cáo tổng kết cuối kỳ (`+2,5`), Video Demo (`+5`), Worklog/AI Tuần 4 (`+1`) và vấn đáp thực tế.
 
 ---

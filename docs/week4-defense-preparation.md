@@ -201,3 +201,37 @@
     - *Trả lời:* Chuỗi liên tục chỉ có 720 giờ (`360h` train khởi tạo) — quá nhỏ cho mạng sâu nhiều tham số (dễ *overfit*), đồng thời `Ridge Autoregressive` thuần Python chạy nhanh, giải tích xác định, giải thích được hệ số và không tăng kích thước/lỗ hổng phụ thuộc cho Lambda.
 67. **Vì sao không khẳng định khoảng dự báo 90% đạt bảo đảm thống kê tuyệt đối?**
     - *Trả lời:* Độ phủ thực tế đạt `84,46%` (`pm2_5`) và `85,81%` (`pm10`) — có thể do sự thay đổi phân phối hoặc các đỉnh PM2.5 đột biến trong tập Test vượt biên độ 5 ngày Validation (chưa thực hiện kiểm định tính dừng), và chúng tôi không nới khoảng theo tập Test để giữ tính khách quan.
+
+
+---
+
+## 9. Độ tin cậy AWS, Kiến trúc Production & Khắc phục CI (Phiên 8F — 14 Câu hỏi)
+
+68. **EventBridge Delivery DLQ khác pipeline DLQ như thế nào?**
+    - *Trả lời:* Pipeline DLQ (`weathercloud-dlq`) nhận lỗi khi Step Functions đã chạy và Lambda/State bị lỗi qua nhánh `Catch`; còn EventBridge Delivery DLQ (`weathercloud-eventbridge-dlq`) nhận sự kiện khi chính EventBridge không gọi/phân phối được sự kiện tới target.
+69. **Vì sao một execution `SUCCEEDED` chưa đủ để kết luận toàn bộ dữ liệu hợp lệ?**
+    - *Trả lời:* Vì một nguồn API có thể lỗi cục bộ hoặc dữ liệu bẩn bị đẩy vào `quarantine/` mà pipeline vẫn kết thúc `SUCCEEDED` có kiểm soát; cần kiểm tra thêm `Custom Metrics`, `Data Completeness`, và tỷ lệ `quarantine`.
+70. **Idempotency khác `exactly-once delivery` như thế nào?**
+    - *Trả lời:* `Exactly-once delivery` là bảo đảm ở tầng truyền tải; còn hệ thống của chúng ta chứng minh *idempotent processing* (xử lý lặp lại cùng `id_ban_ghi` không tạo bản ghi trùng trong kết quả nghiệp vụ), dù S3 Versioning có thể sinh thêm object version khi ghi đè.
+71. **S3 `delete marker` và `noncurrent versions` là gì? Làm thế nào phục hồi dữ liệu?**
+    - *Trả lời:* Khi xóa object trên bucket bật Versioning, S3 đặt một *delete marker* che object chứ không xóa mất phiên bản cũ (*noncurrent versions*). Phục hồi bằng cách xóa delete marker hoặc `copy-object` chỉ định `VersionId` của phiên bản V1.
+72. **Vì sao chưa cleanup tài nguyên AWS trước bảo vệ?**
+    - *Trả lời:* Để giữ nguyên tài nguyên sống cho giảng viên kiểm chứng trực tiếp trên AWS Console/CLI khi chấm đồ án (`CLEANUP NOT EXECUTED — WAITING FOR STUDENT APPROVAL AFTER PROJECT DEFENSE`).
+73. **Vì sao S3 Lifecycle 90 ngày chưa chuyển lớp lưu trữ thực tế?**
+    - *Trả lời:* Dữ liệu mới thu thập trong tháng 12/2026 (chưa đủ 90 ngày tuổi) và Lifecycle chỉ chuyển các object `> 128 KiB` sang `STANDARD_IA`.
+74. **Tại sao `LabRole` chưa đáp ứng hoàn toàn Least Privilege?**
+    - *Trả lời:* AWS Academy Learner Lab chặn `iam:CreateRole` nên mọi dịch vụ dùng chung `LabRole` có phạm vi quyền rộng; chúng tôi đã viết sẵn 4 policy JSON tách quyền cho Production tại `infrastructure/iam/`.
+75. **Kiến trúc triển khai hiện tại khác Production đề xuất như thế nào?**
+    - *Trả lời:* Production tách Dev/Test/Prod, dùng IAM Role riêng từng dịch vụ + KMS CMK, Glue Job Bookmarks incremental, Dashboard qua CloudFront + WAF + Cognito thay vì snapshot tĩnh, dự báo định kỳ và AWS Budgets/Anomaly Detection.
+76. **Nếu mở rộng lên nhiều thành phố thì bottleneck nằm ở đâu?**
+    - *Trả lời:* Ở số lượng API calls tuần tự/rate-limit của API ngoài, kích thước file nhỏ lẻ trên S3, số chiều Custom Metrics CloudWatch, và việc Glue ETL chạy full-scan `processed/` nếu chưa bật Job Bookmarks.
+77. **Chi phí vận hành tăng theo yếu tố nào?**
+    - *Trả lời:* Tăng theo tần suất chạy (Step Functions transitions), số lượng thành phố/nguồn (Custom Metrics & API calls), tần suất Glue DPU-hours, và dung lượng quét Athena nếu không dùng Parquet + Partition Projection.
+78. **Vì sao GitHub Actions thất bại tại Commit 11 và Commit 12?**
+    - *Trả lời:* Commit 11 lỗi vì 2 test mới đọc `dashboard/data/latest.json` (tệp bị `.gitignore` trên runner); Commit 12 bỏ phụ thuộc `latest.json` nhưng lộ lỗi lệch SHA-256 trên Linux do `.csv` ghi CRLF trên Windows.
+79. **Vì sao SHA-256 khác nhau giữa Windows và Linux?**
+    - *Trả lời:* Do Python `csv.DictWriter` trên Windows mặc định `lineterminator="\r\n"` (2 byte CRLF), còn Git checkout trên `ubuntu-latest` dùng `\n` (1 byte LF), làm thay đổi byte thô khi băm SHA-256.
+80. **Cách khắc phục dứt điểm và xác minh khả năng tái lập từ clean clone?**
+    - *Trả lời:* Ghi toàn bộ artifact với `encoding="utf-8", newline="\n"` + `lineterminator="\n"`, thêm `.gitattributes` ép `eol=lf`, và kiểm chứng `122/122` pytest trên cả hai clean clone `core.autocrlf=false` và `true` (không có `latest.json`) lẫn GitHub Actions `ubuntu-latest`.
+81. **Vai trò của 11 Architecture Decision Records (ADRs) trong đồ án là gì?**
+    - *Trả lời:* Ghi lại minh bạch bối cảnh, phương án cân nhắc, đánh đổi chi phí/bảo mật/hiệu năng của từng lựa chọn kỹ thuật (Serverless, Step Functions, S3, Parquet, Partition Projection, LabRole, Offline Forecasting).

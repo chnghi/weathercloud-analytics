@@ -82,3 +82,15 @@ Chạy lại các lệnh read-only ở Bước 1 và kiểm tra Cost Explorer sa
 2. **Kiểm tra quyền & sao lưu trước khi phục hồi:** Tải bản noncurrent theo `VersionId` về thư mục tạm để kiểm tra schema/Parquet (`aws s3api get-object --bucket <BUCKET> --key <KEY> --version-id <VERSION_ID> /tmp/check.parquet`).
 3. **Phục hồi có kiểm soát (chỉ thực hiện khi sinh viên chấp thuận):** Copy phiên bản cũ thành phiên bản hiện hành hoặc xóa `DeleteMarker` theo `VersionId` cụ thể; đối chiếu lại bằng Athena `SELECT COUNT(*)`.
    - *Phân biệt:* Việc kiểm tra đọc metadata/version cũ là thao tác chỉ đọc; thao tác phục hồi ghi đè/xóa DeleteMarker chưa được thực thi ở đồ án vì `0` partition `curated/` bị mất dữ liệu hiện hành.
+
+
+---
+
+## Kiểm kê Tài nguyên & Cleanup Dry-Run An toàn (Phiên 8F)
+
+- **Trạng thái dọn dẹp hệ thống chính:** `CLEANUP NOT EXECUTED — WAITING FOR STUDENT APPROVAL AFTER PROJECT DEFENSE`.
+- **Script kiểm kê & lập kế hoạch dry-run:** [scripts/kiem_ke_va_don_dep_aws.py](file:///d:/CloudComputing/WeatherCloud-Analytics/scripts/kiem_ke_va_don_dep_aws.py) (mặc định `dry_run=True`, khóa chặt Account `975049902909`, Region `us-east-1`, prefix `weathercloud-` và allowlist loại tài nguyên).
+- **Phân tách phạm vi:**
+  - *Managed bởi CloudFormation:* `weathercloud-tuan3`, `weathercloud-tuan4` (Lambda giám sát, Step Functions, EventBridge, 5 Alarms, Dashboard, `weathercloud-eventbridge-dlq`).
+  - *Tạo ngoài CloudFormation:* S3 `weathercloud-analytics-hcm-20261210` (cần làm rỗng cả `versions` và `delete markers` trước khi xóa bucket), Secrets Manager `weathercloud/api-keys`, Glue DB/Job, Athena WorkGroup, Lambda thu thập & chuẩn hóa, SQS `weathercloud-dlq`, SNS `weathercloud-canh-bao-topic`.
+  - *Tài nguyên test tạm Phiên 8F-B (`weathercloud-test-8f-*`):* Chỉ tạo và xóa sau khi được sinh viên phê duyệt riêng.
