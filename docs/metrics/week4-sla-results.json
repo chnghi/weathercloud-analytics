@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "du_an": "WeatherCloud Analytics",
+    "ngay_do": "2026-12-27",
+    "region": "us-east-1",
+    "rule_name": "weathercloud-lich-thu-thap-60p",
+    "schedule_expression": "rate(60 minutes)",
+    "state_machine": "weathercloud-pipeline",
+    "rule_enabled_at_vn": "2026-12-27T14:14:00+07:00",
+    "rule_disabled_at_vn": "2026-12-27T17:06:34+07:00",
+    "loai_du_lieu": "ket_qua_thuc_te_aws"
+  },
+  "executions": [
+    {
+      "cycle": 1,
+      "event_id": "c6743dec-01ae-8288-fc0f-ddca1590884a",
+      "execution_id": "c6743dec-01ae-8288-fc0f-ddca1590884a_fdd172dd-3523-3694-064c-f7a5b99d3301",
+      "trigger_source": "aws.events",
+      "event_time_utc": "2026-12-27T07:15:12Z",
+      "start_time": "2026-12-27T14:15:20.462000+07:00",
+      "end_time": "2026-12-27T14:15:28.656000+07:00",
+      "status": "SUCCEEDED",
+      "pipeline_status": "thanh_cong_toan_phan",
+      "api_sources_succeeded": 3,
+      "records_collected": 4,
+      "records_valid": 4,
+      "records_quarantine": 0,
+      "records_duplicate": 0,
+      "aqi_alerts": ["AQI_CAO_openweather"],
+      "observation_timestamps_utc": [
+        "2026-12-27T07:15:00Z",
+        "2026-12-27T07:00:00Z",
+        "2026-12-27T07:15:23Z",
+        "2026-12-27T06:30:00Z"
+      ]
+    },
+    {
+      "cycle": 2,
+      "event_id": "e0661521-f7ff-3093-b877-0914af9d1492",
+      "execution_id": "e0661521-f7ff-3093-b877-0914af9d1492_e881baa0-ff76-9149-d91c-d0694f042ec0",
+      "trigger_source": "aws.events",
+      "event_time_utc": "2026-12-27T08:15:12Z",
+      "start_time": "2026-12-27T15:15:20.536000+07:00",
+      "end_time": "2026-12-27T15:15:28.950000+07:00",
+      "status": "SUCCEEDED",
+      "pipeline_status": "thanh_cong_toan_phan",
+      "api_sources_succeeded": 3,
+      "records_collected": 4,
+      "records_valid": 4,
+      "records_quarantine": 0,
+      "records_duplicate": 0,
+      "aqi_alerts": ["AQI_CAO_openweather"],
+      "observation_timestamps_utc": [
+        "2026-12-27T08:15:00Z",
+        "2026-12-27T08:00:00Z",
+        "2026-12-27T08:15:23Z",
+        "2026-12-27T07:30:00Z"
+      ]
+    },
+    {
+      "cycle": 3,
+      "event_id": "30c5ea3f-5bf0-ec94-58b6-fbbcb6f10c51",
+      "execution_id": "30c5ea3f-5bf0-ec94-58b6-fbbcb6f10c51_073d6924-1c5c-4e03-eecb-df3d71669acd",
+      "trigger_source": "aws.events",
+      "event_time_utc": "2026-12-27T09:15:12Z",
+      "start_time": "2026-12-27T16:15:20.537000+07:00",
+      "end_time": "2026-12-27T16:15:28.837000+07:00",
+      "status": "SUCCEEDED",
+      "pipeline_status": "thanh_cong_toan_phan",
+      "api_sources_succeeded": 3,
+      "records_collected": 4,
+      "records_valid": 4,
+      "records_quarantine": 0,
+      "records_duplicate": 0,
+      "aqi_alerts": ["AQI_CAO_openweather"],
+      "observation_timestamps_utc": [
+        "2026-12-27T09:15:00Z",
+        "2026-12-27T09:00:00Z",
+        "2026-12-27T09:12:05Z",
+        "2026-12-27T08:30:00Z"
+      ]
+    }
+  ]
+}
