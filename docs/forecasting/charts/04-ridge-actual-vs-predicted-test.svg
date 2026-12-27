@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-label="PM2.5 Held-Out Test: Actual vs Ridge AR Predicted (6h Horizon)">
+  <rect width="880" height="420" rx="12" fill="#0f172a"/>
+  <text x="28" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">PM2.5 Held-Out Test: Actual vs Ridge AR Predicted (6h Horizon)</text>
+  <text x="28" y="56" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">37 rolling origins across 10 held-out test days | Shaded band = 90% Prediction Interval</text>
+
+  <line x1="75" y1="340.0" x2="835" y2="340.0" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="344.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">0</text>
+  <line x1="75" y1="295.5" x2="835" y2="295.5" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="299.5" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">20</text>
+  <line x1="75" y1="250.9" x2="835" y2="250.9" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="254.9" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">40</text>
+  <line x1="75" y1="206.4" x2="835" y2="206.4" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="210.4" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">60</text>
+  <line x1="75" y1="161.8" x2="835" y2="161.8" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="165.8" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">80</text>
+  <line x1="75" y1="117.3" x2="835" y2="117.3" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="121.3" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">100</text>
+  <polygon points="75.0,260.7 96.1,245.8 117.2,225.1 138.3,222.4 159.4,234.4 180.6,239.0 201.7,204.1 222.8,222.3 243.9,242.0 265.0,220.5 286.1,190.1 307.2,147.6 328.3,167.7 349.4,232.3 370.6,166.7 391.7,193.4 412.8,218.0 433.9,224.7 455.0,190.3 476.1,201.8 497.2,193.5 518.3,211.5 539.4,159.5 560.6,215.5 581.7,224.5 602.8,203.5 623.9,193.7 645.0,222.2 666.1,230.7 687.2,216.6 708.3,203.5 729.4,228.9 750.6,236.1 771.7,218.4 792.8,199.0 813.9,226.6 835.0,234.3 835.0,332.2 813.9,324.5 792.8,296.9 771.7,316.3 750.6,334.0 729.4,326.8 708.3,301.3 687.2,314.5 666.1,328.6 645.0,320.1 623.9,291.6 602.8,301.4 581.7,322.4 560.6,313.4 539.4,257.3 518.3,309.3 497.2,291.4 476.1,299.6 455.0,288.1 433.9,322.6 412.8,315.9 391.7,291.3 370.6,264.5 349.4,330.1 328.3,265.6 307.2,245.4 286.1,288.0 265.0,318.4 243.9,339.8 222.8,320.1 201.7,302.0 180.6,336.9 159.4,332.3 138.3,320.3 117.2,323.0 96.1,340.0 75.0,340.0" fill="#38bdf8" fill-opacity="0.16"/>
+  <polyline fill="none" stroke="#f8fafc" stroke-width="2.2" points="75.0,323.7 96.1,311.3 117.2,264.7 138.3,276.5 159.4,311.3 180.6,291.9 201.7,290.3 222.8,279.6 243.9,282.1 265.0,260.0 286.1,104.6 307.2,197.9 328.3,318.6 349.4,294.6 370.6,257.6 391.7,238.0 412.8,307.9 433.9,288.6 455.0,224.2 476.1,195.2 497.2,285.9 518.3,253.4 539.4,280.3 560.6,263.6 581.7,279.2 602.8,271.6 623.9,298.4 645.0,279.0 666.1,292.1 687.2,290.3 708.3,291.4 729.4,289.0 750.6,301.5 771.7,276.5 792.8,293.7 813.9,283.0 835.0,320.8"/>
+  <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6,3" points="75.0,324.6 96.1,309.7 117.2,289.1 138.3,286.4 159.4,298.4 180.6,303.0 201.7,268.1 222.8,286.2 243.9,305.9 265.0,284.5 286.1,254.0 307.2,211.5 328.3,231.7 349.4,296.2 370.6,230.6 391.7,257.4 412.8,282.0 433.9,288.7 455.0,254.2 476.1,265.7 497.2,257.4 518.3,275.4 539.4,223.4 560.6,279.4 581.7,288.4 602.8,267.5 623.9,257.7 645.0,286.2 666.1,294.6 687.2,280.5 708.3,267.4 729.4,292.9 750.6,300.1 771.7,282.3 792.8,263.0 813.9,290.6 835.0,298.2"/>
+  <text x="75.0" y="362" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">11-29 05:00</text>
+  <text x="328.3" y="362" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">12-02 05:00</text>
+  <text x="581.7" y="362" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">12-05 05:00</text>
+  <text x="835.0" y="362" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">12-08 05:00</text>
+  <line x1="75" y1="389" x2="100" y2="389" stroke="#f8fafc" stroke-width="2.5"/>
+  <text x="108" y="393" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Actual PM2.5</text>
+  <line x1="230" y1="389" x2="255" y2="389" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <text x="263" y="393" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Ridge AR Forecast (6h)</text>
+  <rect x="445" y="382" width="14" height="14" rx="3" fill="#38bdf8" fill-opacity="0.25"/>
+  <text x="465" y="393" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">90% Empirical PI</text>
+</svg>

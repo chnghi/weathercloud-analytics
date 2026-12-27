@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-label="PM2.5 Error Profile by Forecast Horizon (Held-Out Test)">
+  <rect width="880" height="420" rx="12" fill="#0f172a"/>
+  <text x="28" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">PM2.5 Error Profile by Forecast Horizon (Held-Out Test)</text>
+  <text x="28" y="56" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">MAE (ug/m3) across horizons 1h, 6h, 12h, 24h | Ridge AR beats all baselines at every horizon</text>
+
+  <line x1="75" y1="340.0" x2="835" y2="340.0" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="344.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">0</text>
+  <line x1="75" y1="278.8" x2="835" y2="278.8" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="282.8" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">5</text>
+  <line x1="75" y1="217.5" x2="835" y2="217.5" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="221.5" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">10</text>
+  <line x1="75" y1="156.2" x2="835" y2="156.2" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="160.2" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">15</text>
+  <line x1="75" y1="95.0" x2="835" y2="95.0" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="99.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">20</text>
+  <text x="75.0" y="364" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">1h</text>
+  <text x="328.3" y="364" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">6h</text>
+  <text x="581.7" y="364" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">12h</text>
+  <text x="835.0" y="364" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">24h</text>
+  <polyline fill="none" stroke="#94a3b8" stroke-width="2" points="75.0,266.5 328.3,168.4 581.7,124.3 835.0,166.1"/>
+  <circle cx="75.0" cy="266.5" r="4.5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="75.0" y="256.5" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">6.00</text>
+  <circle cx="328.3" cy="168.4" r="4.5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="328.3" y="158.4" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">14.01</text>
+  <circle cx="581.7" cy="124.3" r="4.5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="581.7" y="114.3" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">17.61</text>
+  <circle cx="835.0" cy="166.1" r="4.5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="835.0" y="156.1" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">14.20</text>
+  <polyline fill="none" stroke="#f59e0b" stroke-width="2" points="75.0,175.3 328.3,163.4 581.7,159.8 835.0,166.1"/>
+  <circle cx="75.0" cy="175.3" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="328.3" cy="163.4" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="581.7" cy="159.8" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="835.0" cy="166.1" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2" points="75.0,199.7 328.3,192.4 581.7,182.3 835.0,180.0"/>
+  <circle cx="75.0" cy="199.7" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="328.3" cy="192.4" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="581.7" cy="182.3" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="835.0" cy="180.0" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <polyline fill="none" stroke="#a78bfa" stroke-width="2" points="75.0,210.6 328.3,191.7 581.7,169.5 835.0,181.2"/>
+  <circle cx="75.0" cy="210.6" r="4.5" fill="#a78bfa" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="328.3" cy="191.7" r="4.5" fill="#a78bfa" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="581.7" cy="169.5" r="4.5" fill="#a78bfa" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="835.0" cy="181.2" r="4.5" fill="#a78bfa" stroke="#0f172a" stroke-width="1.5"/>
+  <polyline fill="none" stroke="#10b981" stroke-width="3.5" points="75.0,273.2 328.3,212.9 581.7,196.3 835.0,206.2"/>
+  <circle cx="75.0" cy="273.2" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="75.0" y="289.2" text-anchor="middle" fill="#10b981" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">5.45</text>
+  <circle cx="328.3" cy="212.9" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="328.3" y="228.9" text-anchor="middle" fill="#10b981" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">10.38</text>
+  <circle cx="581.7" cy="196.3" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="581.7" y="212.3" text-anchor="middle" fill="#10b981" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">11.73</text>
+  <circle cx="835.0" cy="206.2" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="835.0" y="222.2" text-anchor="middle" fill="#10b981" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">10.93</text>
+  <rect x="70" y="385" width="12" height="12" rx="3" fill="#94a3b8"/>
+  <text x="88" y="395" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Persistence</text>
+  <rect x="225" y="385" width="12" height="12" rx="3" fill="#f59e0b"/>
+  <text x="243" y="395" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Seasonal Naive 24h</text>
+  <rect x="380" y="385" width="12" height="12" rx="3" fill="#38bdf8"/>
+  <text x="398" y="395" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Moving Average</text>
+  <rect x="535" y="385" width="12" height="12" rx="3" fill="#a78bfa"/>
+  <text x="553" y="395" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">SES</text>
+  <rect x="690" y="385" width="12" height="12" rx="3" fill="#10b981"/>
+  <text x="708" y="395" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Ridge AR (Selected)</text>
+</svg>

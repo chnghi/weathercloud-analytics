@@ -1,0 +1,4886 @@
+{
+  "audit_name": "future_perturbation_leakage_invariance_multi_mode",
+  "origin_indices": [
+    359,
+    479,
+    587
+  ],
+  "modes_tested": [
+    "target_only",
+    "weather_only",
+    "both"
+  ],
+  "weather_features_used_at_origin_only": [
+    "nhiet_do_c",
+    "do_am_phan_tram",
+    "toc_do_gio_kmh"
+  ],
+  "perturbation_delta": 500.0,
+  "tolerance": 1e-12,
+  "total_checks": 540,
+  "passed_checks": 540,
+  "max_abs_diff": 0.0,
+  "all_passed": true,
+  "details": [
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 359,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 479,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "target_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "weather_only",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "persistence",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "seasonal_naive_24h",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "moving_average",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ses",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm2_5",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "pm10",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 1,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 6,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 12,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    {
+      "origin_idx": 587,
+      "mode": "both",
+      "model_id": "ridge_ar",
+      "target": "aqi",
+      "horizon": 24,
+      "max_abs_diff": 0.0,
+      "passed": true
+    }
+  ]
+}

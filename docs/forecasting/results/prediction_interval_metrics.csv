@@ -1,0 +1,61 @@
+target,model_id,model_name,horizon_hours,nominal_coverage_pct,empirical_coverage_pct,mean_interval_width,sample_count,calibration_source
+pm2_5,persistence,Persistence,1,90.0,78.38,16.0119,37,validation_residuals_only
+pm2_5,persistence,Persistence,6,90.0,83.78,51.4605,37,validation_residuals_only
+pm2_5,persistence,Persistence,12,90.0,86.49,59.6141,37,validation_residuals_only
+pm2_5,persistence,Persistence,24,90.0,75.68,36.68,37,validation_residuals_only
+pm2_5,seasonal_naive_24h,Seasonal Naive (24h),1,90.0,81.08,43.68,37,validation_residuals_only
+pm2_5,seasonal_naive_24h,Seasonal Naive (24h),6,90.0,86.49,43.3984,37,validation_residuals_only
+pm2_5,seasonal_naive_24h,Seasonal Naive (24h),12,90.0,86.49,44.5319,37,validation_residuals_only
+pm2_5,seasonal_naive_24h,Seasonal Naive (24h),24,90.0,75.68,36.68,37,validation_residuals_only
+pm2_5,moving_average,Moving Average,1,90.0,89.19,43.4472,37,validation_residuals_only
+pm2_5,moving_average,Moving Average,6,90.0,89.19,43.8323,37,validation_residuals_only
+pm2_5,moving_average,Moving Average,12,90.0,86.49,47.07,37,validation_residuals_only
+pm2_5,moving_average,Moving Average,24,90.0,86.49,39.0938,37,validation_residuals_only
+pm2_5,ses,Simple Exponential Smoothing,1,90.0,86.49,38.0204,37,validation_residuals_only
+pm2_5,ses,Simple Exponential Smoothing,6,90.0,89.19,50.8338,37,validation_residuals_only
+pm2_5,ses,Simple Exponential Smoothing,12,90.0,86.49,51.3909,37,validation_residuals_only
+pm2_5,ses,Simple Exponential Smoothing,24,90.0,75.68,32.919,37,validation_residuals_only
+pm2_5,ridge_ar,Ridge Autoregressive,1,90.0,78.38,18.2251,37,validation_residuals_only
+pm2_5,ridge_ar,Ridge Autoregressive,6,90.0,86.49,43.6744,37,validation_residuals_only
+pm2_5,ridge_ar,Ridge Autoregressive,12,90.0,81.08,47.2914,37,validation_residuals_only
+pm2_5,ridge_ar,Ridge Autoregressive,24,90.0,91.89,44.265,37,validation_residuals_only
+pm10,persistence,Persistence,1,90.0,75.68,16.713,37,validation_residuals_only
+pm10,persistence,Persistence,6,90.0,89.19,55.84,37,validation_residuals_only
+pm10,persistence,Persistence,12,90.0,86.49,64.1546,37,validation_residuals_only
+pm10,persistence,Persistence,24,90.0,75.68,38.6292,37,validation_residuals_only
+pm10,seasonal_naive_24h,Seasonal Naive (24h),1,90.0,81.08,44.9519,37,validation_residuals_only
+pm10,seasonal_naive_24h,Seasonal Naive (24h),6,90.0,86.49,44.6324,37,validation_residuals_only
+pm10,seasonal_naive_24h,Seasonal Naive (24h),12,90.0,86.49,45.413,37,validation_residuals_only
+pm10,seasonal_naive_24h,Seasonal Naive (24h),24,90.0,75.68,38.6292,37,validation_residuals_only
+pm10,moving_average,Moving Average,1,90.0,89.19,45.7684,37,validation_residuals_only
+pm10,moving_average,Moving Average,6,90.0,89.19,46.5756,37,validation_residuals_only
+pm10,moving_average,Moving Average,12,90.0,83.78,48.0936,37,validation_residuals_only
+pm10,moving_average,Moving Average,24,90.0,86.49,42.699,37,validation_residuals_only
+pm10,ses,Simple Exponential Smoothing,1,90.0,89.19,41.4305,37,validation_residuals_only
+pm10,ses,Simple Exponential Smoothing,6,90.0,91.89,54.791,37,validation_residuals_only
+pm10,ses,Simple Exponential Smoothing,12,90.0,86.49,52.4068,37,validation_residuals_only
+pm10,ses,Simple Exponential Smoothing,24,90.0,72.97,36.1072,37,validation_residuals_only
+pm10,ridge_ar,Ridge Autoregressive,1,90.0,78.38,19.2469,37,validation_residuals_only
+pm10,ridge_ar,Ridge Autoregressive,6,90.0,86.49,45.8657,37,validation_residuals_only
+pm10,ridge_ar,Ridge Autoregressive,12,90.0,86.49,49.5021,37,validation_residuals_only
+pm10,ridge_ar,Ridge Autoregressive,24,90.0,91.89,45.3059,37,validation_residuals_only
+aqi,persistence,Persistence,1,90.0,97.3,32.0,37,validation_residuals_only
+aqi,persistence,Persistence,6,90.0,100.0,81.7946,37,validation_residuals_only
+aqi,persistence,Persistence,12,90.0,94.59,60.3892,37,validation_residuals_only
+aqi,persistence,Persistence,24,90.0,86.49,44.4,37,validation_residuals_only
+aqi,seasonal_naive_24h,Seasonal Naive (24h),1,90.0,78.38,31.4,37,validation_residuals_only
+aqi,seasonal_naive_24h,Seasonal Naive (24h),6,90.0,83.78,40.0,37,validation_residuals_only
+aqi,seasonal_naive_24h,Seasonal Naive (24h),12,90.0,89.19,49.8,37,validation_residuals_only
+aqi,seasonal_naive_24h,Seasonal Naive (24h),24,90.0,86.49,44.4,37,validation_residuals_only
+aqi,moving_average,Moving Average,1,90.0,94.59,47.0,37,validation_residuals_only
+aqi,moving_average,Moving Average,6,90.0,94.59,49.7584,37,validation_residuals_only
+aqi,moving_average,Moving Average,12,90.0,94.59,56.0583,37,validation_residuals_only
+aqi,moving_average,Moving Average,24,90.0,97.3,59.6583,37,validation_residuals_only
+aqi,ses,Simple Exponential Smoothing,1,90.0,94.59,43.4108,37,validation_residuals_only
+aqi,ses,Simple Exponential Smoothing,6,90.0,100.0,54.3659,37,validation_residuals_only
+aqi,ses,Simple Exponential Smoothing,12,90.0,94.59,53.6245,37,validation_residuals_only
+aqi,ses,Simple Exponential Smoothing,24,90.0,89.19,58.3196,37,validation_residuals_only
+aqi,ridge_ar,Ridge Autoregressive,1,90.0,83.78,15.8739,37,validation_residuals_only
+aqi,ridge_ar,Ridge Autoregressive,6,90.0,97.3,43.5884,37,validation_residuals_only
+aqi,ridge_ar,Ridge Autoregressive,12,90.0,94.59,45.2138,37,validation_residuals_only
+aqi,ridge_ar,Ridge Autoregressive,24,90.0,89.19,49.6343,37,validation_residuals_only

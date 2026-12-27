@@ -1,0 +1,16 @@
+target,model_id,model_name,params_json,test_n,mae,rmse,bias,skill_vs_persistence_pct,coverage_90_pct,mean_interval_width,is_val_selected
+pm2_5,persistence,Persistence,{},148,12.952,21.0857,-0.3831,0.0,81.08,40.9416,0
+pm2_5,seasonal_naive_24h,Seasonal Naive (24h),{},148,14.1905,22.1875,0.5622,-9.56,82.43,42.0726,0
+pm2_5,moving_average,Moving Average,"{""window"": 24}",148,12.3582,19.6308,1.477,4.58,87.84,43.3608,0
+pm2_5,ses,Simple Exponential Smoothing,"{""alpha"": 0.1}",148,12.3874,19.58,1.2113,4.36,84.46,43.291,0
+pm2_5,ridge_ar,Ridge Autoregressive,"{""lambda"": 10.0, ""use_weather"": true}",148,9.6202,15.7701,0.5164,25.72,84.46,38.364,1
+pm10,persistence,Persistence,{},148,13.3311,21.5731,-0.3689,0.0,81.76,43.8342,0
+pm10,seasonal_naive_24h,Seasonal Naive (24h),{},148,14.9378,23.1711,0.6635,-12.05,82.43,43.4066,0
+pm10,moving_average,Moving Average,"{""window"": 24}",148,12.943,20.3164,1.4588,2.91,87.16,45.7841,0
+pm10,ses,Simple Exponential Smoothing,"{""alpha"": 0.1}",148,12.8613,20.1615,1.1767,3.52,85.14,46.1839,0
+pm10,ridge_ar,Ridge Autoregressive,"{""lambda"": 0.1, ""use_weather"": false}",148,10.1065,16.3212,0.3971,24.19,85.81,39.9802,1
+aqi,persistence,Persistence,{},148,8.6419,12.3417,0.4527,0.0,94.59,54.6459,0
+aqi,seasonal_naive_24h,Seasonal Naive (24h),{},148,10.3041,14.3482,0.9392,-19.23,84.46,41.4,1
+aqi,moving_average,Moving Average,"{""window"": 24}",148,9.6357,12.8026,2.2365,-11.5,95.27,53.1187,0
+aqi,ses,Simple Exponential Smoothing,"{""alpha"": 0.2}",148,9.3817,12.6445,2.0074,-8.56,94.59,52.4302,0
+aqi,ridge_ar,Ridge Autoregressive,"{""lambda"": 50.0, ""use_weather"": true}",148,7.7842,10.481,0.4803,9.92,91.22,38.5776,0

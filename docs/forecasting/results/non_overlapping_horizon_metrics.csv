@@ -1,0 +1,61 @@
+target,model_id,model_name,horizon_hours,test_n,mae,rmse,bias,skill_vs_persistence_pct,coverage_90_pct
+pm2_5,persistence,Persistence,1,10,14.05,19.3066,-10.75,0.0,40.0
+pm2_5,persistence,Persistence,6,10,17.95,24.9596,-17.95,0.0,70.0
+pm2_5,persistence,Persistence,12,10,13.72,18.452,-9.92,0.0,90.0
+pm2_5,persistence,Persistence,24,10,14.36,18.6496,2.06,0.0,60.0
+pm2_5,seasonal_naive_24h,Seasonal Naive (24h),1,10,12.88,17.3135,-3.22,8.33,80.0
+pm2_5,seasonal_naive_24h,Seasonal Naive (24h),6,10,7.39,8.5715,-0.11,58.83,100.0
+pm2_5,seasonal_naive_24h,Seasonal Naive (24h),12,10,9.37,10.6341,0.17,31.71,100.0
+pm2_5,seasonal_naive_24h,Seasonal Naive (24h),24,10,14.36,18.6496,2.06,0.0,60.0
+pm2_5,moving_average,Moving Average,1,10,10.2846,14.706,-2.7912,26.8,90.0
+pm2_5,moving_average,Moving Average,6,10,11.5229,16.7486,-9.9913,35.81,90.0
+pm2_5,moving_average,Moving Average,12,10,8.2779,13.1606,-1.9613,39.67,90.0
+pm2_5,moving_average,Moving Average,24,10,13.4662,20.2647,10.0187,6.22,80.0
+pm2_5,ses,Simple Exponential Smoothing,1,10,11.374,17.8453,-6.6696,19.05,90.0
+pm2_5,ses,Simple Exponential Smoothing,6,10,14.7583,21.7758,-13.8696,17.78,80.0
+pm2_5,ses,Simple Exponential Smoothing,12,10,9.9738,16.7121,-5.8396,27.3,90.0
+pm2_5,ses,Simple Exponential Smoothing,24,10,13.896,18.8795,6.1404,3.23,70.0
+pm2_5,ridge_ar,Ridge Autoregressive,1,10,13.0138,17.3135,-9.812,7.37,50.0
+pm2_5,ridge_ar,Ridge Autoregressive,6,10,9.6386,14.4671,-6.3628,46.3,90.0
+pm2_5,ridge_ar,Ridge Autoregressive,12,10,7.3139,9.7662,-0.7721,46.69,90.0
+pm2_5,ridge_ar,Ridge Autoregressive,24,10,9.9588,16.5373,6.7153,30.65,80.0
+pm10,persistence,Persistence,1,10,14.52,19.5434,-10.68,0.0,40.0
+pm10,persistence,Persistence,6,10,18.49,25.1042,-17.73,0.0,80.0
+pm10,persistence,Persistence,12,10,13.92,18.4306,-9.34,0.0,90.0
+pm10,persistence,Persistence,24,10,14.52,18.8778,2.18,0.0,70.0
+pm10,seasonal_naive_24h,Seasonal Naive (24h),1,10,13.61,17.8772,-3.21,6.27,80.0
+pm10,seasonal_naive_24h,Seasonal Naive (24h),6,10,8.44,10.2657,-0.22,54.35,100.0
+pm10,seasonal_naive_24h,Seasonal Naive (24h),12,10,10.22,11.6265,0.26,26.58,100.0
+pm10,seasonal_naive_24h,Seasonal Naive (24h),24,10,14.52,18.8778,2.18,0.0,70.0
+pm10,moving_average,Moving Average,1,10,10.7579,15.5945,-3.1679,25.91,90.0
+pm10,moving_average,Moving Average,6,10,12.4113,18.0079,-10.2179,32.88,90.0
+pm10,moving_average,Moving Average,12,10,9.0721,14.2869,-1.8279,34.83,90.0
+pm10,moving_average,Moving Average,24,10,13.5804,20.3662,9.6921,6.47,80.0
+pm10,ses,Simple Exponential Smoothing,1,10,11.9798,18.6883,-6.9764,17.49,90.0
+pm10,ses,Simple Exponential Smoothing,6,10,15.6804,22.7226,-14.0264,15.2,90.0
+pm10,ses,Simple Exponential Smoothing,12,10,10.1227,17.5204,-5.6364,27.28,90.0
+pm10,ses,Simple Exponential Smoothing,24,10,14.0056,19.1557,5.8836,3.54,70.0
+pm10,ridge_ar,Ridge Autoregressive,1,10,13.4087,17.4992,-9.7128,7.65,50.0
+pm10,ridge_ar,Ridge Autoregressive,6,10,10.5466,15.9771,-6.8033,42.96,90.0
+pm10,ridge_ar,Ridge Autoregressive,12,10,7.7584,10.3732,-0.8272,44.26,90.0
+pm10,ridge_ar,Ridge Autoregressive,24,10,9.3742,16.2965,6.0692,35.44,80.0
+aqi,persistence,Persistence,1,10,7.8,10.4785,-6.6,0.0,90.0
+aqi,persistence,Persistence,6,10,10.8,14.1986,6.6,0.0,100.0
+aqi,persistence,Persistence,12,10,6.9,9.2358,-6.1,0.0,100.0
+aqi,persistence,Persistence,24,10,6.7,9.4074,0.9,0.0,90.0
+aqi,seasonal_naive_24h,Seasonal Naive (24h),1,10,7.3,9.8742,-1.5,6.41,90.0
+aqi,seasonal_naive_24h,Seasonal Naive (24h),6,10,14.2,17.3666,1.8,-31.48,70.0
+aqi,seasonal_naive_24h,Seasonal Naive (24h),12,10,6.1,6.8484,0.1,11.59,100.0
+aqi,seasonal_naive_24h,Seasonal Naive (24h),24,10,6.7,9.4074,0.9,0.0,90.0
+aqi,moving_average,Moving Average,1,10,6.0458,9.3902,-5.5208,22.49,90.0
+aqi,moving_average,Moving Average,6,10,13.3958,15.4075,7.6792,-24.04,100.0
+aqi,moving_average,Moving Average,12,10,7.6125,10.0818,-5.0208,-10.33,90.0
+aqi,moving_average,Moving Average,24,10,8.7208,10.3907,1.9792,-30.16,100.0
+aqi,ses,Simple Exponential Smoothing,1,10,7.3333,11.4205,-6.4862,5.98,90.0
+aqi,ses,Simple Exponential Smoothing,6,10,11.2879,14.4568,6.7138,-4.52,100.0
+aqi,ses,Simple Exponential Smoothing,12,10,7.1033,10.8793,-5.9862,-2.95,90.0
+aqi,ses,Simple Exponential Smoothing,24,10,7.7045,10.2785,1.0138,-14.99,100.0
+aqi,ridge_ar,Ridge Autoregressive,1,10,8.2667,10.1162,-6.6559,-5.98,70.0
+aqi,ridge_ar,Ridge Autoregressive,6,10,11.6409,12.9857,3.5165,-7.79,100.0
+aqi,ridge_ar,Ridge Autoregressive,12,10,8.6447,11.0154,-7.9866,-25.29,90.0
+aqi,ridge_ar,Ridge Autoregressive,24,10,5.4967,7.4993,1.4448,17.96,90.0

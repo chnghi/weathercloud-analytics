@@ -189,6 +189,85 @@
       </div>
     </section>
 
+    <section class="thong-tin-nguon" id="muc-du-bao-aqi">
+      <h2>Dự báo Chất lượng Không khí &amp; Đánh giá Đa mô hình (Rolling-Origin Backtest)</h2>
+      <p class="ghi-chu-nho">
+        <strong>Dự báo thực nghiệm 24 giờ từ mốc dữ liệu lịch sử — không phải dự báo trực tiếp hiện tại.</strong>
+        Thực nghiệm ngoại tuyến trên chuỗi <strong>720 giờ liên tục</strong> (Open-Meteo, <code>2026-11-09T00:00Z → 2026-12-08T23:00Z</code>;
+        Snapshot xuất lúc <code>2026-12-27T11:28:23Z</code>; Forecast Cutoff: <code>2026-12-08T23:00:00Z</code>; dự báo cho <code>2026-12-09T00:00Z → 23:00Z</code>).
+        Thang đo AQI của Open-Meteo là <code>european_aqi (0–500)</code> (không trộn với thang OpenWeather 1–5).
+        Kiểm định chống rò rỉ đa chế độ (<code>540/540</code>): <code>max_abs_diff = 0.0</code>.
+      </p>
+      <div class="khung-bang">
+        <table class="bang-du-lieu">
+          <thead>
+            <tr>
+              <th>Validation-selected Models — Held-out Test</th>
+              <th>Mô hình chọn từ Validation</th>
+              <th>Tham số</th>
+              <th>Test MAE</th>
+              <th>Test RMSE</th>
+              <th>Skill vs Persistence</th>
+              <th>Phủ 90% PI</th>
+            </tr>
+          </thead>
+          <tbody id="bang-val-selected">
+            <tr><td colspan="7">Đang tải kết quả mô hình chọn từ Validation...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="khung-bang" style="margin-top: 14px;">
+        <table class="bang-du-lieu">
+          <thead>
+            <tr>
+              <th>Exploratory Comparison (All Models on Test)</th>
+              <th>Mô hình</th>
+              <th>Tham số (Validation)</th>
+              <th>Test MAE</th>
+              <th>Test RMSE</th>
+              <th>Skill vs Persistence</th>
+              <th>Phủ 90% PI</th>
+            </tr>
+          </thead>
+          <tbody id="bang-so-sanh-du-bao">
+            <tr><td colspan="7">Đang tải bảng so sánh hồi cứu toàn bộ mô hình...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="khung-bang" style="margin-top: 14px;">
+        <table class="bang-du-lieu">
+          <thead>
+            <tr>
+              <th>Dự báo 24h tại Cutoff (2026-12-08T23:00Z)</th>
+              <th>Mô hình Validation chọn</th>
+              <th>Giá trị Cutoff</th>
+              <th>+1h [90% PI]</th>
+              <th>+6h [90% PI]</th>
+              <th>+12h [90% PI]</th>
+              <th>+24h [90% PI]</th>
+            </tr>
+          </thead>
+          <tbody id="bang-du-bao-24h">
+            <tr><td colspan="7">Đang tải dự báo thực nghiệm 24 giờ...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="luoi-bieu-do" style="margin-top: 16px; margin-bottom: 0;">
+        <div class="hop-bieu-do" id="chart-model-comparison">
+          <img src="../docs/forecasting/charts/01-pm25-backtest-mae-comparison.svg" alt="So sánh MAE Test đa mô hình" style="width: 100%; height: auto; display: block; border-radius: 8px;">
+        </div>
+        <div class="hop-bieu-do" id="chart-horizon-profile">
+          <img src="../docs/forecasting/charts/02-horizon-error-profile.svg" alt="Sai số PM2.5 theo Horizon" style="width: 100%; height: auto; display: block; border-radius: 8px;">
+        </div>
+        <div class="hop-bieu-do" id="chart-forecast-24h">
+          <img src="../docs/forecasting/charts/03-forecast-24h-with-pi.svg" alt="Dự báo PM2.5 24h kèm khoảng tin cậy 90%" style="width: 100%; height: auto; display: block; border-radius: 8px;">
+        </div>
+        <div class="hop-bieu-do" id="chart-actual-vs-pred">
+          <img src="../docs/forecasting/charts/04-ridge-actual-vs-predicted-test.svg" alt="Thực tế và dự báo Ridge AR trên tập Test" style="width: 100%; height: auto; display: block; border-radius: 8px;">
+        </div>
+      </div>
+    </section>
+
     <section class="thong-tin-nguon">
       <h2>Thông tin nguồn cung cấp dữ liệu</h2>
       <div class="bang-nguon">

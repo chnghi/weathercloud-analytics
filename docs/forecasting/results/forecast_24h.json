@@ -1,0 +1,544 @@
+{
+  "source": "open_meteo",
+  "location": "Ho Chi Minh City",
+  "cutoff_utc": "2026-12-08T23:00:00Z",
+  "cutoff_idx": 719,
+  "horizon_hours": 24,
+  "uncertainty_method": "empirical_validation_residual_quantiles_90pct",
+  "targets": {
+    "pm2_5": {
+      "selected_model_id": "ridge_ar",
+      "selected_model_name": "Ridge Autoregressive",
+      "selected_params": {
+        "lambda": 10.0,
+        "use_weather": true
+      },
+      "current_value_at_cutoff": 28.9,
+      "forecast_points": [
+        {
+          "horizon_hours": 1,
+          "target_utc": "2026-12-09T00:00:00Z",
+          "predicted": 28.794,
+          "lower_90": 19.213,
+          "upper_90": 37.513
+        },
+        {
+          "horizon_hours": 2,
+          "target_utc": "2026-12-09T01:00:00Z",
+          "predicted": 27.735,
+          "lower_90": 18.154,
+          "upper_90": 36.454
+        },
+        {
+          "horizon_hours": 3,
+          "target_utc": "2026-12-09T02:00:00Z",
+          "predicted": 25.79,
+          "lower_90": 16.209,
+          "upper_90": 34.509
+        },
+        {
+          "horizon_hours": 4,
+          "target_utc": "2026-12-09T03:00:00Z",
+          "predicted": 23.356,
+          "lower_90": 8.126,
+          "upper_90": 52.07
+        },
+        {
+          "horizon_hours": 5,
+          "target_utc": "2026-12-09T04:00:00Z",
+          "predicted": 20.759,
+          "lower_90": 5.528,
+          "upper_90": 49.472
+        },
+        {
+          "horizon_hours": 6,
+          "target_utc": "2026-12-09T05:00:00Z",
+          "predicted": 18.664,
+          "lower_90": 3.434,
+          "upper_90": 47.377
+        },
+        {
+          "horizon_hours": 7,
+          "target_utc": "2026-12-09T06:00:00Z",
+          "predicted": 17.308,
+          "lower_90": 2.078,
+          "upper_90": 46.021
+        },
+        {
+          "horizon_hours": 8,
+          "target_utc": "2026-12-09T07:00:00Z",
+          "predicted": 16.824,
+          "lower_90": 1.594,
+          "upper_90": 45.538
+        },
+        {
+          "horizon_hours": 9,
+          "target_utc": "2026-12-09T08:00:00Z",
+          "predicted": 17.118,
+          "lower_90": 1.888,
+          "upper_90": 45.832
+        },
+        {
+          "horizon_hours": 10,
+          "target_utc": "2026-12-09T09:00:00Z",
+          "predicted": 18.116,
+          "lower_90": 2.885,
+          "upper_90": 50.187
+        },
+        {
+          "horizon_hours": 11,
+          "target_utc": "2026-12-09T10:00:00Z",
+          "predicted": 19.799,
+          "lower_90": 4.567,
+          "upper_90": 51.869
+        },
+        {
+          "horizon_hours": 12,
+          "target_utc": "2026-12-09T11:00:00Z",
+          "predicted": 22.126,
+          "lower_90": 6.894,
+          "upper_90": 54.196
+        },
+        {
+          "horizon_hours": 13,
+          "target_utc": "2026-12-09T12:00:00Z",
+          "predicted": 24.634,
+          "lower_90": 9.403,
+          "upper_90": 56.704
+        },
+        {
+          "horizon_hours": 14,
+          "target_utc": "2026-12-09T13:00:00Z",
+          "predicted": 27.187,
+          "lower_90": 11.956,
+          "upper_90": 59.257
+        },
+        {
+          "horizon_hours": 15,
+          "target_utc": "2026-12-09T14:00:00Z",
+          "predicted": 29.402,
+          "lower_90": 14.171,
+          "upper_90": 61.472
+        },
+        {
+          "horizon_hours": 16,
+          "target_utc": "2026-12-09T15:00:00Z",
+          "predicted": 30.989,
+          "lower_90": 15.758,
+          "upper_90": 63.06
+        },
+        {
+          "horizon_hours": 17,
+          "target_utc": "2026-12-09T16:00:00Z",
+          "predicted": 31.907,
+          "lower_90": 16.676,
+          "upper_90": 63.978
+        },
+        {
+          "horizon_hours": 18,
+          "target_utc": "2026-12-09T17:00:00Z",
+          "predicted": 32.168,
+          "lower_90": 16.937,
+          "upper_90": 64.238
+        },
+        {
+          "horizon_hours": 19,
+          "target_utc": "2026-12-09T18:00:00Z",
+          "predicted": 31.937,
+          "lower_90": 4.302,
+          "upper_90": 52.046
+        },
+        {
+          "horizon_hours": 20,
+          "target_utc": "2026-12-09T19:00:00Z",
+          "predicted": 31.174,
+          "lower_90": 3.539,
+          "upper_90": 51.283
+        },
+        {
+          "horizon_hours": 21,
+          "target_utc": "2026-12-09T20:00:00Z",
+          "predicted": 30.199,
+          "lower_90": 2.565,
+          "upper_90": 50.309
+        },
+        {
+          "horizon_hours": 22,
+          "target_utc": "2026-12-09T21:00:00Z",
+          "predicted": 29.116,
+          "lower_90": 1.482,
+          "upper_90": 49.226
+        },
+        {
+          "horizon_hours": 23,
+          "target_utc": "2026-12-09T22:00:00Z",
+          "predicted": 27.927,
+          "lower_90": 0.292,
+          "upper_90": 48.036
+        },
+        {
+          "horizon_hours": 24,
+          "target_utc": "2026-12-09T23:00:00Z",
+          "predicted": 26.786,
+          "lower_90": 0.0,
+          "upper_90": 46.895
+        }
+      ]
+    },
+    "pm10": {
+      "selected_model_id": "ridge_ar",
+      "selected_model_name": "Ridge Autoregressive",
+      "selected_params": {
+        "lambda": 0.1,
+        "use_weather": false
+      },
+      "current_value_at_cutoff": 30.4,
+      "forecast_points": [
+        {
+          "horizon_hours": 1,
+          "target_utc": "2026-12-09T00:00:00Z",
+          "predicted": 30.197,
+          "lower_90": 19.915,
+          "upper_90": 39.221
+        },
+        {
+          "horizon_hours": 2,
+          "target_utc": "2026-12-09T01:00:00Z",
+          "predicted": 29.079,
+          "lower_90": 18.796,
+          "upper_90": 38.102
+        },
+        {
+          "horizon_hours": 3,
+          "target_utc": "2026-12-09T02:00:00Z",
+          "predicted": 27.109,
+          "lower_90": 16.827,
+          "upper_90": 36.133
+        },
+        {
+          "horizon_hours": 4,
+          "target_utc": "2026-12-09T03:00:00Z",
+          "predicted": 24.622,
+          "lower_90": 6.952,
+          "upper_90": 53.152
+        },
+        {
+          "horizon_hours": 5,
+          "target_utc": "2026-12-09T04:00:00Z",
+          "predicted": 21.996,
+          "lower_90": 4.327,
+          "upper_90": 50.527
+        },
+        {
+          "horizon_hours": 6,
+          "target_utc": "2026-12-09T05:00:00Z",
+          "predicted": 19.845,
+          "lower_90": 2.176,
+          "upper_90": 48.376
+        },
+        {
+          "horizon_hours": 7,
+          "target_utc": "2026-12-09T06:00:00Z",
+          "predicted": 18.406,
+          "lower_90": 0.737,
+          "upper_90": 46.937
+        },
+        {
+          "horizon_hours": 8,
+          "target_utc": "2026-12-09T07:00:00Z",
+          "predicted": 17.873,
+          "lower_90": 0.204,
+          "upper_90": 46.404
+        },
+        {
+          "horizon_hours": 9,
+          "target_utc": "2026-12-09T08:00:00Z",
+          "predicted": 18.207,
+          "lower_90": 0.538,
+          "upper_90": 46.738
+        },
+        {
+          "horizon_hours": 10,
+          "target_utc": "2026-12-09T09:00:00Z",
+          "predicted": 19.362,
+          "lower_90": 2.46,
+          "upper_90": 52.047
+        },
+        {
+          "horizon_hours": 11,
+          "target_utc": "2026-12-09T10:00:00Z",
+          "predicted": 21.262,
+          "lower_90": 4.359,
+          "upper_90": 53.946
+        },
+        {
+          "horizon_hours": 12,
+          "target_utc": "2026-12-09T11:00:00Z",
+          "predicted": 23.855,
+          "lower_90": 6.952,
+          "upper_90": 56.54
+        },
+        {
+          "horizon_hours": 13,
+          "target_utc": "2026-12-09T12:00:00Z",
+          "predicted": 26.57,
+          "lower_90": 9.668,
+          "upper_90": 59.255
+        },
+        {
+          "horizon_hours": 14,
+          "target_utc": "2026-12-09T13:00:00Z",
+          "predicted": 29.329,
+          "lower_90": 12.427,
+          "upper_90": 62.014
+        },
+        {
+          "horizon_hours": 15,
+          "target_utc": "2026-12-09T14:00:00Z",
+          "predicted": 31.652,
+          "lower_90": 14.749,
+          "upper_90": 64.336
+        },
+        {
+          "horizon_hours": 16,
+          "target_utc": "2026-12-09T15:00:00Z",
+          "predicted": 33.311,
+          "lower_90": 16.408,
+          "upper_90": 65.995
+        },
+        {
+          "horizon_hours": 17,
+          "target_utc": "2026-12-09T16:00:00Z",
+          "predicted": 34.288,
+          "lower_90": 17.385,
+          "upper_90": 66.972
+        },
+        {
+          "horizon_hours": 18,
+          "target_utc": "2026-12-09T17:00:00Z",
+          "predicted": 34.581,
+          "lower_90": 17.678,
+          "upper_90": 67.266
+        },
+        {
+          "horizon_hours": 19,
+          "target_utc": "2026-12-09T18:00:00Z",
+          "predicted": 34.402,
+          "lower_90": 5.739,
+          "upper_90": 53.874
+        },
+        {
+          "horizon_hours": 20,
+          "target_utc": "2026-12-09T19:00:00Z",
+          "predicted": 33.697,
+          "lower_90": 5.034,
+          "upper_90": 53.169
+        },
+        {
+          "horizon_hours": 21,
+          "target_utc": "2026-12-09T20:00:00Z",
+          "predicted": 32.733,
+          "lower_90": 4.07,
+          "upper_90": 52.205
+        },
+        {
+          "horizon_hours": 22,
+          "target_utc": "2026-12-09T21:00:00Z",
+          "predicted": 31.524,
+          "lower_90": 2.861,
+          "upper_90": 50.997
+        },
+        {
+          "horizon_hours": 23,
+          "target_utc": "2026-12-09T22:00:00Z",
+          "predicted": 30.145,
+          "lower_90": 1.482,
+          "upper_90": 49.618
+        },
+        {
+          "horizon_hours": 24,
+          "target_utc": "2026-12-09T23:00:00Z",
+          "predicted": 28.819,
+          "lower_90": 0.156,
+          "upper_90": 48.292
+        }
+      ]
+    },
+    "aqi": {
+      "selected_model_id": "seasonal_naive_24h",
+      "selected_model_name": "Seasonal Naive (24h)",
+      "selected_params": {},
+      "current_value_at_cutoff": 48.0,
+      "forecast_points": [
+        {
+          "horizon_hours": 1,
+          "target_utc": "2026-12-09T00:00:00Z",
+          "predicted": 44.0,
+          "lower_90": 31.0,
+          "upper_90": 62.4
+        },
+        {
+          "horizon_hours": 2,
+          "target_utc": "2026-12-09T01:00:00Z",
+          "predicted": 41.0,
+          "lower_90": 28.0,
+          "upper_90": 59.4
+        },
+        {
+          "horizon_hours": 3,
+          "target_utc": "2026-12-09T02:00:00Z",
+          "predicted": 32.0,
+          "lower_90": 19.0,
+          "upper_90": 50.4
+        },
+        {
+          "horizon_hours": 4,
+          "target_utc": "2026-12-09T03:00:00Z",
+          "predicted": 27.0,
+          "lower_90": 5.4,
+          "upper_90": 45.4
+        },
+        {
+          "horizon_hours": 5,
+          "target_utc": "2026-12-09T04:00:00Z",
+          "predicted": 35.0,
+          "lower_90": 13.4,
+          "upper_90": 53.4
+        },
+        {
+          "horizon_hours": 6,
+          "target_utc": "2026-12-09T05:00:00Z",
+          "predicted": 47.0,
+          "lower_90": 25.4,
+          "upper_90": 65.4
+        },
+        {
+          "horizon_hours": 7,
+          "target_utc": "2026-12-09T06:00:00Z",
+          "predicted": 57.0,
+          "lower_90": 35.4,
+          "upper_90": 75.4
+        },
+        {
+          "horizon_hours": 8,
+          "target_utc": "2026-12-09T07:00:00Z",
+          "predicted": 56.0,
+          "lower_90": 34.4,
+          "upper_90": 74.4
+        },
+        {
+          "horizon_hours": 9,
+          "target_utc": "2026-12-09T08:00:00Z",
+          "predicted": 47.0,
+          "lower_90": 25.4,
+          "upper_90": 65.4
+        },
+        {
+          "horizon_hours": 10,
+          "target_utc": "2026-12-09T09:00:00Z",
+          "predicted": 38.0,
+          "lower_90": 6.6,
+          "upper_90": 56.4
+        },
+        {
+          "horizon_hours": 11,
+          "target_utc": "2026-12-09T10:00:00Z",
+          "predicted": 33.0,
+          "lower_90": 1.6,
+          "upper_90": 51.4
+        },
+        {
+          "horizon_hours": 12,
+          "target_utc": "2026-12-09T11:00:00Z",
+          "predicted": 42.0,
+          "lower_90": 10.6,
+          "upper_90": 60.4
+        },
+        {
+          "horizon_hours": 13,
+          "target_utc": "2026-12-09T12:00:00Z",
+          "predicted": 44.0,
+          "lower_90": 12.6,
+          "upper_90": 62.4
+        },
+        {
+          "horizon_hours": 14,
+          "target_utc": "2026-12-09T13:00:00Z",
+          "predicted": 44.0,
+          "lower_90": 12.6,
+          "upper_90": 62.4
+        },
+        {
+          "horizon_hours": 15,
+          "target_utc": "2026-12-09T14:00:00Z",
+          "predicted": 45.0,
+          "lower_90": 13.6,
+          "upper_90": 63.4
+        },
+        {
+          "horizon_hours": 16,
+          "target_utc": "2026-12-09T15:00:00Z",
+          "predicted": 45.0,
+          "lower_90": 13.6,
+          "upper_90": 63.4
+        },
+        {
+          "horizon_hours": 17,
+          "target_utc": "2026-12-09T16:00:00Z",
+          "predicted": 46.0,
+          "lower_90": 14.6,
+          "upper_90": 64.4
+        },
+        {
+          "horizon_hours": 18,
+          "target_utc": "2026-12-09T17:00:00Z",
+          "predicted": 46.0,
+          "lower_90": 14.6,
+          "upper_90": 64.4
+        },
+        {
+          "horizon_hours": 19,
+          "target_utc": "2026-12-09T18:00:00Z",
+          "predicted": 46.0,
+          "lower_90": 14.6,
+          "upper_90": 59.0
+        },
+        {
+          "horizon_hours": 20,
+          "target_utc": "2026-12-09T19:00:00Z",
+          "predicted": 47.0,
+          "lower_90": 15.6,
+          "upper_90": 60.0
+        },
+        {
+          "horizon_hours": 21,
+          "target_utc": "2026-12-09T20:00:00Z",
+          "predicted": 47.0,
+          "lower_90": 15.6,
+          "upper_90": 60.0
+        },
+        {
+          "horizon_hours": 22,
+          "target_utc": "2026-12-09T21:00:00Z",
+          "predicted": 48.0,
+          "lower_90": 16.6,
+          "upper_90": 61.0
+        },
+        {
+          "horizon_hours": 23,
+          "target_utc": "2026-12-09T22:00:00Z",
+          "predicted": 48.0,
+          "lower_90": 16.6,
+          "upper_90": 61.0
+        },
+        {
+          "horizon_hours": 24,
+          "target_utc": "2026-12-09T23:00:00Z",
+          "predicted": 48.0,
+          "lower_90": 16.6,
+          "upper_90": 61.0
+        }
+      ]
+    }
+  }
+}

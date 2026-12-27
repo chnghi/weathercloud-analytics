@@ -320,3 +320,69 @@ async function taiMucAnalyticsVaBenchmark() {
 
 taiDuLieu();
 taiMucAnalyticsVaBenchmark();
+taiMucDuBaoChatLuongKhongKhi();
+
+async function taiMucDuBaoChatLuongKhongKhi() {
+  const bangVal = document.getElementById("bang-val-selected");
+  const bangSoSanh = document.getElementById("bang-so-sanh-du-bao");
+  const bangDuBao24h = document.getElementById("bang-du-bao-24h");
+  if (!bangVal || !bangSoSanh || !bangDuBao24h) return;
+
+  const renderRow = (r, badgeText) => `<tr>
+    <td><code>${thoatHtml(r.target)}</code></td>
+    <td>${thoatHtml(r.model_name)}${badgeText}</td>
+    <td><code>${thoatHtml(r.params_json || "{}")}</code></td>
+    <td>${Number(r.mae).toFixed(2)}</td>
+    <td>${Number(r.rmse).toFixed(2)}</td>
+    <td>${Number(r.skill_vs_persistence_pct).toFixed(2)}%</td>
+    <td>${Number(r.coverage_90_pct).toFixed(2)}%</td>
+  </tr>`;
+
+  try {
+    const [compResp, fcResp] = await Promise.all([
+      fetch("../docs/forecasting/results/model_comparison.json", { cache: "no-store" }),
+      fetch("../docs/forecasting/results/forecast_24h.json", { cache: "no-store" }),
+    ]);
+    if (compResp.ok) {
+      const comp = await compResp.json();
+      const valRows = comp.validation_selected_test_rows || [];
+      bangVal.innerHTML = valRows.map((r) => renderRow(r, " <strong>(Val Selected)</strong>")).join("");
+      const allRows = comp.test_summary_rows || [];
+      bangSoSanh.innerHTML = allRows
+        .map((r) => renderRow(r, r.is_val_selected ? " <strong>(Val Selected)</strong>" : ""))
+        .join("");
+    }
+    if (fcResp.ok) {
+      const fc = await fcResp.json();
+      const targets = fc.targets || {};
+      const order = ["pm2_5", "pm10", "aqi"];
+      bangDuBao24h.innerHTML = order
+        .filter((t) => targets[t])
+        .map((t) => {
+          const info = targets[t];
+          const byH = {};
+          (info.forecast_points || []).forEach((pt) => {
+            byH[pt.horizon_hours] = pt;
+          });
+          const fmt = (h) => {
+            const p = byH[h];
+            if (!p) return "—";
+            return `${Number(p.predicted).toFixed(1)} [${Number(p.lower_90).toFixed(1)}–${Number(p.upper_90).toFixed(1)}]`;
+          };
+          return `<tr>
+            <td><code>${thoatHtml(t)}</code></td>
+            <td>${thoatHtml(info.selected_model_name)}</td>
+            <td>${Number(info.current_value_at_cutoff).toFixed(1)}</td>
+            <td>${fmt(1)}</td>
+            <td>${fmt(6)}</td>
+            <td>${fmt(12)}</td>
+            <td>${fmt(24)}</td>
+          </tr>`;
+        })
+        .join("");
+    }
+  } catch (_err) {
+    bangSoSanh.innerHTML = '<tr><td colspan="7">Không tải được dữ liệu đánh giá dự báo.</td></tr>';
+    bangDuBao24h.innerHTML = '<tr><td colspan="7">Không tải được dữ liệu dự báo 24h.</td></tr>';
+  }
+}

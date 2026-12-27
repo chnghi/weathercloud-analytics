@@ -1,0 +1,196 @@
+{
+  "source_snapshot_path": "dashboard/data/latest.json",
+  "source_snapshot_sha256": "440dfef1ed30e486543ba56b9e2d5ba020e734e128d103dcb48b1e4e2aef689e",
+  "snapshot_cap_nhat_luc_utc": "2026-12-27T11:28:23Z",
+  "selected_source": "open_meteo",
+  "reason_for_selection": "open_meteo cung cap chuoi 720 gio lien tuc (30 ngay, 0 gio thieu) voi thang do European AQI (0-500) va khop 720/720 moc thoi tiet cung nguon; openweather co khoang trong 48 gio trong giai doan lich su.",
+  "caveat": "Du lieu lich su tu Open-Meteo Air Quality API la du lieu mo hinh/tai phan tich (khong phai quan trac tram mat dat doc lap), phu hop cho retrospective backtest.",
+  "raw_counts": {
+    "open_meteo_air_quality": 730,
+    "openweather_air_quality": 681,
+    "open_meteo_weather": 730
+  },
+  "open_meteo_segments": [
+    {
+      "start_idx": 0,
+      "end_idx_exclusive": 720,
+      "length_hours": 720,
+      "start_utc": "2026-11-09T00:00:00Z",
+      "end_utc": "2026-12-08T23:00:00Z",
+      "gap_after_hours": 196.0
+    },
+    {
+      "start_idx": 720,
+      "end_idx_exclusive": 721,
+      "length_hours": 1,
+      "start_utc": "2026-12-17T03:00:00Z",
+      "end_utc": "2026-12-17T03:00:00Z",
+      "gap_after_hours": 50.0
+    },
+    {
+      "start_idx": 721,
+      "end_idx_exclusive": 724,
+      "length_hours": 3,
+      "start_utc": "2026-12-19T05:00:00Z",
+      "end_utc": "2026-12-19T07:00:00Z",
+      "gap_after_hours": 5.0
+    },
+    {
+      "start_idx": 724,
+      "end_idx_exclusive": 725,
+      "length_hours": 1,
+      "start_utc": "2026-12-19T12:00:00Z",
+      "end_utc": "2026-12-19T12:00:00Z",
+      "gap_after_hours": 185.0
+    },
+    {
+      "start_idx": 725,
+      "end_idx_exclusive": 726,
+      "length_hours": 1,
+      "start_utc": "2026-12-27T05:00:00Z",
+      "end_utc": "2026-12-27T05:00:00Z",
+      "gap_after_hours": 2.0
+    },
+    {
+      "start_idx": 726,
+      "end_idx_exclusive": 729,
+      "length_hours": 3,
+      "start_utc": "2026-12-27T07:00:00Z",
+      "end_utc": "2026-12-27T09:00:00Z",
+      "gap_after_hours": 2.0
+    },
+    {
+      "start_idx": 729,
+      "end_idx_exclusive": 730,
+      "length_hours": 1,
+      "start_utc": "2026-12-27T11:00:00Z",
+      "end_utc": "2026-12-27T11:00:00Z",
+      "gap_after_hours": 0.0
+    }
+  ],
+  "openweather_segments": [
+    {
+      "start_idx": 0,
+      "end_idx_exclusive": 193,
+      "length_hours": 193,
+      "start_utc": "2026-11-09T00:00:00Z",
+      "end_utc": "2026-11-17T00:00:00Z",
+      "gap_after_hours": 25.0
+    },
+    {
+      "start_idx": 193,
+      "end_idx_exclusive": 337,
+      "length_hours": 144,
+      "start_utc": "2026-11-18T01:00:00Z",
+      "end_utc": "2026-11-24T00:00:00Z",
+      "gap_after_hours": 25.0
+    },
+    {
+      "start_idx": 337,
+      "end_idx_exclusive": 672,
+      "length_hours": 335,
+      "start_utc": "2026-11-25T01:00:00Z",
+      "end_utc": "2026-12-08T23:00:00Z",
+      "gap_after_hours": 196.09
+    },
+    {
+      "start_idx": 672,
+      "end_idx_exclusive": 673,
+      "length_hours": 1,
+      "start_utc": "2026-12-17T03:05:39Z",
+      "end_utc": "2026-12-17T03:05:39Z",
+      "gap_after_hours": 50.86
+    },
+    {
+      "start_idx": 673,
+      "end_idx_exclusive": 674,
+      "length_hours": 1,
+      "start_utc": "2026-12-19T05:57:04Z",
+      "end_utc": "2026-12-19T05:57:04Z",
+      "gap_after_hours": 1.09
+    },
+    {
+      "start_idx": 674,
+      "end_idx_exclusive": 675,
+      "length_hours": 1,
+      "start_utc": "2026-12-19T07:02:18Z",
+      "end_utc": "2026-12-19T07:02:18Z",
+      "gap_after_hours": 5.56
+    },
+    {
+      "start_idx": 675,
+      "end_idx_exclusive": 676,
+      "length_hours": 1,
+      "start_utc": "2026-12-19T12:35:48Z",
+      "end_utc": "2026-12-19T12:35:48Z",
+      "gap_after_hours": 185.28
+    },
+    {
+      "start_idx": 676,
+      "end_idx_exclusive": 677,
+      "length_hours": 1,
+      "start_utc": "2026-12-27T05:52:31Z",
+      "end_utc": "2026-12-27T05:52:31Z",
+      "gap_after_hours": 1.38
+    },
+    {
+      "start_idx": 677,
+      "end_idx_exclusive": 679,
+      "length_hours": 2,
+      "start_utc": "2026-12-27T07:15:23Z",
+      "end_utc": "2026-12-27T08:15:23Z",
+      "gap_after_hours": 0.94
+    },
+    {
+      "start_idx": 679,
+      "end_idx_exclusive": 680,
+      "length_hours": 1,
+      "start_utc": "2026-12-27T09:12:05Z",
+      "end_utc": "2026-12-27T09:12:05Z",
+      "gap_after_hours": 2.17
+    },
+    {
+      "start_idx": 680,
+      "end_idx_exclusive": 681,
+      "length_hours": 1,
+      "start_utc": "2026-12-27T11:22:05Z",
+      "end_utc": "2026-12-27T11:22:05Z",
+      "gap_after_hours": 0.0
+    }
+  ],
+  "contiguous_series": {
+    "length_hours": 720,
+    "start_utc": "2026-11-09T00:00:00Z",
+    "end_utc": "2026-12-08T23:00:00Z",
+    "missing_weather_join_count": 0,
+    "target_stats": {
+      "pm2_5": {
+        "count": 720,
+        "mean": 26.5046,
+        "std": 15.1807,
+        "min": 7.0,
+        "p50": 23.45,
+        "p95": 55.6,
+        "max": 105.7
+      },
+      "pm10": {
+        "count": 720,
+        "mean": 28.9361,
+        "std": 15.8229,
+        "min": 8.1,
+        "p50": 26.15,
+        "p95": 59.3,
+        "max": 110.8
+      },
+      "aqi": {
+        "count": 720,
+        "mean": 53.2042,
+        "std": 12.5439,
+        "min": 26.0,
+        "p50": 50.0,
+        "p95": 78.0,
+        "max": 105.0
+      }
+    }
+  }
+}

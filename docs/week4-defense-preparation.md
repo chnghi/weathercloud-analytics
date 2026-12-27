@@ -151,3 +151,53 @@
     - *Trả lời:* STS credentials tạm thời bị vô hiệu hóa nên không gọi được AWS CLI/Console cho đến khi sinh viên Start Lab lại qua giao diện AWS Academy; mã nguồn, test local và CI trên GitHub vẫn hoạt động bình thường.
 45. **Những điểm nào có khả năng bị trừ điểm nếu giảng viên chấm khắt khe, và hướng xử lý?**
     - *Trả lời:* `LabRole` không tách Least Privilege thật, EventBridge DLQ chưa fault-test live, SLA `n=3`, Dashboard snapshot cục bộ và chưa chạy cleanup trước bảo vệ — đều là giới hạn có chủ đích hoặc do Learner Lab, đã có phương án giải trình rõ ràng và kế hoạch Production tương ứng.
+
+
+---
+
+## 8. Dự báo Chất lượng Không khí & Đánh giá Đa mô hình (Phiên 8E — 20 Câu hỏi)
+
+46. **Vì sao chọn chuỗi `open_meteo` 720 giờ (`2026-11-09` → `2026-12-08`) thay vì `openweather`?**
+    - *Trả lời:* `open_meteo` có đúng 720 giờ liên tiếp (`0` giờ thiếu) và khớp 720/720 bản ghi thời tiết cùng nguồn; `openweather` bị thiếu 48 giờ trong giai đoạn lịch sử.
+47. **Dữ liệu Open-Meteo dùng để backtest có phải quan trắc trạm mặt đất độc lập không?**
+    - *Trả lời:* Không. Đây là dữ liệu mô hình/tái phân tích từ Open-Meteo Air Quality API, nên kết quả chỉ phản ánh *retrospective backtest* trên dữ liệu lịch sử đã thu thập.
+48. **Vì sao tách Train (360h) / Validation (120h) / Held-out Test (240h)?**
+    - *Trả lời:* Để giữ nguyên thứ tự thời gian, dùng Validation chọn siêu tham số và ước lượng khoảng tin cậy 90%, còn Held-out Test hoàn toàn tách biệt để đánh giá khách quan.
+49. **Rolling-Origin Backtest khác gì K-fold Cross-Validation thông thường?**
+    - *Trả lời:* K-fold xáo trộn ngẫu nhiên sẽ gây rò rỉ tương lai vào quá khứ; Rolling-Origin luôn dự báo tiến về phía trước từ gốc thời gian $t$ với dữ liệu $\le t$.
+50. **Vì sao cài đặt thuần Python (`stdlib`) thay vì thêm `scikit-learn` hay `statsmodels`?**
+    - *Trả lời:* Giữ gọn nhẹ cho môi trường Lambda/CI (`0` phụ thuộc nặng, `0` lỗ hổng `pip-audit`) và giải trực tiếp phương trình chuẩn Ridge bằng khử Gauss.
+51. **Vì sao trong Ridge Regression không phạt hệ số chặn (intercept index 0)?**
+    - *Trả lời:* Phạt intercept sẽ làm chệch mức trung bình dự báo (*bias*) về 0 khi dữ liệu không chuẩn hóa tâm.
+52. **Những đặc trưng nào được đưa vào `Ridge Autoregressive`?**
+    - *Trả lời:* Các độ trễ nhân quả ($y_t, y_{t-1}, y_{t-2}, y_{t-5}, y_{t-11}, y_{t-23}$), trung bình trượt 6h và 24h kết thúc tại $t$, mã hóa chu kỳ $\sin/\cos$ giờ đích $t+h$, và tùy chọn thời tiết tại gốc $t$.
+53. **Có dùng thời tiết tương lai $t+h$ làm đầu vào cho mô hình không?**
+    - *Trả lời:* Tuyệt đối không. Chỉ dùng thời tiết tại gốc $t$ để tránh *oracle leakage*.
+54. **Vì sao chọn MAE làm thước đo chính thay vì chỉ dùng RMSE?**
+    - *Trả lời:* MAE dễ diễn giải trực tiếp theo đơn vị µg/m³ hoặc AQI và ít bị chi phối quá mức bởi một vài đỉnh ô nhiễm đột biến.
+55. **Skill Score so với Persistence được tính như thế nào?**
+    - *Trả lời:* $\text{Skill} = (1 - \text{MAE}_{\text{model}} / \text{MAE}_{\text{persistence}}) \times 100\%$.
+56. **Kết quả tốt nhất trên `pm2_5` và `pm10` là bao nhiêu?**
+    - *Trả lời:* `Ridge Autoregressive` đạt MAE `9,6202` (`+25,72%` Skill) cho `pm2_5` và `10,1065` (`+24,19%` Skill) cho `pm10` trên tập Held-out Test (`148` lượt đánh giá/biến).
+57. **Tại sao với `aqi`, `Seasonal Naive (24h)` được chọn trên Validation nhưng `Ridge` lại tốt hơn trên Test?**
+    - *Trả lời:* Trong 5 ngày Validation `Seasonal Naive` có Validation MAE thấp hơn nhẹ (`9,4330`), nên giao thức cố định chọn mô hình này; trên Test `Ridge` đạt `7,7842` (`+9,92%` Skill). Giữ nguyên kết quả chứng minh không *test-set peeking*.
+58. **Tại sao không phạt hay loại bỏ Persistence ở horizon 1h?**
+    - *Trả lời:* Ở `1h`, quán tính chuỗi thời gian rất mạnh (`Persistence` MAE `5,9973`), nhưng `Ridge AR` vẫn vượt qua (`5,4515`, `+9,10%` Skill) và đặc biệt vượt trội ở `6h–24h` (`+23%` đến `+33%`).
+59. **Khoảng tin cậy 90% (Prediction Interval) được tính bằng cách nào?**
+    - *Trả lời:* Dùng phân vị thực nghiệm (`q05`, `q95`) của phần dư Validation theo từng `(target, model, horizon)`, không chạm vào tập Test.
+60. **Độ phủ thực tế (Empirical Coverage 90% PI) trên tập Test đạt bao nhiêu?**
+    - *Trả lời:* Với `Ridge AR`, độ phủ đạt `84,46%` (`pm2_5`), `85,81%` (`pm10`) và `91,22%` (`aqi`).
+61. **Kiểm định chống rò rỉ (`Leakage Invariance Audit`) hoạt động ra sao?**
+    - *Trả lời:* Gây nhiễu `+500.0` lên toàn bộ dữ liệu từ `origin_idx + 1` trở đi và kiểm tra sai lệch dự báo trên toàn bộ 60 tổ hợp `(5 mô hình × 3 biến × 4 horizon)`.
+62. **Kết quả kiểm định chống rò rỉ đạt bao nhiêu?**
+    - *Trả lời:* `60/60` đạt với `max_abs_diff = 0.0`.
+63. **Dự báo 24h mới nhất được neo tại thời điểm nào?**
+    - *Trả lời:* Neo tại điểm cắt cuối của chuỗi liên tục `2026-12-08T23:00:00Z` trong `forecast_24h.json`.
+64. **Làm sao bảo đảm các tệp kết quả dự báo không bị sửa đổi âm thầm?**
+    - *Trả lời:* Toàn bộ tệp JSON/CSV trong `docs/forecasting/results/` được băm vào `SHA256SUMS.txt` và kiểm tra tự động trong `pytest`.
+65. **Hướng phát triển tiếp theo nếu triển khai sản xuất thực tế?**
+    - *Trả lời:* Huấn luyện lại định kỳ khi đủ dữ liệu liên tục mới, tích hợp dữ liệu trạm quan trắc mặt đất để hiệu chuẩn sai số mô hình, và cập nhật `forecast_24h.json` tự động sau mỗi chu kỳ Step Functions.
+66. **Tại sao không sử dụng LSTM hoặc Transformer cho bài toán này?**
+    - *Trả lời:* Chuỗi liên tục chỉ có 720 giờ (`360h` train khởi tạo) — quá nhỏ cho mạng sâu nhiều tham số (dễ *overfit*), đồng thời `Ridge Autoregressive` thuần Python chạy nhanh, giải tích xác định, giải thích được hệ số và không tăng kích thước/lỗ hổng phụ thuộc cho Lambda.
+67. **Vì sao không khẳng định khoảng dự báo 90% đạt bảo đảm thống kê tuyệt đối?**
+    - *Trả lời:* Độ phủ thực tế đạt `84,46%` (`pm2_5`) và `85,81%` (`pm10`) — có thể do sự thay đổi phân phối hoặc các đỉnh PM2.5 đột biến trong tập Test vượt biên độ 5 ngày Validation (chưa thực hiện kiểm định tính dừng), và chúng tôi không nới khoảng theo tập Test để giữ tính khách quan.

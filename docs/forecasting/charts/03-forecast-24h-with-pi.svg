@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-label="24-Hour PM2.5 Forecast with 90% Prediction Interval">
+  <rect width="880" height="420" rx="12" fill="#0f172a"/>
+  <text x="28" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">24-Hour PM2.5 Forecast with 90% Prediction Interval</text>
+  <text x="28" y="56" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Model: Ridge Autoregressive | Snapshot Cutoff: 2026-12-08T23:00:00Z | Current: 28.9 ug/m3</text>
+
+  <line x1="75" y1="340.0" x2="835" y2="340.0" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="344.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">0</text>
+  <line x1="75" y1="270.0" x2="835" y2="270.0" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="274.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">20</text>
+  <line x1="75" y1="200.0" x2="835" y2="200.0" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="204.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">40</text>
+  <line x1="75" y1="130.0" x2="835" y2="130.0" stroke="#1e293b" stroke-width="1"/>
+  <text x="65" y="134.0" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">60</text>
+  <polygon points="75.0,208.7 108.0,212.4 141.1,219.2 174.1,157.8 207.2,166.8 240.2,174.2 273.3,178.9 306.3,180.6 339.3,179.6 372.4,164.3 405.4,158.5 438.5,150.3 471.5,141.5 504.6,132.6 537.6,124.8 570.7,119.3 603.7,116.1 636.7,115.2 669.8,157.8 702.8,160.5 735.9,163.9 768.9,167.7 802.0,171.9 835.0,175.9 835.0,340.0 802.0,339.0 768.9,334.8 735.9,331.0 702.8,327.6 669.8,324.9 636.7,280.7 603.7,281.6 570.7,284.8 537.6,290.4 504.6,298.2 471.5,307.1 438.5,315.9 405.4,324.0 372.4,329.9 339.3,333.4 306.3,334.4 273.3,332.7 240.2,328.0 207.2,320.7 174.1,311.6 141.1,283.3 108.0,276.5 75.0,272.8" fill="#10b981" fill-opacity="0.22"/>
+  <polyline fill="none" stroke="#10b981" stroke-width="3" points="75.0,239.2 108.0,242.9 141.1,249.7 174.1,258.3 207.2,267.3 240.2,274.7 273.3,279.4 306.3,281.1 339.3,280.1 372.4,276.6 405.4,270.7 438.5,262.6 471.5,253.8 504.6,244.8 537.6,237.1 570.7,231.5 603.7,228.3 636.7,227.4 669.8,228.2 702.8,230.9 735.9,234.3 768.9,238.1 802.0,242.3 835.0,246.2"/>
+  <circle cx="75.0" cy="239.2" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="75.0" y="229.2" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">28.8</text>
+  <text x="75.0" y="362" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">+1h</text>
+  <circle cx="240.2" cy="274.7" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="240.2" y="264.7" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">18.7</text>
+  <text x="240.2" y="362" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">+6h</text>
+  <circle cx="438.5" cy="262.6" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="438.5" y="252.6" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">22.1</text>
+  <text x="438.5" y="362" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">+12h</text>
+  <circle cx="636.7" cy="227.4" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="636.7" y="217.4" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">32.2</text>
+  <text x="636.7" y="362" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">+18h</text>
+  <circle cx="835.0" cy="246.2" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="835.0" y="236.2" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">26.8</text>
+  <text x="835.0" y="362" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="11">+24h</text>
+  <rect x="75" y="382" width="14" height="14" rx="3" fill="#10b981" fill-opacity="0.35"/>
+  <text x="95" y="393" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">90% Empirical Prediction Interval (Validation Residuals)</text>
+  <line x1="470" y1="389" x2="495" y2="389" stroke="#10b981" stroke-width="3"/>
+  <text x="503" y="393" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Point Forecast (Ridge AR)</text>
+</svg>

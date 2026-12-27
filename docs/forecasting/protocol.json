@@ -1,0 +1,80 @@
+{
+  "protocol_version": "1.0.0",
+  "project": "WeatherCloud Analytics",
+  "phase": "Phien 8E - Advanced Air Quality Forecasting",
+  "source_snapshot_sha256": "440dfef1ed30e486543ba56b9e2d5ba020e734e128d103dcb48b1e4e2aef689e",
+  "source": "open_meteo",
+  "location": "Ho Chi Minh City",
+  "targets": ["pm2_5", "pm10", "aqi"],
+  "aqi_scale": "european_aqi (0-500)",
+  "horizons_hours": [1, 6, 12, 24],
+  "split": {
+    "total_contiguous_hours": 720,
+    "train_initial_hours": 360,
+    "validation_hours": 120,
+    "test_hours": 240,
+    "validation_origin_step_hours": 1,
+    "test_origin_step_hours": 6
+  },
+  "models": [
+    {
+      "id": "persistence",
+      "name": "Persistence",
+      "family": "Baseline",
+      "hyperparameter_grid": []
+    },
+    {
+      "id": "seasonal_naive_24h",
+      "name": "Seasonal Naive (24h)",
+      "family": "Baseline",
+      "hyperparameter_grid": []
+    },
+    {
+      "id": "moving_average",
+      "name": "Moving Average",
+      "family": "Statistical",
+      "hyperparameter_grid": [{"window": 3}, {"window": 6}, {"window": 12}, {"window": 24}]
+    },
+    {
+      "id": "ses",
+      "name": "Simple Exponential Smoothing",
+      "family": "Statistical",
+      "hyperparameter_grid": [{"alpha": 0.1}, {"alpha": 0.2}, {"alpha": 0.3}, {"alpha": 0.5}, {"alpha": 0.7}, {"alpha": 0.9}]
+    },
+    {
+      "id": "ridge_ar",
+      "name": "Ridge Autoregressive",
+      "family": "Linear ML (Pure Python)",
+      "hyperparameter_grid": [
+        {"lambda": 0.1, "use_weather": false},
+        {"lambda": 1.0, "use_weather": false},
+        {"lambda": 10.0, "use_weather": false},
+        {"lambda": 50.0, "use_weather": false},
+        {"lambda": 0.1, "use_weather": true},
+        {"lambda": 1.0, "use_weather": true},
+        {"lambda": 10.0, "use_weather": true},
+        {"lambda": 50.0, "use_weather": true}
+      ]
+    }
+  ],
+  "selection_policy": {
+    "criterion": "lowest_validation_mean_mae_across_horizons",
+    "tie_breaker": "lowest_validation_mean_rmse_across_horizons",
+    "test_set_untouched_during_tuning": true
+  },
+  "metrics": {
+    "primary": "MAE",
+    "secondary": ["RMSE", "Bias", "Skill_vs_Persistence_Pct", "Coverage_90_Pct"]
+  },
+  "uncertainty_quantification": {
+    "method": "empirical_validation_residual_quantiles",
+    "quantiles": [0.05, 0.95],
+    "nominal_coverage": 0.90
+  },
+  "leakage_invariance_audit": {
+    "enabled": true,
+    "perturbation_offset_start": 1,
+    "perturbation_delta": 500.0,
+    "required_max_abs_diff": 1e-12
+  }
+}
