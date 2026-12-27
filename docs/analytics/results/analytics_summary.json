@@ -1,0 +1,478 @@
+{
+  "thong_ke_thoi_tiet": {
+    "open_meteo": {
+      "nhiet_do_c": {
+        "count": 730,
+        "missing": 0,
+        "min": 24.3,
+        "max": 34.9,
+        "mean": 28.8807,
+        "median": 28.2,
+        "std": 2.8041,
+        "q1": 26.6,
+        "q3": 31.3,
+        "iqr": 4.7,
+        "p95": 33.8
+      },
+      "do_am_phan_tram": {
+        "count": 730,
+        "missing": 0,
+        "min": 40.0,
+        "max": 99.0,
+        "mean": 74.9548,
+        "median": 79.0,
+        "std": 16.1985,
+        "q1": 61.0,
+        "q3": 88.0,
+        "iqr": 27.0,
+        "p95": 96.0
+      },
+      "luong_mua_mm": {
+        "count": 730,
+        "missing": 0,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 0.0934,
+        "median": 0.0,
+        "std": 0.3272,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0,
+        "p95": 0.5
+      },
+      "toc_do_gio_kmh": {
+        "count": 730,
+        "missing": 0,
+        "min": 0.5,
+        "max": 17.4,
+        "mean": 5.8571,
+        "median": 5.5,
+        "std": 2.7563,
+        "q1": 4.0,
+        "q3": 7.4,
+        "iqr": 3.4,
+        "p95": 10.7
+      }
+    },
+    "visual_crossing": {
+      "nhiet_do_c": {
+        "count": 731,
+        "missing": 0,
+        "min": 24.0,
+        "max": 36.0,
+        "mean": 29.5389,
+        "median": 28.9,
+        "std": 2.6715,
+        "q1": 27.0,
+        "q3": 32.0,
+        "iqr": 5.0,
+        "p95": 34.0
+      },
+      "do_am_phan_tram": {
+        "count": 731,
+        "missing": 0,
+        "min": 41.0,
+        "max": 100.0,
+        "mean": 75.5762,
+        "median": 78.63,
+        "std": 15.1403,
+        "q1": 62.92,
+        "q3": 88.83,
+        "iqr": 25.91,
+        "p95": 100.0
+      },
+      "luong_mua_mm": {
+        "count": 720,
+        "missing": 11,
+        "min": 0.0,
+        "max": 7.7,
+        "mean": 0.1614,
+        "median": 0.0,
+        "std": 0.6444,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0,
+        "p95": 1.005
+      },
+      "toc_do_gio_kmh": {
+        "count": 731,
+        "missing": 0,
+        "min": 0.0,
+        "max": 27.7,
+        "mean": 9.5042,
+        "median": 9.4,
+        "std": 4.683,
+        "q1": 5.4,
+        "q3": 13.0,
+        "iqr": 7.6,
+        "p95": 18.4
+      }
+    }
+  },
+  "thong_ke_khong_khi": {
+    "open_meteo": {
+      "tieu_chuan_aqi": [
+        "european_aqi"
+      ],
+      "aqi": {
+        "count": 730,
+        "missing": 0,
+        "min": 26.0,
+        "max": 105.0,
+        "mean": 53.3959,
+        "median": 50.0,
+        "std": 12.6573,
+        "q1": 45.0,
+        "q3": 61.0,
+        "iqr": 16.0,
+        "p95": 78.0
+      },
+      "pm2_5": {
+        "count": 730,
+        "missing": 0,
+        "min": 7.0,
+        "max": 105.7,
+        "mean": 26.4016,
+        "median": 23.3,
+        "std": 15.1212,
+        "q1": 15.5,
+        "q3": 31.65,
+        "iqr": 16.15,
+        "p95": 55.285
+      },
+      "pm10": {
+        "count": 730,
+        "missing": 0,
+        "min": 8.1,
+        "max": 110.8,
+        "mean": 28.8333,
+        "median": 25.9,
+        "std": 15.7644,
+        "q1": 17.625,
+        "q3": 34.2,
+        "iqr": 16.575,
+        "p95": 59.075
+      },
+      "ty_le_vuot_nguong_canh_bao_aqi": 3.97
+    },
+    "openweather": {
+      "tieu_chuan_aqi": [
+        "openweather_1_5"
+      ],
+      "aqi": {
+        "count": 681,
+        "missing": 0,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 1.9075,
+        "median": 2.0,
+        "std": 0.6936,
+        "q1": 1.0,
+        "q3": 2.0,
+        "iqr": 1.0,
+        "p95": 3.0
+      },
+      "pm2_5": {
+        "count": 681,
+        "missing": 0,
+        "min": 1.78,
+        "max": 86.88,
+        "mean": 13.3214,
+        "median": 10.07,
+        "std": 11.4676,
+        "q1": 5.38,
+        "q3": 17.29,
+        "iqr": 11.91,
+        "p95": 33.94
+      },
+      "pm10": {
+        "count": 681,
+        "missing": 0,
+        "min": 2.53,
+        "max": 94.19,
+        "mean": 18.8938,
+        "median": 16.12,
+        "std": 13.4252,
+        "q1": 8.71,
+        "q3": 24.2,
+        "iqr": 15.49,
+        "p95": 42.57
+      },
+      "ty_le_vuot_nguong_canh_bao_aqi": 0.88
+    }
+  },
+  "tuong_quan": {
+    "nhiet_do_c_vs_pm2_5": {
+      "n": 730,
+      "pearson": -0.3067,
+      "spearman": -0.313,
+      "ghi_chu": "Không suy diễn nhân quả; chuỗi thời gian có tự tương quan"
+    },
+    "do_am_phan_tram_vs_pm2_5": {
+      "n": 730,
+      "pearson": 0.3765,
+      "spearman": 0.3868,
+      "ghi_chu": "Không suy diễn nhân quả; chuỗi thời gian có tự tương quan"
+    },
+    "toc_do_gio_kmh_vs_pm2_5": {
+      "n": 730,
+      "pearson": -0.3409,
+      "spearman": -0.4183,
+      "ghi_chu": "Không suy diễn nhân quả; chuỗi thời gian có tự tương quan"
+    },
+    "luong_mua_mm_vs_pm2_5": {
+      "n": 730,
+      "pearson": -0.1078,
+      "spearman": -0.1617,
+      "ghi_chu": "Không suy diễn nhân quả; chuỗi thời gian có tự tương quan"
+    },
+    "pm2_5_vs_pm10": {
+      "n": 730,
+      "pearson": 0.9962,
+      "spearman": 0.9933,
+      "ghi_chu": "Không suy diễn nhân quả; chuỗi thời gian có tự tương quan"
+    }
+  },
+  "so_sanh_nguon": {
+    "thoi_tiet_open_meteo_vs_visual_crossing": [
+      {
+        "truong": "nhiet_do_c",
+        "n": 726,
+        "mae": 1.0623,
+        "rmse": 1.402,
+        "mean_diff": -0.6623,
+        "pearson": 0.8989,
+        "spearman": 0.8896
+      },
+      {
+        "truong": "do_am_phan_tram",
+        "n": 726,
+        "mae": 6.3517,
+        "rmse": 8.3895,
+        "mean_diff": -0.6138,
+        "pearson": 0.8579,
+        "spearman": 0.8286
+      },
+      {
+        "truong": "toc_do_gio_kmh",
+        "n": 726,
+        "mae": 4.3371,
+        "rmse": 5.5888,
+        "mean_diff": -3.6726,
+        "pearson": 0.456,
+        "spearman": 0.4609
+      },
+      {
+        "truong": "luong_mua_mm",
+        "n": 720,
+        "mae": 0.2064,
+        "rmse": 0.6745,
+        "mean_diff": -0.0667,
+        "pearson": 0.1708,
+        "spearman": 0.2753
+      }
+    ],
+    "khong_khi_open_meteo_vs_openweather": [
+      {
+        "truong": "pm2_5",
+        "n": 681,
+        "mae": 15.1491,
+        "rmse": 20.6148,
+        "mean_diff": 12.6809,
+        "pearson": 0.2566,
+        "spearman": 0.4855
+      },
+      {
+        "truong": "pm10",
+        "n": 681,
+        "mae": 13.6345,
+        "rmse": 19.0067,
+        "mean_diff": 9.508,
+        "pearson": 0.358,
+        "spearman": 0.5774
+      }
+    ]
+  },
+  "bat_thuong_pm2_5": {
+    "open_meteo": {
+      "iqr_upper_fence": 55.88,
+      "so_ngoai_lai_cao": 36,
+      "max_pm2_5": 105.7
+    },
+    "openweather": {
+      "iqr_upper_fence": 35.16,
+      "so_ngoai_lai_cao": 28,
+      "max_pm2_5": 86.88
+    }
+  },
+  "chu_ky_ngay_vn": [
+    {
+      "gio_vn": 0,
+      "n_temp": 30,
+      "mean_temp_c": 26.71,
+      "n_pm25": 30,
+      "mean_pm25": 32.96
+    },
+    {
+      "gio_vn": 1,
+      "n_temp": 30,
+      "mean_temp_c": 26.92,
+      "n_pm25": 30,
+      "mean_pm25": 31.85
+    },
+    {
+      "gio_vn": 2,
+      "n_temp": 30,
+      "mean_temp_c": 26.29,
+      "n_pm25": 30,
+      "mean_pm25": 31.45
+    },
+    {
+      "gio_vn": 3,
+      "n_temp": 30,
+      "mean_temp_c": 25.98,
+      "n_pm25": 30,
+      "mean_pm25": 31.37
+    },
+    {
+      "gio_vn": 4,
+      "n_temp": 30,
+      "mean_temp_c": 25.67,
+      "n_pm25": 30,
+      "mean_pm25": 31.22
+    },
+    {
+      "gio_vn": 5,
+      "n_temp": 30,
+      "mean_temp_c": 25.43,
+      "n_pm25": 30,
+      "mean_pm25": 31.55
+    },
+    {
+      "gio_vn": 6,
+      "n_temp": 30,
+      "mean_temp_c": 25.21,
+      "n_pm25": 30,
+      "mean_pm25": 34.64
+    },
+    {
+      "gio_vn": 7,
+      "n_temp": 30,
+      "mean_temp_c": 26.66,
+      "n_pm25": 30,
+      "mean_pm25": 27.6
+    },
+    {
+      "gio_vn": 8,
+      "n_temp": 30,
+      "mean_temp_c": 28.15,
+      "n_pm25": 30,
+      "mean_pm25": 25.65
+    },
+    {
+      "gio_vn": 9,
+      "n_temp": 30,
+      "mean_temp_c": 29.69,
+      "n_pm25": 30,
+      "mean_pm25": 23.02
+    },
+    {
+      "gio_vn": 10,
+      "n_temp": 31,
+      "mean_temp_c": 31.12,
+      "n_pm25": 31,
+      "mean_pm25": 21.2
+    },
+    {
+      "gio_vn": 11,
+      "n_temp": 30,
+      "mean_temp_c": 32.14,
+      "n_pm25": 30,
+      "mean_pm25": 19.39
+    },
+    {
+      "gio_vn": 12,
+      "n_temp": 32,
+      "mean_temp_c": 32.85,
+      "n_pm25": 32,
+      "mean_pm25": 18.25
+    },
+    {
+      "gio_vn": 13,
+      "n_temp": 31,
+      "mean_temp_c": 33.2,
+      "n_pm25": 31,
+      "mean_pm25": 17.78
+    },
+    {
+      "gio_vn": 14,
+      "n_temp": 32,
+      "mean_temp_c": 32.76,
+      "n_pm25": 32,
+      "mean_pm25": 17.65
+    },
+    {
+      "gio_vn": 15,
+      "n_temp": 31,
+      "mean_temp_c": 32.45,
+      "n_pm25": 31,
+      "mean_pm25": 16.8
+    },
+    {
+      "gio_vn": 16,
+      "n_temp": 31,
+      "mean_temp_c": 31.89,
+      "n_pm25": 31,
+      "mean_pm25": 16.71
+    },
+    {
+      "gio_vn": 17,
+      "n_temp": 30,
+      "mean_temp_c": 30.62,
+      "n_pm25": 30,
+      "mean_pm25": 19.2
+    },
+    {
+      "gio_vn": 18,
+      "n_temp": 31,
+      "mean_temp_c": 29.2,
+      "n_pm25": 31,
+      "mean_pm25": 24.64
+    },
+    {
+      "gio_vn": 19,
+      "n_temp": 31,
+      "mean_temp_c": 28.73,
+      "n_pm25": 31,
+      "mean_pm25": 28.56
+    },
+    {
+      "gio_vn": 20,
+      "n_temp": 30,
+      "mean_temp_c": 28.2,
+      "n_pm25": 30,
+      "mean_pm25": 31.67
+    },
+    {
+      "gio_vn": 21,
+      "n_temp": 30,
+      "mean_temp_c": 27.84,
+      "n_pm25": 30,
+      "mean_pm25": 33.68
+    },
+    {
+      "gio_vn": 22,
+      "n_temp": 30,
+      "mean_temp_c": 27.42,
+      "n_pm25": 30,
+      "mean_pm25": 34.78
+    },
+    {
+      "gio_vn": 23,
+      "n_temp": 30,
+      "mean_temp_c": 27.05,
+      "n_pm25": 30,
+      "mean_pm25": 34.23
+    }
+  ]
+}

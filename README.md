@@ -141,6 +141,10 @@ node --check dashboard/js/app.js
 
 # 6. Đóng gói Lambda deployment package (Linux x86_64 Python 3.11)
 .venv\Scripts\python.exe scripts/dong_goi_lambda.py
+
+# 7. Mở Weather Dashboard kèm mục Analytics & Athena Benchmark
+python -m http.server 8080
+# Sau đó mở trình duyệt tới: http://localhost:8080/dashboard/
 ```
 
 Hướng dẫn tái triển khai toàn hệ thống từ đầu xem [docs/deployment-guide.md](docs/deployment-guide.md), hướng dẫn dọn dẹp an toàn sau bảo vệ xem [docs/cleanup-guide.md](docs/cleanup-guide.md), và thiết kế IAM Least Privilege tham khảo cho Production xem [docs/security/least-privilege-design.md](docs/security/least-privilege-design.md).

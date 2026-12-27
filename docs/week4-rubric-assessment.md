@@ -5,25 +5,25 @@
 
 ---
 
-## 1. Bảng Điểm Dự kiến Qua 4 Mốc (Trước 8A → Sau 8A → Sau 8B → Sau 8C)
+## 1. Bảng Điểm Dự kiến Qua 5 Mốc (Trước 8A → 8A → 8B → 8C → 8D)
 
-| STT | Tiêu chí | Tối đa | Sau 8A | Sau 8B | Sau 8C | Căn cứ & Cải tiến thực tế tại 8C | Hạn chế còn lại |
+| STT | Tiêu chí | Tối đa | Sau 8B | Sau 8C | Sau 8D | Căn cứ & Cải tiến thực tế tại 8D | Hạn chế còn lại |
 |---|---|---:|---:|---:|---:|---|---|
-| 1 | **Architecture** | 15 | 14,5 | 14,5 | **14,5** | Đối chiếu nhất quán Draw.io/PNG/PDF, Well-Architected, CFN & Dashboard. | `LabRole` dùng chung Learner Lab. |
-| 2 | **AWS Implementation** | 25 | 23,5 | 23,5 | **23,5** | Đầy đủ pipeline thực tế, S3 422 objects, Dashboard 4 viewports (`390–1440 px`) `overflow=false`. | EventBridge DLQ chưa live fault test; Lifecycle `< 90` ngày; Dashboard snapshot cục bộ. |
-| 3 | **Automation & Reproducibility** | 10 | 9,5 | 10,0 | **10,0** | CI YAML cross-platform (`CI_YAML_CROSSPLATFORM_OK`), `deployment-guide.md`, clean clone `103/103` PASS. | CI run trên GitHub chờ sau push; chưa deploy AWS account mới. |
-| 4 | **Security & Compliance** | 10 | 9,0 | 9,5 | **10,0** | `AST_SECURITY_ISSUES=[]`, `pip-audit` `0` lỗ hổng (runtime & dev), 4 IAM JSON policies hợp lệ, secret scan sạch. | Policy mẫu chỉ là tham chiếu Production (`LabRole` Learner Lab). |
-| 5 | **Testing & Monitoring** | 10 | 9,5 | 9,5 | **10,0** | **103/103 pytest PASS**, `src/` **95,44%** (`96,96%` line), `scripts/` **85%** (`88,10%` line), Idempotency + EventBridge DLQ + Dashboard 4 viewports. | SLA `n=3`; chưa live replay AWS. |
-| 6 | **Cost Management & Cleanup** | 10 | 9,5 | 9,5 | **9,5** | Nhất quán A (`~$6,31`) & B (`~$6,73`), `$0,3508`, `372` delete markers, Recovery Runbook. | Cleanup chưa thực thi để giữ tài nguyên bảo vệ (`CLEANUP NOT EXECUTED`). |
-| 7 | **Report** | 10 | 6,0 | 6,0 | **6,0** | Đủ tài liệu kỹ thuật + Maximum Quality Audit. | **Phụ thuộc Phiên 9** (Báo cáo cuối kỳ 15–30 trang). |
+| 1 | **Architecture** | 15 | 14,5 | 14,5 | **14,5** | Đối chiếu nhất quán Draw.io/PNG/PDF, Well-Architected & CFN (`LabRole` Learner Lab). | `LabRole` dùng chung Learner Lab. |
+| 2 | **AWS Implementation** | 25 | 23,5 | 23,5 | **24,5** | Đầy đủ pipeline + Dashboard 4 viewports + **Live Athena Benchmark 18/18 SUCCEEDED & 100% Parity** (`-96,79%` Q1 / `-95,29%` Q2 bytes) + 3 ảnh CI (`41`–`43`). | EventBridge DLQ chưa live fault test; S3 Lifecycle `< 90` ngày; Dashboard snapshot cục bộ. |
+| 3 | **Automation & Reproducibility** | 10 | 10,0 | 10,0 | **10,0** | GitHub Actions Run `52129908637` **SUCCESS** + offline analytics + SHA-256 manifest. | Chưa deploy AWS account mới. |
+| 4 | **Security & Compliance** | 10 | 9,5 | 10,0 | **10,0** | `AST_SECURITY_ISSUES=[]`, `pip-audit` `0` lỗ hổng, `4/4` IAM JSON hợp lệ, secret scan sạch. | Policy mẫu tham chiếu Production (`LabRole` Learner Lab). |
+| 5 | **Testing & Monitoring** | 10 | 9,5 | 10,0 | **10,0** | **111/111 pytest PASS**, thêm 8 test analytics & Athena benchmark, 5 biểu đồ SVG. | SLA `n=3`; live Athena benchmark chờ duyệt. |
+| 6 | **Cost Management & Cleanup** | 10 | 9,5 | 9,5 | **9,5** | Dự báo A/B nhất quán, `$0,3508`, Recovery Runbook, budget guard Athena `<= $0,10`. | Cleanup chưa thực thi để giữ tài nguyên bảo vệ (`CLEANUP NOT EXECUTED`). |
+| 7 | **Report** | 10 | 6,0 | 6,0 | **7,0** | Bổ sung [week4-advanced-analytics-report.md](week4-advanced-analytics-report.md), `docs/analytics/*` (CSV/JSON/SVG/SQL/SHA-256). | **Phụ thuộc Phiên 9** (Báo cáo cuối kỳ 15–30 trang). |
 | 8 | **Video Demo** | 5 | 0,0 | 0,0 | **0,0** | Chưa quay video demo. | **Phụ thuộc Phiên 9**. |
 | 9 | **Process & AI Usage** | 5 | 4,0 | 4,0 | **4,0** | Minh bạch worklog 1–3 & `ai-usage.md`. | **Phụ thuộc Phiên 9** (Worklog Tuần 4 & AI cuối kỳ). |
-| | **TỔNG CỘNG** | **100** | **85,5** | **86,5** | **87,5** | **Khối kỹ thuật đạt 77,5 / 80** *(loại trừ 20 điểm Phiên 9)*. | Hoàn thiện Phiên 9 + CI run sau push để hướng tới **95–98/100**. |
+| | **TỔNG CỘNG** | **100** | **86,5** | **87,5** | **89,5** | **Khối kỹ thuật đạt 78,5 / 80** *(loại trừ 20 điểm Phiên 9)*. | Hoàn thiện Phiên 9 để hướng tới **96–99/100**. |
 
 ### Phân loại Điểm & Rủi ro Trừ điểm
-1. **Điểm có căn cứ từ sản phẩm hiện tại:** `77,5 / 80` (kỹ thuật) + `10,0 / 20` (tài liệu/quy trình hiện có) = **`87,5 / 100`**.
-2. **Điểm phụ thuộc CI run sau push & live test (nếu phê duyệt):** Xác minh GitHub Actions run thật trên commit đã push.
-3. **Điểm phụ thuộc Phiên 9 & Giảng viên:** `12,5` điểm còn lại thuộc Báo cáo tổng kết cuối kỳ (`+4`), Video Demo (`+5`), Worklog/AI Tuần 4 (`+1`) và vấn đáp thực tế (`2,5` điểm chênh lệch còn lại do giới hạn Learner Lab: `LabRole`, EventBridge DLQ chưa fault-test live, chưa cleanup trước khi bảo vệ).
+1. **Điểm có căn cứ từ sản phẩm hiện tại:** `78,5 / 80` (kỹ thuật) + `11,0 / 20` (tài liệu/quy trình hiện có) = **`89,5 / 100`**.
+2. **Điểm phụ thuộc live benchmark (nếu phê duyệt):** Thực thi 18 SELECTs Athena Benchmark (`<= $0,10`) khi Learner Lab hoạt động trở lại.
+3. **Điểm phụ thuộc Phiên 9 & Giảng viên:** Báo cáo tổng kết cuối kỳ (`+3`), Video Demo (`+5`), Worklog/AI Tuần 4 (`+1`) và vấn đáp thực tế.
 
 ---
 

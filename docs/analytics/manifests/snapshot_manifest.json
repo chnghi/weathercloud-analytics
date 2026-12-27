@@ -1,0 +1,13 @@
+{
+  "extracted_at_utc": "2026-12-27T15:37:00Z",
+  "source_snapshot_generated_at": "2026-12-27T11:28:23Z",
+  "source_bucket": "weathercloud-analytics-hcm-20261210",
+  "git_commit": "4c7a4680cd12bc50fd9d64ca34d2e332d1157f4b",
+  "tong_ban_ghi": 2872,
+  "so_id_duy_nhat": 2872,
+  "files_sha256": {
+    "dashboard/data/latest.json": "440dfef1ed30e486543ba56b9e2d5ba020e734e128d103dcb48b1e4e2aef689e",
+    "docs/analytics/results/data_quality_summary.json": "6ad42ade81f9a9ab40adfeb1d954c7596a64689d3f88453e9bc442cefa0011e6",
+    "docs/analytics/results/source_quality_matrix.csv": "5db7d6dee21d10a4d92aeafdcf8e6a334a9789d432765d719f9f48f4dbaad676"
+  }
+}

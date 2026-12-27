@@ -149,6 +149,46 @@
       </div>
     </section>
 
+    <section class="thong-tin-nguon" id="muc-analytics-benchmark">
+      <h2>Phân tích Nghiên cứu &amp; Athena Performance Benchmark (Offline Snapshot + AWS Thực nghiệm)</h2>
+      <p class="ghi-chu-nho">
+        Tách biệt rõ dữ liệu <strong>Snapshot nghiên cứu (2.872 bản ghi)</strong> với <strong>Thực nghiệm Athena AWS (18 lượt SELECT, QueryResultReuse=OFF)</strong> — không phải luồng realtime.
+      </p>
+      <div class="khung-bang">
+        <table class="bang-du-lieu">
+          <thead>
+            <tr>
+              <th>Workload &amp; Phương án Athena</th>
+              <th>Median Bytes Quét</th>
+              <th>Giảm Bytes vs A</th>
+              <th>Median Engine (ms)</th>
+              <th>Median Total (ms)</th>
+              <th>Lượt hợp lệ</th>
+            </tr>
+          </thead>
+          <tbody id="bang-athena-benchmark">
+            <tr><td colspan="6">Đang tải kết quả Benchmark Athena...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="khung-bang" style="margin-top: 14px;">
+        <table class="bang-du-lieu">
+          <thead>
+            <tr>
+              <th>Cặp biến Tương quan (Open-Meteo, UTC)</th>
+              <th>Cỡ mẫu (n)</th>
+              <th>Pearson (r)</th>
+              <th>Spearman (rho)</th>
+              <th>Ghi chú diễn giải</th>
+            </tr>
+          </thead>
+          <tbody id="bang-tuong-quan-analytics">
+            <tr><td colspan="5">Đang tải kết quả phân tích tương quan...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="thong-tin-nguon">
       <h2>Thông tin nguồn cung cấp dữ liệu</h2>
       <div class="bang-nguon">

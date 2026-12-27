@@ -1,0 +1,30 @@
+{
+  "full_row_parity_qids": {
+    "A_json_hive": {
+      "qid": "dc58c9d2-2761-49e2-b484-8a23ea194151",
+      "bytes": 687813,
+      "rows": 1411
+    },
+    "B_json_projection": {
+      "qid": "1d6438d9-6934-4e61-a3a5-65603f05442f",
+      "bytes": 687813,
+      "rows": 1411
+    },
+    "C_parquet_projection": {
+      "qid": "c8da84aa-a13b-4e1e-acac-c5f4531f5b88",
+      "bytes": 55777,
+      "rows": 1411
+    }
+  },
+  "total_rows_each": 1411,
+  "missing_ids_A_vs_B": 0,
+  "extra_ids_A_vs_B": 0,
+  "missing_ids_A_vs_C": 0,
+  "extra_ids_A_vs_C": 0,
+  "max_pm2_5_abs_diff": 0.0,
+  "max_pm10_abs_diff": 0.0,
+  "query_output_rows_exact_match": {
+    "Q1_time_range": 16,
+    "Q2_air_quality_agg": 2
+  }
+}

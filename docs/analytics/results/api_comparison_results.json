@@ -1,0 +1,60 @@
+{
+  "thoi_tiet_open_meteo_vs_visual_crossing": [
+    {
+      "truong": "nhiet_do_c",
+      "n": 726,
+      "mae": 1.0623,
+      "rmse": 1.402,
+      "mean_diff": -0.6623,
+      "pearson": 0.8989,
+      "spearman": 0.8896
+    },
+    {
+      "truong": "do_am_phan_tram",
+      "n": 726,
+      "mae": 6.3517,
+      "rmse": 8.3895,
+      "mean_diff": -0.6138,
+      "pearson": 0.8579,
+      "spearman": 0.8286
+    },
+    {
+      "truong": "toc_do_gio_kmh",
+      "n": 726,
+      "mae": 4.3371,
+      "rmse": 5.5888,
+      "mean_diff": -3.6726,
+      "pearson": 0.456,
+      "spearman": 0.4609
+    },
+    {
+      "truong": "luong_mua_mm",
+      "n": 720,
+      "mae": 0.2064,
+      "rmse": 0.6745,
+      "mean_diff": -0.0667,
+      "pearson": 0.1708,
+      "spearman": 0.2753
+    }
+  ],
+  "khong_khi_open_meteo_vs_openweather": [
+    {
+      "truong": "pm2_5",
+      "n": 681,
+      "mae": 15.1491,
+      "rmse": 20.6148,
+      "mean_diff": 12.6809,
+      "pearson": 0.2566,
+      "spearman": 0.4855
+    },
+    {
+      "truong": "pm10",
+      "n": 681,
+      "mae": 13.6345,
+      "rmse": 19.0067,
+      "mean_diff": 9.508,
+      "pearson": 0.358,
+      "spearman": 0.5774
+    }
+  ]
+}

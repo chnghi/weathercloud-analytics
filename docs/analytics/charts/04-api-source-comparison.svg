@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="410" viewBox="0 0 920 410" style="background:#FFFFFF;font-family:Segoe UI,Arial,sans-serif;">
+  <rect width="920" height="410" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="32" y="38" font-size="20" font-weight="700" fill="#0F172A">So sánh Độ tương đồng & Sai lệch giữa Các Nguồn API</text>
+  <text x="32" y="60" font-size="13" fill="#334155">Ghép cặp theo giờ UTC cùng đơn vị đo; chỉ phản ánh mức chênh lệch giữa nguồn</text>
+  <text x="32" y="123" font-size="13" font-weight="600" fill="#0F172A">Thời tiết: Nhiệt độ (OM vs VC) (n=726)</text>
+  <rect x="330" y="107" width="287" height="22" rx="3" fill="#0F766E"/>
+  <text x="627" y="123" font-size="12" font-weight="700" fill="#0F172A">r=0.8989 | MAE=1.0623</text>
+  <text x="32" y="177" font-size="13" font-weight="600" fill="#0F172A">Thời tiết: Độ ẩm (OM vs VC) (n=726)</text>
+  <rect x="330" y="161" width="274" height="22" rx="3" fill="#0F766E"/>
+  <text x="614" y="177" font-size="12" font-weight="700" fill="#0F172A">r=0.8579 | MAE=6.3517</text>
+  <text x="32" y="231" font-size="13" font-weight="600" fill="#0F172A">Thời tiết: Tốc độ gió (OM vs VC) (n=726)</text>
+  <rect x="330" y="215" width="145" height="22" rx="3" fill="#0F766E"/>
+  <text x="485" y="231" font-size="12" font-weight="700" fill="#0F172A">r=0.456 | MAE=4.3371</text>
+  <text x="32" y="285" font-size="13" font-weight="600" fill="#0F172A">Không khí: PM2.5 (OM vs OW) (n=681)</text>
+  <rect x="330" y="269" width="82" height="22" rx="3" fill="#0F766E"/>
+  <text x="422" y="285" font-size="12" font-weight="700" fill="#0F172A">r=0.2566 | MAE=15.1491</text>
+  <text x="32" y="339" font-size="13" font-weight="600" fill="#0F172A">Không khí: PM10 (OM vs OW) (n=681)</text>
+  <rect x="330" y="323" width="114" height="22" rx="3" fill="#0F766E"/>
+  <text x="454" y="339" font-size="12" font-weight="700" fill="#0F172A">r=0.358 | MAE=13.6345</text>
+  <text x="32" y="394" font-size="11" fill="#475569">Nguồn: docs/analytics/results/api_comparison_results.json</text>
+</svg>

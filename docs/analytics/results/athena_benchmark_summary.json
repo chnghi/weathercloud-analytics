@@ -1,0 +1,174 @@
+{
+  "Q1_time_range": {
+    "A_json_hive": {
+      "valid_runs": 3,
+      "failed_or_cancelled_runs": 0,
+      "data_scanned_bytes": {
+        "min": 187234.0,
+        "max": 187234.0,
+        "mean": 187234.0,
+        "median": 187234.0,
+        "std": 0.0
+      },
+      "engine_execution_time_ms": {
+        "min": 749.0,
+        "max": 954.0,
+        "mean": 824.667,
+        "median": 771.0,
+        "std": 112.545
+      },
+      "total_execution_time_ms": {
+        "min": 896.0,
+        "max": 1153.0,
+        "mean": 1004.333,
+        "median": 964.0,
+        "std": 133.163
+      },
+      "byte_reduction_vs_A_pct": 0.0,
+      "engine_latency_improvement_vs_A_pct": 0.0,
+      "total_latency_improvement_vs_A_pct": 0.0
+    },
+    "B_json_projection": {
+      "valid_runs": 3,
+      "failed_or_cancelled_runs": 0,
+      "data_scanned_bytes": {
+        "min": 187234.0,
+        "max": 187234.0,
+        "mean": 187234.0,
+        "median": 187234.0,
+        "std": 0.0
+      },
+      "engine_execution_time_ms": {
+        "min": 493.0,
+        "max": 606.0,
+        "mean": 531.333,
+        "median": 495.0,
+        "std": 64.671
+      },
+      "total_execution_time_ms": {
+        "min": 622.0,
+        "max": 762.0,
+        "mean": 677.667,
+        "median": 649.0,
+        "std": 74.272
+      },
+      "byte_reduction_vs_A_pct": 0.0,
+      "engine_latency_improvement_vs_A_pct": 35.8,
+      "total_latency_improvement_vs_A_pct": 32.68
+    },
+    "C_parquet_projection": {
+      "valid_runs": 3,
+      "failed_or_cancelled_runs": 0,
+      "data_scanned_bytes": {
+        "min": 6015.0,
+        "max": 6015.0,
+        "mean": 6015.0,
+        "median": 6015.0,
+        "std": 0.0
+      },
+      "engine_execution_time_ms": {
+        "min": 561.0,
+        "max": 737.0,
+        "mean": 624.667,
+        "median": 576.0,
+        "std": 97.572
+      },
+      "total_execution_time_ms": {
+        "min": 736.0,
+        "max": 875.0,
+        "mean": 782.667,
+        "median": 737.0,
+        "std": 79.965
+      },
+      "byte_reduction_vs_A_pct": 96.79,
+      "engine_latency_improvement_vs_A_pct": 25.29,
+      "total_latency_improvement_vs_A_pct": 23.55
+    }
+  },
+  "Q2_air_quality_agg": {
+    "A_json_hive": {
+      "valid_runs": 3,
+      "failed_or_cancelled_runs": 0,
+      "data_scanned_bytes": {
+        "min": 687813.0,
+        "max": 687813.0,
+        "mean": 687813.0,
+        "median": 687813.0,
+        "std": 0.0
+      },
+      "engine_execution_time_ms": {
+        "min": 821.0,
+        "max": 919.0,
+        "mean": 869.333,
+        "median": 868.0,
+        "std": 49.014
+      },
+      "total_execution_time_ms": {
+        "min": 1016.0,
+        "max": 1124.0,
+        "mean": 1053.667,
+        "median": 1021.0,
+        "std": 60.962
+      },
+      "byte_reduction_vs_A_pct": 0.0,
+      "engine_latency_improvement_vs_A_pct": 0.0,
+      "total_latency_improvement_vs_A_pct": 0.0
+    },
+    "B_json_projection": {
+      "valid_runs": 3,
+      "failed_or_cancelled_runs": 0,
+      "data_scanned_bytes": {
+        "min": 687813.0,
+        "max": 687813.0,
+        "mean": 687813.0,
+        "median": 687813.0,
+        "std": 0.0
+      },
+      "engine_execution_time_ms": {
+        "min": 640.0,
+        "max": 1137.0,
+        "mean": 809.333,
+        "median": 651.0,
+        "std": 283.821
+      },
+      "total_execution_time_ms": {
+        "min": 779.0,
+        "max": 1531.0,
+        "mean": 1035.667,
+        "median": 797.0,
+        "std": 429.066
+      },
+      "byte_reduction_vs_A_pct": 0.0,
+      "engine_latency_improvement_vs_A_pct": 25.0,
+      "total_latency_improvement_vs_A_pct": 21.94
+    },
+    "C_parquet_projection": {
+      "valid_runs": 3,
+      "failed_or_cancelled_runs": 0,
+      "data_scanned_bytes": {
+        "min": 32422.0,
+        "max": 32422.0,
+        "mean": 32422.0,
+        "median": 32422.0,
+        "std": 0.0
+      },
+      "engine_execution_time_ms": {
+        "min": 693.0,
+        "max": 861.0,
+        "mean": 766.333,
+        "median": 745.0,
+        "std": 86.008
+      },
+      "total_execution_time_ms": {
+        "min": 833.0,
+        "max": 998.0,
+        "mean": 930.0,
+        "median": 959.0,
+        "std": 86.238
+      },
+      "byte_reduction_vs_A_pct": 95.29,
+      "engine_latency_improvement_vs_A_pct": 14.17,
+      "total_latency_improvement_vs_A_pct": 6.07
+    }
+  }
+}

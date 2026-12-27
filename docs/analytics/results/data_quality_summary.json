@@ -1,0 +1,123 @@
+{
+  "metadata_goc": {
+    "generated_at": "2026-12-27T11:28:23Z",
+    "region": "us-east-1",
+    "source_bucket": "weathercloud-analytics-hcm-20261210",
+    "source_prefixes": [
+      "processed/thoi_tiet/",
+      "processed/chat_luong_khong_khi/",
+      "quarantine/"
+    ],
+    "phuong_thuc": "Snapshot JSON xuất từ Amazon S3 (chế độ chỉ đọc, không kết nối realtime)",
+    "so_object_da_doc": 165,
+    "so_ban_ghi_thoi_tiet": 1461,
+    "so_ban_ghi_khong_khi": 1411,
+    "so_ban_ghi_bo_qua": 0,
+    "thoi_diem_quan_sat_som_nhat_utc": "2026-11-09T00:00:00Z",
+    "thoi_diem_quan_sat_gan_nhat_utc": "2026-12-27T11:22:05Z",
+    "cac_nguon_api": [
+      "open_meteo",
+      "openweather",
+      "visual_crossing"
+    ]
+  },
+  "tong_ban_ghi": 2872,
+  "so_ban_ghi_thoi_tiet": 1461,
+  "so_ban_ghi_khong_khi": 1411,
+  "so_id_duy_nhat": 2872,
+  "so_ban_ghi_trung_lap": 0,
+  "thong_ke_quarantine": {
+    "open_meteo_thoi_tiet": 24,
+    "open_meteo_chat_luong_khong_khi": 24,
+    "openweather_chat_luong_khong_khi": 24,
+    "visual_crossing_thoi_tiet": 24
+  },
+  "ma_tran_nguon": [
+    {
+      "nguon": "open_meteo",
+      "loai_du_lieu": "chat_luong_khong_khi",
+      "so_ban_ghi": 730,
+      "so_id_duy_nhat": 730,
+      "so_khung_gio_duy_nhat": 730,
+      "so_ngay_co_du_lieu": 33,
+      "moc_som_nhat_utc": "2026-11-09T00:00:00Z",
+      "moc_gan_nhat_utc": "2026-12-27T11:00:00Z",
+      "che_do_thu_thap": {
+        "lich_su": 720,
+        "hien_tai": 10
+      },
+      "missing_theo_truong": {
+        "aqi": 0,
+        "pm2_5": 0,
+        "pm10": 0,
+        "co": 0,
+        "no2": 0,
+        "so2": 0,
+        "o3": 0
+      }
+    },
+    {
+      "nguon": "open_meteo",
+      "loai_du_lieu": "thoi_tiet",
+      "so_ban_ghi": 730,
+      "so_id_duy_nhat": 730,
+      "so_khung_gio_duy_nhat": 730,
+      "so_ngay_co_du_lieu": 33,
+      "moc_som_nhat_utc": "2026-11-09T00:00:00Z",
+      "moc_gan_nhat_utc": "2026-12-27T11:15:00Z",
+      "che_do_thu_thap": {
+        "lich_su": 720,
+        "hien_tai": 10
+      },
+      "missing_theo_truong": {
+        "nhiet_do_c": 0,
+        "do_am_phan_tram": 0,
+        "luong_mua_mm": 0,
+        "toc_do_gio_kmh": 0
+      }
+    },
+    {
+      "nguon": "openweather",
+      "loai_du_lieu": "chat_luong_khong_khi",
+      "so_ban_ghi": 681,
+      "so_id_duy_nhat": 681,
+      "so_khung_gio_duy_nhat": 681,
+      "so_ngay_co_du_lieu": 33,
+      "moc_som_nhat_utc": "2026-11-09T00:00:00Z",
+      "moc_gan_nhat_utc": "2026-12-27T11:22:05Z",
+      "che_do_thu_thap": {
+        "lich_su": 672,
+        "hien_tai": 9
+      },
+      "missing_theo_truong": {
+        "aqi": 0,
+        "pm2_5": 0,
+        "pm10": 0,
+        "co": 0,
+        "no2": 0,
+        "so2": 0,
+        "o3": 0
+      }
+    },
+    {
+      "nguon": "visual_crossing",
+      "loai_du_lieu": "thoi_tiet",
+      "so_ban_ghi": 731,
+      "so_id_duy_nhat": 731,
+      "so_khung_gio_duy_nhat": 731,
+      "so_ngay_co_du_lieu": 33,
+      "moc_som_nhat_utc": "2026-11-09T00:00:00Z",
+      "moc_gan_nhat_utc": "2026-12-27T10:30:00Z",
+      "che_do_thu_thap": {
+        "lich_su": 720,
+        "hien_tai": 11
+      },
+      "missing_theo_truong": {
+        "nhiet_do_c": 0,
+        "do_am_phan_tram": 0,
+        "luong_mua_mm": 11,
+        "toc_do_gio_kmh": 0
+      }
+    }
+  ]
+}

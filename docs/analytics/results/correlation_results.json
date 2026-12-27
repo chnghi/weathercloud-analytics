@@ -1,0 +1,32 @@
+{
+  "nhiet_do_c_vs_pm2_5": {
+    "n": 730,
+    "pearson": -0.3067,
+    "spearman": -0.313,
+    "ghi_chu": "Không suy diễn nhân quả; chuỗi thời gian có tự tương quan"
+  },
+  "do_am_phan_tram_vs_pm2_5": {
+    "n": 730,
+    "pearson": 0.3765,
+    "spearman": 0.3868,
+    "ghi_chu": "Không suy diễn nhân quả; chuỗi thời gian có tự tương quan"
+  },
+  "toc_do_gio_kmh_vs_pm2_5": {
+    "n": 730,
+    "pearson": -0.3409,
+    "spearman": -0.4183,
+    "ghi_chu": "Không suy diễn nhân quả; chuỗi thời gian có tự tương quan"
+  },
+  "luong_mua_mm_vs_pm2_5": {
+    "n": 730,
+    "pearson": -0.1078,
+    "spearman": -0.1617,
+    "ghi_chu": "Không suy diễn nhân quả; chuỗi thời gian có tự tương quan"
+  },
+  "pm2_5_vs_pm10": {
+    "n": 730,
+    "pearson": 0.9962,
+    "spearman": 0.9933,
+    "ghi_chu": "Không suy diễn nhân quả; chuỗi thời gian có tự tương quan"
+  }
+}

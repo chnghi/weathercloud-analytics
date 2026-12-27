@@ -283,4 +283,40 @@ document.getElementById("bo-loc-thoi-gian").addEventListener("change", hienThiDa
 document.getElementById("bo-loc-nguon").addEventListener("change", hienThiDashboard);
 document.getElementById("nut-tai-lai").addEventListener("click", taiDuLieu);
 
+async function taiMucAnalyticsVaBenchmark() {
+  const tbBench = document.getElementById("bang-athena-benchmark");
+  const tbCorr = document.getElementById("bang-tuong-quan-analytics");
+  if (!tbBench || !tbCorr) return;
+  try {
+    const [resB, resC] = await Promise.all([
+      fetch("../docs/analytics/results/athena_benchmark_summary.json", { cache: "no-store" }),
+      fetch("../docs/analytics/results/correlation_results.json", { cache: "no-store" }),
+    ]);
+    if (resB.ok) {
+      const bench = await resB.json();
+      const rows = [];
+      for (const [wKey, wTen] of [["Q1_time_range", "Q1 (Partition 8d)"], ["Q2_air_quality_agg", "Q2 (Full Agg 2m)"]]) {
+        const wObj = bench[wKey] || {};
+        for (const [mKey, mTen] of [["A_json_hive", "A: JSON Hive"], ["B_json_projection", "B: JSON Projection"], ["C_parquet_projection", "C: Parquet Projection"]]) {
+          const item = wObj[mKey];
+          if (!item) continue;
+          rows.push(`<tr><td>${thoatHtml(wTen + " — " + mTen)}</td><td>${thoatHtml(Number(item.data_scanned_bytes.median).toLocaleString("en-US"))} B</td><td>${thoatHtml(item.byte_reduction_vs_A_pct)}%</td><td>${thoatHtml(item.engine_execution_time_ms.median)}</td><td>${thoatHtml(item.total_execution_time_ms.median)}</td><td>${thoatHtml(item.valid_runs)}/3</td></tr>`);
+        }
+      }
+      tbBench.innerHTML = rows.join("") || '<tr><td colspan="6">Chưa có dữ liệu benchmark.</td></tr>';
+    } else {
+      tbBench.innerHTML = '<tr><td colspan="6">Chạy HTTP server ở thư mục gốc repo để xem kết quả Athena Benchmark.</td></tr>';
+    }
+    if (resC.ok) {
+      const corr = await resC.json();
+      tbCorr.innerHTML = Object.entries(corr)
+        .map(([k, v]) => `<tr><td>${thoatHtml(k)}</td><td>${thoatHtml(v.n)}</td><td>${thoatHtml(v.pearson)}</td><td>${thoatHtml(v.spearman)}</td><td>${thoatHtml(v.ghi_chu || "")}</td></tr>`)
+        .join("");
+    }
+  } catch (_err) {
+    tbBench.innerHTML = '<tr><td colspan="6">Không tải được tệp kết quả benchmark cục bộ.</td></tr>';
+  }
+}
+
 taiDuLieu();
+taiMucAnalyticsVaBenchmark();

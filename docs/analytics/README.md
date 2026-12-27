@@ -1,0 +1,27 @@
+# Thư mục Phân tích Dữ liệu & Benchmark Athena (`docs/analytics/`)
+
+- **Báo cáo tổng hợp Phiên 8D:** [../week4-advanced-analytics-report.md](../week4-advanced-analytics-report.md)
+- **Manifest & SHA-256:** [manifests/snapshot_manifest.json](manifests/snapshot_manifest.json)
+- **Kết quả định lượng (JSON/CSV):**
+  - [results/data_quality_summary.json](results/data_quality_summary.json)
+  - [results/source_quality_matrix.csv](results/source_quality_matrix.csv)
+  - [results/analytics_summary.json](results/analytics_summary.json)
+  - [results/correlation_results.json](results/correlation_results.json)
+  - [results/api_comparison_results.json](results/api_comparison_results.json)
+  - [results/diurnal_cycle_vn.csv](results/diurnal_cycle_vn.csv)
+  - [results/athena_benchmark_raw.json](results/athena_benchmark_raw.json)
+  - [results/athena_benchmark_runs.csv](results/athena_benchmark_runs.csv)
+  - [results/athena_benchmark_summary.json](results/athena_benchmark_summary.json)
+  - [results/athena_parity_verification.json](results/athena_parity_verification.json)
+- **Biểu đồ SVG độ tương phản cao:**
+  - [charts/01-records-by-source-and-quality.svg](charts/01-records-by-source-and-quality.svg)
+  - [charts/02-diurnal-temp-pm25-vn.svg](charts/02-diurnal-temp-pm25-vn.svg)
+  - [charts/03-correlation-summary.svg](charts/03-correlation-summary.svg)
+  - [charts/04-api-source-comparison.svg](charts/04-api-source-comparison.svg)
+  - [charts/05-pm25-distribution-by-source.svg](charts/05-pm25-distribution-by-source.svg)
+  - [charts/06-athena-bytes-scanned.svg](charts/06-athena-bytes-scanned.svg)
+  - [charts/07-athena-latency-comparison.svg](charts/07-athena-latency-comparison.svg)
+- **SQL Benchmark Athena (đã chạy live trên `weathercloud_benchmark`):**
+  - [sql/ddl_benchmark_tables.sql](sql/ddl_benchmark_tables.sql)
+  - [sql/q1_time_range_air_quality.sql](sql/q1_time_range_air_quality.sql)
+  - [sql/q2_air_quality_agg.sql](sql/q2_air_quality_agg.sql)

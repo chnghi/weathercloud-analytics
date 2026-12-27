@@ -1,0 +1,5 @@
+nguon,loai_du_lieu,so_ban_ghi,so_id_duy_nhat,so_khung_gio_duy_nhat,so_ngay_co_du_lieu,moc_som_nhat_utc,moc_gan_nhat_utc,che_do_thu_thap,missing_theo_truong
+open_meteo,chat_luong_khong_khi,730,730,730,33,2026-11-09T00:00:00Z,2026-12-27T11:00:00Z,"{""lich_su"": 720, ""hien_tai"": 10}","{""aqi"": 0, ""pm2_5"": 0, ""pm10"": 0, ""co"": 0, ""no2"": 0, ""so2"": 0, ""o3"": 0}"
+open_meteo,thoi_tiet,730,730,730,33,2026-11-09T00:00:00Z,2026-12-27T11:15:00Z,"{""lich_su"": 720, ""hien_tai"": 10}","{""nhiet_do_c"": 0, ""do_am_phan_tram"": 0, ""luong_mua_mm"": 0, ""toc_do_gio_kmh"": 0}"
+openweather,chat_luong_khong_khi,681,681,681,33,2026-11-09T00:00:00Z,2026-12-27T11:22:05Z,"{""lich_su"": 672, ""hien_tai"": 9}","{""aqi"": 0, ""pm2_5"": 0, ""pm10"": 0, ""co"": 0, ""no2"": 0, ""so2"": 0, ""o3"": 0}"
+visual_crossing,thoi_tiet,731,731,731,33,2026-11-09T00:00:00Z,2026-12-27T10:30:00Z,"{""lich_su"": 720, ""hien_tai"": 11}","{""nhiet_do_c"": 0, ""do_am_phan_tram"": 0, ""luong_mua_mm"": 11, ""toc_do_gio_kmh"": 0}"
