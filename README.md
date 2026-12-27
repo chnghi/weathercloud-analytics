@@ -95,17 +95,21 @@ Chi tiết danh sách tài nguyên xem [docs/architecture/aws-resources.md](docs
 
 ## 10. Môi trường và công nghệ
 
-- **Ngôn ngữ**: Python 3.11.9
-- **Công cụ**: Git, AWS CLI v2 (`profile: learnerlab`, `region: us-east-1`), Virtual Environment (`.venv`)
-- **Thư viện chính**: `requests`, `jsonschema`, `python-dotenv`, `boto3`, `pytest`
+- **Ngôn ngữ**: Python 3.11.9, Node.js v24 (tương thích CI Node.js 22)
+- **Công cụ**: Git, AWS CLI v2 (`profile: learnerlab`, `region: us-east-1`), Virtual Environment (`.venv`), GitHub Actions CI (`Chờ lần chạy đầu tiên sau khi push`)
+- **Thư viện chính**: `requests`, `jsonschema`, `python-dotenv`, `boto3`, `PyYAML`, `pytest` (công cụ kiểm tra thêm trong `requirements-dev.txt`: `pytest-cov`, `cfn-lint`, `pip-audit`)
 - **Giao diện**: HTML5, CSS3, JavaScript, Chart.js
 
-## 11. Hướng dẫn cài đặt
+## 11. Hướng dẫn cài đặt (Môi trường sạch)
 
 ```powershell
+git clone -b develop https://github.com/chnghi/weathercloud-analytics.git
+cd weathercloud-analytics
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+# Tùy chọn cài công cụ coverage, lint & security audit:
+pip install -r requirements-dev.txt
 ```
 
 ## 12. Hướng dẫn cấu hình môi trường
@@ -113,19 +117,33 @@ pip install -r requirements.txt
 1. Sao chép `.env.example` thành `.env` và bổ sung `OPENWEATHER_API_KEY`, `VISUAL_CROSSING_API_KEY` (không commit `.env`).
 2. Cấu hình AWS CLI với profile `learnerlab` và region `us-east-1` khi sử dụng AWS Academy Learner Lab.
 
-## 13. Hướng dẫn chạy kiểm thử local
-
-Kiểm tra môi trường, xác thực AWS CLI, chạy kiểm thử tự động và kiểm tra tĩnh CloudFormation:
+## 13. Hướng dẫn chạy kiểm thử, Coverage, Lint, Audit & Đóng gói Lambda
 
 ```powershell
+# 1. Kiểm tra phiên bản & tương thích dependencies
 .venv\Scripts\python.exe --version
-aws sts get-caller-identity --profile learnerlab --region us-east-1
-.\.venv\Scripts\python.exe -m pytest -v
-.\.venv\Scripts\python.exe -m compileall -q src tests scripts
-.\.venv\Scripts\cfn-lint.exe infrastructure\cloudformation\weathercloud-tuan2.yaml
+.venv\Scripts\python.exe -m pip check
+
+# 2. Chạy toàn bộ pytest (bao gồm Node VM test cho dashboard/js/app.js)
+.venv\Scripts\python.exe -m pytest -v
+
+# 3. Đo Line & Branch Coverage cho src/ và scripts/
+.venv\Scripts\python.exe -m pytest -q --cov=src --cov-branch --cov-report=term-missing
+.venv\Scripts\python.exe -m pytest -q --cov=scripts --cov-branch --cov-report=term-missing
+
+# 4. Kiểm tra biên dịch Python, CloudFormation Lint & cú pháp JavaScript
+.venv\Scripts\python.exe -m compileall -q src tests scripts
+.venv\Scripts\cfn-lint.exe infrastructure\cloudformation\weathercloud-tuan2.yaml infrastructure\cloudformation\weathercloud-tuan3.yaml infrastructure\cloudformation\weathercloud-tuan4.yaml
+node --check dashboard/js/app.js
+
+# 5. Kiểm tra lỗ hổng dependencies (pip-audit)
+.venv\Scripts\python.exe -m pip_audit -r requirements.txt
+
+# 6. Đóng gói Lambda deployment package (Linux x86_64 Python 3.11)
+.venv\Scripts\python.exe scripts/dong_goi_lambda.py
 ```
 
-Hướng dẫn triển khai chi tiết CloudFormation, đóng gói Lambda, chạy Glue ETL, truy vấn Athena và kiểm tra chi phí xem [docs/week2-deployment-guide.md](docs/week2-deployment-guide.md).
+Hướng dẫn tái triển khai toàn hệ thống từ đầu xem [docs/deployment-guide.md](docs/deployment-guide.md), hướng dẫn dọn dẹp an toàn sau bảo vệ xem [docs/cleanup-guide.md](docs/cleanup-guide.md), và thiết kế IAM Least Privilege tham khảo cho Production xem [docs/security/least-privilege-design.md](docs/security/least-privilege-design.md).
 
 ## 14. Kết quả triển khai AWS Tuần 1 & Tuần 2
 
@@ -209,7 +227,7 @@ Hướng dẫn triển khai chi tiết CloudFormation, đóng gói Lambda, chạ
 | **Tuần 1** | Nghiên cứu dịch vụ AWS; Thiết kế kiến trúc; Kiểm tra `LabRole` và VPC; Tạo S3 Bucket; Cấu hình bảo mật; Resource Tags; Minh chứng và báo cáo | **Hoàn thành** |
 | **Tuần 2** | Data Ingestion; Data Quality; Historical Backfill; Lambda; Secrets Manager; Glue và Athena | **Hoàn thành** |
 | **Tuần 3** | EventBridge; Step Functions; Retry và DLQ; CloudWatch Custom Metrics & Alarms; SNS; Kiểm thử E2E (`63/63` pytest) | **Hoàn thành** |
-| **Tuần 4** | Kiểm thử tổng thể; Đo SLA; Tối ưu chi phí; Dọn dẹp tài nguyên; Báo cáo và demo | Chưa thực hiện |
+| **Tuần 4** | Pipeline Health Dashboard; S3 Lifecycle 90 ngày; Weather Dashboard (Snapshot); Đo SLA 3 chu kỳ (`100%`); Tối ưu chi phí (`$0,3508`); Đánh giá Rubric & CI | **Đang hoàn thiện kỹ thuật (Phiên 8B)** |
 
 ## 18. Thành viên và vai trò
 

@@ -1,0 +1,84 @@
+name: WeatherCloud Analytics CI
+
+on:
+  push:
+    branches:
+      - develop
+      - main
+  pull_request:
+    branches:
+      - develop
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci-kiem-thu-va-chat-luong:
+    name: Kiểm thử, Coverage, Lint & Bảo mật tĩnh
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Thiết lập Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Thiết lập Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cài đặt dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Kiểm tra tương thích dependencies (pip check)
+        run: pip check
+
+      - name: Chạy toàn bộ pytest
+        run: pytest -v
+
+      - name: Đo Line & Branch Coverage cho src/ (ngưỡng Combined >= 90%)
+        run: |
+          pytest -q --cov=src --cov-branch --cov-fail-under=90 --cov-report=term-missing --cov-report=xml:${{ runner.temp }}/coverage-src.xml
+
+      - name: Đo Line & Branch Coverage cho scripts/ (ngưỡng Combined >= 70%)
+        run: |
+          pytest -q --cov=scripts --cov-branch --cov-fail-under=70 --cov-report=term-missing --cov-report=xml:${{ runner.temp }}/coverage-scripts.xml
+
+      - name: Kiểm tra biên dịch Python (compileall)
+        run: python -m compileall -q src scripts tests
+
+      - name: Kiểm tra CloudFormation Templates (cfn-lint)
+        run: |
+          cfn-lint infrastructure/cloudformation/weathercloud-tuan2.yaml \
+                   infrastructure/cloudformation/weathercloud-tuan3.yaml \
+                   infrastructure/cloudformation/weathercloud-tuan4.yaml
+
+      - name: Kiểm tra cú pháp JavaScript Dashboard
+        run: node --check dashboard/js/app.js
+
+      - name: Kiểm tra JSON cấu hình hạ tầng & SLA
+        run: |
+          python -c "import json, pathlib; [json.loads(pathlib.Path(p).read_text(encoding='utf-8')) for p in ['infrastructure/step-functions/pipeline-state-machine.json', 'infrastructure/s3/lifecycle-tuan4.json', 'docs/metrics/week4-sla-results.json']]; print('JSON_OK')"
+
+      - name: Lưu báo cáo Coverage XML dạng Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weathercloud-coverage-reports
+          path: |
+            ${{ runner.temp }}/coverage-src.xml
+            ${{ runner.temp }}/coverage-scripts.xml
+          retention-days: 14

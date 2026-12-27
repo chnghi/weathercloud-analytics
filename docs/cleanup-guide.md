@@ -70,3 +70,15 @@ aws secretsmanager delete-secret --secret-id weathercloud/api-keys --force-delet
 ### Bước 4: Kiểm tra lại sau cleanup
 
 Chạy lại các lệnh read-only ở Bước 1 và kiểm tra Cost Explorer sau 24–48 giờ để xác nhận không còn chi phí nền phát sinh.
+
+---
+
+## 4. Runbook Phục hồi Dữ liệu từ S3 Versioning (Read-only Check vs Controlled Recovery)
+
+1. **Xác định Object/Version cần phục hồi (chỉ đọc):**
+   ```bash
+   aws s3api list-object-versions --bucket weathercloud-analytics-hcm-20261210 --prefix curated/ --profile learnerlab --region us-east-1
+   ```
+2. **Kiểm tra quyền & sao lưu trước khi phục hồi:** Tải bản noncurrent theo `VersionId` về thư mục tạm để kiểm tra schema/Parquet (`aws s3api get-object --bucket <BUCKET> --key <KEY> --version-id <VERSION_ID> /tmp/check.parquet`).
+3. **Phục hồi có kiểm soát (chỉ thực hiện khi sinh viên chấp thuận):** Copy phiên bản cũ thành phiên bản hiện hành hoặc xóa `DeleteMarker` theo `VersionId` cụ thể; đối chiếu lại bằng Athena `SELECT COUNT(*)`.
+   - *Phân biệt:* Việc kiểm tra đọc metadata/version cũ là thao tác chỉ đọc; thao tác phục hồi ghi đè/xóa DeleteMarker chưa được thực thi ở đồ án vì `0` partition `curated/` bị mất dữ liệu hiện hành.
