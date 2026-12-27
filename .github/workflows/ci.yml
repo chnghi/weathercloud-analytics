@@ -47,15 +47,15 @@ jobs:
         run: pip check
 
       - name: Chạy toàn bộ pytest
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Đo Line & Branch Coverage cho src/ (ngưỡng Combined >= 90%)
         run: |
-          pytest -q --cov=src --cov-branch --cov-fail-under=90 --cov-report=term-missing --cov-report=xml:${{ runner.temp }}/coverage-src.xml
+          python -m pytest -q --cov=src --cov-branch --cov-fail-under=90 --cov-report=term-missing --cov-report=xml:${{ runner.temp }}/coverage-src.xml
 
       - name: Đo Line & Branch Coverage cho scripts/ (ngưỡng Combined >= 70%)
         run: |
-          pytest -q --cov=scripts --cov-branch --cov-fail-under=70 --cov-report=term-missing --cov-report=xml:${{ runner.temp }}/coverage-scripts.xml
+          python -m pytest -q --cov=scripts --cov-branch --cov-fail-under=70 --cov-report=term-missing --cov-report=xml:${{ runner.temp }}/coverage-scripts.xml
 
       - name: Kiểm tra biên dịch Python (compileall)
         run: python -m compileall -q src scripts tests
@@ -74,11 +74,12 @@ jobs:
           python -c "import json, pathlib; [json.loads(pathlib.Path(p).read_text(encoding='utf-8')) for p in ['infrastructure/step-functions/pipeline-state-machine.json', 'infrastructure/s3/lifecycle-tuan4.json', 'docs/metrics/week4-sla-results.json']]; print('JSON_OK')"
 
       - name: Lưu báo cáo Coverage XML dạng Artifact
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: weathercloud-coverage-reports
           path: |
             ${{ runner.temp }}/coverage-src.xml
             ${{ runner.temp }}/coverage-scripts.xml
+          if-no-files-found: error
           retention-days: 14
