@@ -1,0 +1,118 @@
+<mxfile host="app.diagrams.net" modified="2026-12-27T13:15:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="weathercloud-final-arch" name="WeatherCloud Analytics Final Architecture">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="WeatherCloud Analytics — Final AWS Serverless Architecture (us-east-1, Account 975049902909)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="220" y="16" width="1160" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_cloud" value="AWS Cloud (Region: us-east-1 | AWS Academy Learner Lab | IAM: LabRole)" style="points=[[0,0],[0.5,0],[1,0],[1,0.5],[1,1],[0.5,1],[0,1],[0,0.5]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="260" y="70" width="1020" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_apis" value="External Data Sources (HTTPS)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=#f8fafc;strokeColor=#64748b;container=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="120" width="190" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="api_om" value="Open-Meteo API&#xa;(Weather + European AQI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;" vertex="1" parent="ext_apis">
+          <mxGeometry x="20" y="45" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="api_ow" value="OpenWeather API&#xa;(Air Pollution 1-5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;" vertex="1" parent="ext_apis">
+          <mxGeometry x="20" y="125" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="api_vc" value="Visual Crossing API&#xa;(Weather Timeline)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;" vertex="1" parent="ext_apis">
+          <mxGeometry x="20" y="205" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="eb" value="Amazon EventBridge&#xa;weathercloud-lich-thu-thap-60p&#xa;rate(60 minutes) [DISABLED]" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="40" y="70" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sfn" value="AWS Step Functions&#xa;weathercloud-pipeline&#xa;(Retry/Catch)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.step_functions;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="220" y="70" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l_thu" value="Lambda&#xa;weathercloud-thu-thap" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda_function;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="70" y="240" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l_chuan" value="Lambda&#xa;weathercloud-kiem-tra-chuan-hoa" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda_function;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="240" y="240" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l_giam" value="Lambda&#xa;weathercloud-giam-sat" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda_function;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="420" y="240" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="secrets" value="Secrets Manager&#xa;weathercloud/api-keys" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="70" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3: weathercloud-analytics-hcm-20261210&#xa;raw/ | processed/ | quarantine/ | curated/&#xa;SSE-S3 AES256, Versioning, Block Public Access&#xa;Lifecycle: raw/ &amp; processed/ (&gt;128 KiB, 90d -&gt; STANDARD_IA)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3F8624;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="280" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="glue" value="AWS Glue ETL &amp; Catalog&#xa;weathercloud-etl-tong-hop (On-demand)&#xa;weathercloud_db (4 Tables)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.glue;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="560" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="athena" value="Amazon Athena&#xa;weathercloud-workgroup&#xa;(Partitioned Parquet)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.athena;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="780" y="420" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cw" value="Amazon CloudWatch&#xa;5 Log Groups (14d), 8 Metrics&#xa;5 Alarms, Pipeline Health Dashboard" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="660" y="70" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs_dlq" value="Amazon SQS&#xa;weathercloud-dlq&#xa;(Pipeline Catch)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="660" y="240" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs_eb_dlq" value="Amazon SQS&#xa;weathercloud-eventbridge-dlq&#xa;(Delivery Failure)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="450" y="70" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sns" value="Amazon SNS&#xa;weathercloud-canh-bao-topic&#xa;(Email Confirmed)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sns;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="860" y="200" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn" value="AWS CloudFormation&#xa;weathercloud-tuan3 &amp; tuan4&#xa;(Week 1-2 deployed directly)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;" vertex="1" parent="aws_cloud">
+          <mxGeometry x="70" y="610" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="local_viz" value="Local Dashboard (Snapshot Mode)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=#f8fafc;strokeColor=#64748b;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="430" width="250" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="export_py" value="scripts/xuat_dashboard_tu_aws.py&#xa;(Read-only S3 Export)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;" vertex="1" parent="local_viz">
+          <mxGeometry x="25" y="45" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dash_ui" value="Weather &amp; Air Quality Dashboard&#xa;dashboard/data/latest.json (localhost)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;" vertex="1" parent="local_viz">
+          <mxGeometry x="25" y="130" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#7c3aed;dashed=1;strokeWidth=2;" edge="1" parent="aws_cloud" source="eb" target="sfn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#dc2626;dashed=1;strokeWidth=2;" edge="1" parent="aws_cloud" source="eb" target="sqs_eb_dlq">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1d4ed8;strokeWidth=2;" edge="1" parent="aws_cloud" source="l_thu" target="l_chuan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1d4ed8;strokeWidth=2;" edge="1" parent="aws_cloud" source="l_chuan" target="l_giam">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#dc2626;strokeWidth=2;" edge="1" parent="aws_cloud" source="secrets" target="l_thu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1d4ed8;strokeWidth=2;" edge="1" parent="aws_cloud" source="l_thu" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1d4ed8;strokeWidth=2;" edge="1" parent="aws_cloud" source="l_chuan" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1d4ed8;strokeWidth=2;" edge="1" parent="aws_cloud" source="s3" target="glue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1d4ed8;strokeWidth=2;" edge="1" parent="aws_cloud" source="glue" target="athena">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#059669;dashed=1;strokeWidth=2;" edge="1" parent="aws_cloud" source="l_giam" target="cw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#dc2626;strokeWidth=2;" edge="1" parent="aws_cloud" source="sfn" target="sqs_dlq">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#dc2626;strokeWidth=2;" edge="1" parent="aws_cloud" source="cw" target="sns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#dc2626;strokeWidth=2;" edge="1" parent="aws_cloud" source="l_giam" target="sns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

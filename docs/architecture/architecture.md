@@ -155,3 +155,33 @@ Dựa theo khuyến nghị chính thức của AWS Step Functions & SQS:
 | **Data Completeness (Độ đầy đủ)** | >= 95% | Tỷ lệ số giờ có đủ bản ghi hợp lệ từ ít nhất 2/3 nguồn trong 24 giờ và 30 ngày lịch sử. |
 | **Data Accuracy / Quality** | >= 98% | Tỷ lệ bản ghi vượt qua Data Quality (vào `processed/`) so với tổng bản ghi thu thập được. |
 | **RTO (Recovery Time Objective)** | <= 2 giờ | Thời gian khắc phục lỗi API/cấu hình và chạy lại từ SQS DLQ hoặc script backfill. |
+
+---
+
+## 7. Kiến trúc Hoàn thiện Cuối Tuần 4
+
+- **Sơ đồ kiến trúc chính thức:**
+  - Nguồn chỉnh sửa (Draw.io): [weathercloud-final-architecture.drawio](weathercloud-final-architecture.drawio)
+  - Hình ảnh PNG độ phân giải cao: [weathercloud-final-architecture.png](weathercloud-final-architecture.png)
+  - Bản PDF phục vụ báo cáo: [weathercloud-final-architecture.pdf](weathercloud-final-architecture.pdf)
+- **Các thành phần hoàn thiện thêm ở Tuần 4:**
+  - **CloudWatch Pipeline Health Dashboard (`WeatherCloud-Pipeline-Dashboard`):** Trực quan hóa Step Functions, 3 Lambda, 8 Custom Metrics, 5 Alarms và 2 SQS DLQ.
+  - **S3 Lifecycle 90 ngày:** Hai Rule `weathercloud-raw-transition-90d` và `weathercloud-processed-transition-90d` chuyển object `> 128 KiB` sang `STANDARD_IA` sau 90 ngày (không xóa tự động).
+  - **Weather & Air Quality Dashboard (Local Snapshot):** Giao diện web tĩnh đọc `dashboard/data/latest.json` xuất từ S3 qua `scripts/xuat_dashboard_tu_aws.py` (không hosted trên AWS, không kết nối realtime).
+  - **Trạng thái vận hành cuối Tuần 4:** EventBridge `weathercloud-lich-thu-thap-60p` giữ ở trạng thái `DISABLED` sau khi hoàn thành 3 chu kỳ SLA; Glue ETL `weathercloud-etl-tong-hop` chạy theo nhu cầu.
+
+---
+
+## 8. Đánh giá Tham chiếu theo AWS Well-Architected Framework (6 Trụ cột)
+
+> [!NOTE]
+> Đây là bảng đánh giá tham chiếu theo nguyên tắc kiến trúc của **AWS Well-Architected Framework** cho phạm vi đồ án trên môi trường AWS Academy Learner Lab, **không phải** chứng nhận hay kết quả đánh giá chính thức từ AWS.
+
+| Trụ cột | Giải pháp đã triển khai | Minh chứng thực tế | Giới hạn hiện tại | Đề xuất Production |
+|---|---|---|---|---|
+| **1. Operational Excellence** *(Vận hành xuất sắc)* | Hạ tầng IaC với CloudFormation (`weathercloud-tuan3`, `weathercloud-tuan4`), tự động hóa 89 pytest + `cfn-lint`, Pipeline Health Dashboard (`WeatherCloud-Pipeline-Dashboard`), tài liệu vận hành & cleanup guide. | Stack `CREATE_COMPLETE`/`UPDATE_COMPLETE`, 89/89 pytest PASS, Dashboard 12 widgets (`01`–`05`), `docs/cleanup-guide.md`. | Tài nguyên Tuần 1–2 (`thu-thap`, `kiem-tra-chuan-hoa`, Glue, Athena, S3) triển khai trực tiếp chưa gom hết vào một IaC root stack. | Gom toàn bộ tài nguyên vào CloudFormation/SAM/CDK kèm CI/CD pipeline và runbook tự động. |
+| **2. Security** *(Bảo mật)* | Lưu API keys trong AWS Secrets Manager (`weathercloud/api-keys`), mã hóa S3 SSE-S3 (`AES256`), bật Block Public Access, không lưu credentials trong mã nguồn hay Dashboard tĩnh. | Secrets Manager metadata, S3 Bucket policy/encryption, secret scan sạch (`0` phát hiện). | Sử dụng `LabRole` có sẵn của AWS Academy Learner Lab nên **chưa thể khẳng định đáp ứng hoàn toàn nguyên tắc quyền tối thiểu (Least Privilege)**. | Tách IAM Role riêng theo từng Lambda/Glue/Step Functions với policy tối thiểu và bật KMS CMK nếu cần audit key. |
+| **3. Reliability** *(Độ tin cậy)* | Step Functions `Retry` (3 lần, backoff 2x) + `Catch` chuyển 2 SQS DLQ riêng biệt (`weathercloud-dlq`, `weathercloud-eventbridge-dlq`), SNS Email cảnh báo, S3 Versioning, idempotency theo khóa ngày/giờ. | Kiểm thử lỗi thực tế Phiên 3 (`04`–`07`), 3/3 chu kỳ SLA tự động liên tiếp thành công (`21`–`26`), S3 Versioning bảo toàn noncurrent versions. | Chưa cấu hình DLQ Redrive tự động; EventBridge đang ở trạng thái `DISABLED` ngoài thời gian đo SLA. | Bật EventBridge Scheduler liên tục, thiết lập quy trình DLQ Redrive và backup cross-region cho dữ liệu quan trọng. |
+| **4. Performance Efficiency** *(Hiệu năng)* | Chuyển đổi JSONL sang Parquet (nén Snappy) bằng Glue ETL (`partitionOverwriteMode = dynamic`), phân vùng Hive-style (`nguon/nam/thang/ngay`), Athena chỉ quét partition cần thiết. | Execution Duration trung bình `8,303s`; Athena Q2–Q3 chỉ quét `627–840 B` trên phân vùng `ngay=27` (`34`–`35`). | Coalesce(1) mỗi partition phù hợp dữ liệu nhỏ hiện tại; khi dữ liệu lớn sẽ cần tinh chỉnh số partition/file size. | Dùng Apache Iceberg hoặc tối ưu kích thước file Parquet (~128 MB/file) và tự động hóa compaction theo ngày. |
+| **5. Cost Optimization** *(Tối ưu chi phí)* | Mô hình Serverless (Lambda, Step Functions, Athena trả theo sử dụng), tắt EventBridge khi không đo SLA, CloudWatch Log Retention 14 ngày, S3 Lifecycle 90 ngày → `STANDARD_IA`, Glue chạy theo nhu cầu. | Tổng chi phí tháng 12 đến `27/12/2026` là `$0,3508 USD`; S3 Lifecycle (`06`–`08`), Log Retention 14 ngày (`17`), EventBridge `DISABLED` (`25`). | Cost Allocation Tags bị `AccessDenied` trên Learner Lab; S3 `curated/` tích lũy `124` noncurrent versions sau khi Glue ghi đè lại partition. | Kích hoạt AWS Budgets Alert, Cost Allocation Tags, gom file nhỏ trước khi transition và thêm `NoncurrentVersionExpiration` phù hợp. |
+| **6. Sustainability** *(Bền vững)* | Kiến trúc Serverless theo sự kiện (không duy trì EC2/RDS chạy 24/7), lưu trữ Parquet nén Snappy giảm băng thông quét Athena, Local Snapshot Dashboard tránh hosting dư thừa. | `0` máy chủ ảo chạy nền; Athena quét dữ liệu ở mức byte/KB trên partition thay vì full-scan JSON. | Dữ liệu `curated/` vẫn tạo noncurrent versions khi Glue ETL chạy lại toàn bộ `processed/`. | Chạy Glue ETL tăng dần (incremental/bookmark) theo ngày thay vì đọc lại toàn bộ lịch sử `processed/`. |
