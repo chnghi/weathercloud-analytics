@@ -46,3 +46,5 @@ evidence/**/*.webp
 !evidence/week-02/github-public/*.png
 !evidence/week-03/github-public/
 !evidence/week-03/github-public/*.png
+!evidence/week-04/github-public/
+!evidence/week-04/github-public/*.png

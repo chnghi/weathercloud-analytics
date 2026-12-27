@@ -1,0 +1,303 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Ha tang AWS Pham vi Tuan 4 (Phien 2) cho WeatherCloud Analytics - Pipeline Health CloudWatch Dashboard.
+
+Parameters:
+  DashboardName:
+    Type: String
+    Default: WeatherCloud-Pipeline-Dashboard
+    Description: Ten CloudWatch Dashboard giam sat suc khoe pipeline
+  StateMachineName:
+    Type: String
+    Default: weathercloud-pipeline
+    Description: Ten Step Functions State Machine da trien khai o Tuan 3
+  LambdaThuThapName:
+    Type: String
+    Default: weathercloud-thu-thap
+    Description: Ten Lambda thu thap API
+  LambdaChuanHoaName:
+    Type: String
+    Default: weathercloud-kiem-tra-chuan-hoa
+    Description: Ten Lambda chuan hoa va Data Quality
+  LambdaGiamSatName:
+    Type: String
+    Default: weathercloud-giam-sat
+    Description: Ten Lambda giam sat va canh bao AQI
+  SqsDlqName:
+    Type: String
+    Default: weathercloud-dlq
+    Description: Ten SQS Dead-Letter Queue cua Step Functions
+  EventBridgeDlqName:
+    Type: String
+    Default: weathercloud-eventbridge-dlq
+    Description: Ten SQS Dead-Letter Queue cua EventBridge
+  EventBridgeRuleName:
+    Type: String
+    Default: weathercloud-lich-thu-thap-60p
+    Description: Ten EventBridge Scheduled Rule
+
+Resources:
+  WeatherCloudPipelineDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Ref DashboardName
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "width": 24,
+              "height": 3,
+              "properties": {
+                "markdown": "## WeatherCloud Analytics - Pipeline Health Dashboard (${AWS::Region})\n- **Lich thu thap:** EventBridge `${EventBridgeRuleName}` (`rate(60 minutes)`). Khi tat lich hoac khong co lan chay trong chu ky, bieu do hien thi khoang trong (**No data available**) thay vi ep ve `0`.\n- **Y nghia so lieu:** Gia tri `0` bieu thi co execution chay va ghi nhan `0`; trang thai Alarm `OK` (`TreatMissingData: notBreaching`) khong dong nghia pipeline dang chay lien tuc khi thieu datapoint."
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 3,
+              "width": 8,
+              "height": 6,
+              "properties": {
+                "title": "Step Functions - So lan thuc thi (Count)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Sum",
+                "period": 300,
+                "setPeriodToTimeRange": false,
+                "yAxis": { "left": { "label": "Count", "min": 0 } },
+                "metrics": [
+                  [ "AWS/States", "ExecutionsStarted", "StateMachineArn", "arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${StateMachineName}", { "label": "Started" } ],
+                  [ ".", "ExecutionsSucceeded", ".", ".", { "label": "Succeeded" } ],
+                  [ ".", "ExecutionsFailed", ".", ".", { "label": "Failed" } ],
+                  [ ".", "ExecutionsTimedOut", ".", ".", { "label": "TimedOut" } ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 8,
+              "y": 3,
+              "width": 8,
+              "height": 6,
+              "properties": {
+                "title": "Step Functions - Thoi luong thuc thi (ms)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "period": 300,
+                "setPeriodToTimeRange": false,
+                "yAxis": { "left": { "label": "Milliseconds", "min": 0 } },
+                "metrics": [
+                  [ "AWS/States", "ExecutionTime", "StateMachineArn", "arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${StateMachineName}", { "stat": "Average", "label": "Avg (ms)" } ],
+                  [ "...", { "stat": "Maximum", "label": "Max (ms)" } ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 16,
+              "y": 3,
+              "width": 8,
+              "height": 6,
+              "properties": {
+                "title": "EventBridge - Kich hoat lich trinh (Count)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Sum",
+                "period": 300,
+                "setPeriodToTimeRange": false,
+                "yAxis": { "left": { "label": "Count", "min": 0 } },
+                "metrics": [
+                  [ "AWS/Events", "TriggeredRules", "RuleName", "${EventBridgeRuleName}" ],
+                  [ ".", "Invocations", ".", "." ],
+                  [ ".", "FailedInvocations", ".", "." ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 9,
+              "width": 8,
+              "height": 6,
+              "properties": {
+                "title": "AWS Lambda - So lan goi (Count)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Sum",
+                "period": 300,
+                "setPeriodToTimeRange": false,
+                "yAxis": { "left": { "label": "Count", "min": 0 } },
+                "metrics": [
+                  [ "AWS/Lambda", "Invocations", "FunctionName", "${LambdaThuThapName}" ],
+                  [ ".", ".", ".", "${LambdaChuanHoaName}" ],
+                  [ ".", ".", ".", "${LambdaGiamSatName}" ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 8,
+              "y": 9,
+              "width": 8,
+              "height": 6,
+              "properties": {
+                "title": "AWS Lambda - Loi thuc thi (Count)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Sum",
+                "period": 300,
+                "setPeriodToTimeRange": false,
+                "yAxis": { "left": { "label": "Count", "min": 0 } },
+                "metrics": [
+                  [ "AWS/Lambda", "Errors", "FunctionName", "${LambdaThuThapName}" ],
+                  [ ".", ".", ".", "${LambdaChuanHoaName}" ],
+                  [ ".", ".", ".", "${LambdaGiamSatName}" ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 16,
+              "y": 9,
+              "width": 8,
+              "height": 6,
+              "properties": {
+                "title": "AWS Lambda - Thoi gian xu ly trung binh (ms)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Average",
+                "period": 300,
+                "setPeriodToTimeRange": false,
+                "yAxis": { "left": { "label": "Milliseconds", "min": 0 } },
+                "metrics": [
+                  [ "AWS/Lambda", "Duration", "FunctionName", "${LambdaThuThapName}" ],
+                  [ ".", ".", ".", "${LambdaChuanHoaName}" ],
+                  [ ".", ".", ".", "${LambdaGiamSatName}" ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 15,
+              "width": 8,
+              "height": 6,
+              "properties": {
+                "title": "Pipeline - Trang thai nguon du lieu (Count)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Maximum",
+                "period": 300,
+                "setPeriodToTimeRange": false,
+                "yAxis": { "left": { "label": "Count", "min": 0 } },
+                "metrics": [
+                  [ "WeatherCloud/Pipeline", "ThanhCongToanPhan" ],
+                  [ ".", "ThanhCongMotPhan" ],
+                  [ ".", "SoNguonThanhCong" ],
+                  [ ".", "SoNguonLoi" ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 8,
+              "y": 15,
+              "width": 8,
+              "height": 6,
+              "properties": {
+                "title": "Data Quality - Ban ghi (Count) va Ty le hop le (%)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "period": 300,
+                "setPeriodToTimeRange": false,
+                "yAxis": {
+                  "left": { "label": "Count", "min": 0 },
+                  "right": { "label": "Percent", "min": 0, "max": 100 }
+                },
+                "metrics": [
+                  [ "WeatherCloud/Pipeline", "SoBanGhiHopLe", { "stat": "Maximum", "yAxis": "left" } ],
+                  [ ".", "SoBanGhiQuarantine", { "stat": "Maximum", "yAxis": "left" } ],
+                  [ ".", "TyLeDuLieuHopLe", { "stat": "Minimum", "yAxis": "right" } ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 16,
+              "y": 15,
+              "width": 8,
+              "height": 6,
+              "properties": {
+                "title": "Data Freshness - Nguon du lieu cu > 90p (Count)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Maximum",
+                "period": 300,
+                "setPeriodToTimeRange": false,
+                "yAxis": { "left": { "label": "Count", "min": 0 } },
+                "metrics": [
+                  [ "WeatherCloud/Pipeline", "SoNguonDuLieuCu" ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 21,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "title": "Amazon SQS DLQ - Thong diep ton dong (Count & Age)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Maximum",
+                "period": 300,
+                "setPeriodToTimeRange": false,
+                "yAxis": {
+                  "left": { "label": "Count", "min": 0 },
+                  "right": { "label": "Seconds", "min": 0 }
+                },
+                "metrics": [
+                  [ "AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "${SqsDlqName}", { "yAxis": "left" } ],
+                  [ ".", ".", ".", "${EventBridgeDlqName}", { "yAxis": "left" } ],
+                  [ ".", "ApproximateAgeOfOldestMessage", ".", "${SqsDlqName}", { "yAxis": "right" } ],
+                  [ ".", ".", ".", "${EventBridgeDlqName}", { "yAxis": "right" } ]
+                ]
+              }
+            },
+            {
+              "type": "alarm",
+              "x": 12,
+              "y": 21,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "title": "CloudWatch Alarms - Trang thai 5 canh bao Tuan 3",
+                "alarms": [
+                  "arn:aws:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:weathercloud-dlq-co-loi",
+                  "arn:aws:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:weathercloud-pipeline-that-bai",
+                  "arn:aws:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:weathercloud-lambda-thu-thap-loi",
+                  "arn:aws:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:weathercloud-du-lieu-cu-stale",
+                  "arn:aws:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:weathercloud-ty-le-hop-le-thap"
+                ]
+              }
+            }
+          ]
+        }
+
+Outputs:
+  DashboardName:
+    Value: !Ref WeatherCloudPipelineDashboard
+    Description: Ten CloudWatch Pipeline Health Dashboard
