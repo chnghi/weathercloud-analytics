@@ -31,10 +31,12 @@ Dữ liệu thời tiết và chất lượng không khí từ các nhà cung c�
 ## 4. Phạm vi dự án
 
 - **Khu vực thu thập**: TP. Hồ Chí Minh (`10.8231, 106.6297`).
-- **Phạm vi hiện tại (Tuần 1 & Tuần 2)**:
-  - **Tuần 1**: Hoàn thiện thiết kế kiến trúc, cấu trúc dữ liệu, kiểm tra nền tảng AWS Learner Lab (`LabRole`, Default VPC), khởi tạo **Amazon S3 Bucket** kèm cấu hình bảo mật/tags và thu thập 8 ảnh minh chứng.
-  - **Tuần 2**: Hoàn thiện pipeline thu thập 3 API (`Open-Meteo`, `OpenWeather`, `Visual Crossing`), chuẩn hóa UTC, Data Quality & Quarantine, Historical Backfill 30 ngày (`2.832/2.880 = 98,33%`), triển khai **Secrets Manager**, **2 AWS Lambda** (`python3.11`), **AWS Glue ETL** (`curated/` Snappy Parquet) và **Amazon Athena** (`weathercloud-workgroup`).
-  - **Tuần 3–4 (Chưa triển khai)**: `EventBridge`, `Step Functions`, `SQS DLQ`, `SNS`, `CloudWatch Alarm` và Dashboard vận hành chính thức.
+- **Phạm vi hoàn thành (Tuần 1–4):**
+  - **Tuần 1**: Thiết kế kiến trúc, kiểm tra nền tảng AWS Learner Lab (`LabRole`, Default VPC), khởi tạo **Amazon S3 Bucket** kèm bảo mật/tags và `8` ảnh minh chứng.
+  - **Tuần 2**: Pipeline thu thập 3 API (`Open-Meteo`, `OpenWeather`, `Visual Crossing`), chuẩn hóa UTC, Data Quality & Quarantine, Historical Backfill 30 ngày (`2.832/2.880 = 98,33%`), **Secrets Manager**, **2 AWS Lambda**, **AWS Glue ETL** (`curated/` Snappy Parquet) và **Amazon Athena**.
+  - **Tuần 3**: **Step Functions** (`weathercloud-pipeline`), **EventBridge** (`rate(60 minutes)`), Retry/Catch, **SQS DLQ**, **SNS Email**, **8 Custom Metrics**, **5 CloudWatch Alarms** (`63/63` pytest, `15` ảnh).
+  - **Tuần 4**: **Pipeline Health Dashboard** (`12` widgets), **S3 Lifecycle 90 ngày** (`2` Rules `Enabled`), **SLA `3/3` chu kỳ liên tiếp** (`n=3`), **WeatherCloud Dashboard** (local snapshot `2.872` hợp lệ / `96` quarantine), **Athena Benchmark** (`18/18`, `Q1 -96,79%`, `Q2 -95,29%`, parity `1.411/1.411`), **Forecasting** (`720h`, `5` mô hình, `540/540` Leakage Audit), **3 live reliability tests** (`8F-B`, `S3 Recovery 613,46 ms`), kiến trúc Production đề xuất (`11` ADRs, `6` trụ cột Well-Architected), **GitHub Actions CI** ([Run `52153315591`](https://github.com/chnghi/weathercloud-analytics/actions/runs/52153315591): `127/127` pytest, `src/` `95,44%`, `scripts/` `87,87%`), **65** ảnh minh chứng (`01`–`63` đã push; `64`–`65` chờ Commit 15) và **Video Demo** [`WeatherCloud_Analytics_Final.mp4`](https://drive.google.com/file/d/1kSkesk4Q94A-U1kCz4SeqkVi_Ah5bT7h/view?usp=drive_link) (`08:42.57`, giọng thật sinh viên).
+- **Trạng thái chi phí & dọn dẹp:** Chi phí Estimated mới nhất qua Cost Explorer (`2026-12-01 — 2026-12-28`, `14` services, toàn tài khoản Learner Lab): **`$0,59 USD`**. Hệ thống chính giữ nguyên phục vụ bảo vệ; EventBridge **`DISABLED`**; **`CLEANUP NOT EXECUTED — WAITING FOR STUDENT APPROVAL AFTER PROJECT DEFENSE`**.
 
 ## 5. Nguồn dữ liệu
 
@@ -63,7 +65,7 @@ flowchart TB
     S3P --> GLUE["Glue ETL: weathercloud-etl-tong-hop"]
     GLUE -->|Snappy Parquet| S3C["S3: curated/"]
     S3C --> ATH["Amazon Athena (weathercloud-workgroup)"]
-    EB["EventBridge & Step Functions (Tuần 3 - dự kiến)"] -.-> L1
+    EB["EventBridge & Step Functions (Tuần 3–4 - EventBridge DISABLED)"] -.-> L1
 ```
 
 ## 8. Vai trò các dịch vụ AWS
@@ -74,8 +76,8 @@ flowchart TB
 | **IAM (`LabRole`) & VPC** | Quyền thực thi mặc định và mạng Default VPC (`us-east-1`) | **Đã xác minh Tuần 1** *(chưa khẳng định Least Privilege)* |
 | **AWS Lambda & Secrets Manager** | Thu thập API, chuẩn hóa/DQ (`python3.11`, `256 MB`) & lưu API Key | **Đã triển khai & kiểm thử Tuần 2** |
 | **AWS Glue & Amazon Athena** | Data Catalog (`weathercloud_db`), ETL Parquet (`curated/`) & truy vấn SQL | **Đã triển khai & kiểm thử Tuần 2** |
-| **CloudWatch Logs** | Lưu log thực thi Lambda & Glue (`retention = 14 ngày`) | **Đã cấu hình Tuần 2** |
-| **EventBridge, Step Functions, SQS, SNS, CloudWatch Alarm** | Điều phối lịch 60 phút, retry/DLQ, cảnh báo AQI & giám sát | Thiết kế (Triển khai Tuần 3) |
+| **CloudWatch Logs** | Lưu log thực thi Lambda & Glue (`5` Log Groups, `retention = 14 ngày`) | **Đã cấu hình Tuần 2–4** |
+| **EventBridge, Step Functions, SQS, SNS, CloudWatch** | Điều phối lịch 60 phút, retry/2 DLQ, cảnh báo AQI, 8 Metrics, 5 Alarms, Dashboard 12 widgets | **Đã triển khai Tuần 3–4** *(EventBridge đang `DISABLED`)* |
 
 Chi tiết danh sách tài nguyên xem [docs/architecture/aws-resources.md](docs/architecture/aws-resources.md).
 
@@ -86,9 +88,9 @@ Chi tiết danh sách tài nguyên xem [docs/architecture/aws-resources.md](docs
 | `src/` | Mã nguồn Python (`ingestion/`, `transformation/`, `validation/`, `storage/`, `lambda_handlers/`) |
 | `infrastructure/` | Cấu hình hạ tầng AWS (`cloudformation/weathercloud-tuan2.yaml`) |
 | `sql/` | DDL tạo bảng JSON/Parquet và truy vấn phân tích Athena |
-| `dashboard/` | Giao diện hiển thị biểu đồ *(giai đoạn tích hợp Tuần 3–4)* |
+| `dashboard/` | WeatherCloud Dashboard (local snapshot: `2.872` hợp lệ / `96` quarantine, Analytics & Forecasting) |
 | `scripts/` | Script thu thập, đóng gói Lambda ZIP và Glue ETL (`glue/glue_etl_tong_hop.py`) |
-| `tests/` | Bộ kiểm thử tự động (`28` pytest items phạm vi Tuần 2) |
+| `tests/` | Bộ kiểm thử tự động (**`127/127` pytest PASS**, `src/` `95,44%`, `scripts/` `87,87%`) |
 | `docs/` | Tài liệu thiết kế, báo cáo tuần, nhật ký và minh chứng |
 | `evidence/` | Ảnh minh chứng thực tế từ AWS Console |
 | `tasks/` | Kế hoạch (`plan.md`) và danh sách công việc (`todo.md`) |
@@ -96,7 +98,7 @@ Chi tiết danh sách tài nguyên xem [docs/architecture/aws-resources.md](docs
 ## 10. Môi trường và công nghệ
 
 - **Ngôn ngữ**: Python 3.11.9, Node.js v24 (tương thích CI Node.js 22)
-- **Công cụ**: Git, AWS CLI v2 (`profile: learnerlab`, `region: us-east-1`), Virtual Environment (`.venv`), GitHub Actions CI (`Chờ lần chạy đầu tiên sau khi push`)
+- **Công cụ**: Git, AWS CLI v2 (`profile: learnerlab`, `region: us-east-1`), Virtual Environment (`.venv`), GitHub Actions CI ([Run `52153315591`](https://github.com/chnghi/weathercloud-analytics/actions/runs/52153315591) — **SUCCESS**, `54s`, Linux)
 - **Thư viện chính**: `requests`, `jsonschema`, `python-dotenv`, `boto3`, `PyYAML`, `pytest` (công cụ kiểm tra thêm trong `requirements-dev.txt`: `pytest-cov`, `cfn-lint`, `pip-audit`)
 - **Giao diện**: HTML5, CSS3, JavaScript, Chart.js
 
@@ -166,6 +168,19 @@ Hướng dẫn tái triển khai toàn hệ thống từ đầu xem [docs/deploy
 - **Tuần 1**: Đầy đủ 8 ảnh minh chứng AWS Console tại `evidence/week-01/github-public/` ([docs/evidence-checklist.md](docs/evidence-checklist.md)).
 - **Tuần 2**: Đã hoàn thành minh chứng kỹ thuật qua 5 báo cáo AWS CLI/Logs/Athena trong `docs/week2-*.md` và `6` ảnh AWS Console tại `evidence/week-02/github-public/`: `01-lambda-functions.png`, `02-secrets-manager.png`, `03-s3-datalake.png`, `04-glue-etl-job.png`, `05-athena-queries.png`, `06-cloudwatch-logs.png` (chi tiết tại [docs/week2-deployment-guide.md](docs/week2-deployment-guide.md#6-checklist-ảnh-minh-chứng-aws-console-tuần-2)).
 - **Tuần 3**: Đầy đủ `15` ảnh minh chứng AWS Console tại [`evidence/week-03/github-public/`](evidence/week-03/github-public/) (`01-lambda-monitoring.png` → `15-cloudwatch-alarm-sns-email.png`), hướng dẫn triển khai ([docs/week3-deployment-guide.md](docs/week3-deployment-guide.md)), báo cáo tích hợp/bảo mật/chi phí ([docs/week3-integration-security-cost-report.md](docs/week3-integration-security-cost-report.md)) và báo cáo tổng kết ([docs/week3-final-report.md](docs/week3-final-report.md)).
+- **Tuần 4**: Tổng cộng **`65`** ảnh minh chứng tại [`evidence/week-04/github-public/`](evidence/week-04/github-public/) (`01`–`63` đã push; `64`–`65` chờ Commit 15), báo cáo SLA ([docs/week4-sla-report.md](docs/week4-sla-report.md)), E2E ([docs/week4-aws-integration-report.md](docs/week4-aws-integration-report.md)), Analytics & Athena Benchmark ([docs/week4-advanced-analytics-report.md](docs/week4-advanced-analytics-report.md)), Forecasting ([docs/week4-forecasting-report.md](docs/week4-forecasting-report.md)), Kiểm định 8F-B ([docs/week4-final-technical-validation.md](docs/week4-final-technical-validation.md)), Tối ưu chi phí ([docs/week4-cost-optimization-report.md](docs/week4-cost-optimization-report.md)), Rubric tham chiếu ([docs/week4-rubric-assessment.md](docs/week4-rubric-assessment.md)), Hồ sơ Video Demo ([docs/final-report/video-demo.md](docs/final-report/video-demo.md)) và Facts Sheet ([docs/final-report/week4-submission-facts.md](docs/final-report/week4-submission-facts.md)).
+- **Tổng ảnh minh chứng công khai toàn dự án:** **`94`** ảnh (Tuần 1: `8`, Tuần 2: `6`, Tuần 3: `15`, Tuần 4: `65` — trong đó `63` ảnh Tuần 4 đã có trên `origin/develop`).
+
+### Chi phí AWS (Estimated — KHÔNG cộng dồn các snapshot)
+
+| Giai đoạn | Chi phí Estimated | Phạm vi & Nguồn |
+|---|---:|---|
+| Tuần 3 | `$0,0972 USD` | Toàn tài khoản Learner Lab |
+| Phiên 8F-B | `$0,350774 USD` | `GetCostAndUsage` `2026-12-01` → `2026-12-28` exclusive (`ảnh 63`) |
+| Video V1/V2 | `~$0,54 USD` | Ước tính hiển thị trên Console Home |
+| Video V4 *(mới nhất)* | **`$0,59 USD`** | Cost Explorer live `01/12/2026–28/12/2026`, `14` services (`V4-11a.png`) |
+
+> Chi phí trên là **Estimated** của toàn tài khoản AWS Academy Learner Lab, không phải hóa đơn chốt riêng của từng thử nghiệm. Trạng thái môi trường: EventBridge **`DISABLED`**; **`CLEANUP NOT EXECUTED — WAITING FOR STUDENT APPROVAL AFTER PROJECT DEFENSE`**.
 
 ## 16. Lịch sử phát triển GitHub
 
@@ -218,11 +233,31 @@ Hướng dẫn tái triển khai toàn hệ thống từ đầu xem [docs/deploy
 | 6 | [`31a2b50`](https://github.com/chnghi/weathercloud-analytics/commit/31a2b50) | 19/12/2026 22:36:24 | Hoàn thiện hồ sơ báo cáo tiến độ tuần 3 |
 
 - Báo cáo tổng kết Tuần 3: [docs/week3-final-report.md](docs/week3-final-report.md) | Hướng dẫn triển khai: [docs/week3-deployment-guide.md](docs/week3-deployment-guide.md) | Tích hợp, Bảo mật & Chi phí: [docs/week3-integration-security-cost-report.md](docs/week3-integration-security-cost-report.md) | Nhật ký Tuần 3: [docs/worklogs/week-03.md](docs/worklogs/week-03.md) | Khai báo AI: [docs/ai-usage.md](docs/ai-usage.md) | Minh chứng: [`evidence/week-03/github-public/`](evidence/week-03/github-public/) (`15` ảnh) | Trạng thái kiểm thử: **`63/63` pytest PASS**.
+
+### Tuần 4 (`25/12/2026 – 01/01/2027`, `14` commit đã push, dự kiến `15` sau Commit 15)
+
+| STT | Commit | Thời gian UTC+7 | Nội dung |
+|---:|---|---|---|
+| 1 | [`5f00418`](https://github.com/chnghi/weathercloud-analytics/commit/5f00418) | 27/12/2026 13:22:11 | Triển khai Pipeline Health Dashboard |
+| 2 | [`38f4d14`](https://github.com/chnghi/weathercloud-analytics/commit/38f4d14) | 27/12/2026 13:54:50 | Cấu hình S3 Lifecycle 90 ngày |
+| 3 | [`826fb7e`](https://github.com/chnghi/weathercloud-analytics/commit/826fb7e) | 27/12/2026 14:39:11 | Triển khai Dashboard thời tiết và chất lượng không khí |
+| 4 | [`022d372`](https://github.com/chnghi/weathercloud-analytics/commit/022d372) | 27/12/2026 17:00:02 | Kiểm thử cục bộ, bảo mật và khả năng tái triển khai |
+| 5 | [`d068b81`](https://github.com/chnghi/weathercloud-analytics/commit/d068b81) | 27/12/2026 18:19:19 | Đo lường SLA và kiểm thử vận hành tự động |
+| 6 | [`04ec276`](https://github.com/chnghi/weathercloud-analytics/commit/04ec276) | 27/12/2026 19:48:02 | Kiểm thử tích hợp End-to-End AWS Glue/Athena |
+| 7 | [`8aedd3a`](https://github.com/chnghi/weathercloud-analytics/commit/8aedd3a) | 27/12/2026 20:22:10 | Tối ưu chi phí AWS và hoàn thiện kiến trúc |
+| 8 | [`fe44b4e`](https://github.com/chnghi/weathercloud-analytics/commit/fe44b4e) | 27/12/2026 22:12:14 | Hoàn thiện CI bảo mật và kiểm định chất lượng cuối kỳ |
+| 9 | [`4c7a468`](https://github.com/chnghi/weathercloud-analytics/commit/4c7a468) | 27/12/2026 22:20:20 | Chuẩn hóa cách chạy pytest trên GitHub Actions |
+| 10 | [`43ce128`](https://github.com/chnghi/weathercloud-analytics/commit/43ce128) | 27/12/2026 23:20:53 | Phân tích dữ liệu chuyên sâu và benchmark Athena |
+| 11 | [`7596a32`](https://github.com/chnghi/weathercloud-analytics/commit/7596a32) | 28/12/2026 00:10:59 | Dự báo chất lượng không khí và đánh giá đa mô hình |
+| 12 | [`33cc443`](https://github.com/chnghi/weathercloud-analytics/commit/33cc443) | 28/12/2026 00:24:52 | Loại bỏ phụ thuộc snapshot cục bộ trong kiểm thử dự báo |
+| 13 | [`696b012`](https://github.com/chnghi/weathercloud-analytics/commit/696b012) | 28/12/2026 00:46:33 | Chuẩn hóa newline và checksum artifact đa nền tảng |
+| 14 | [`3a78478`](https://github.com/chnghi/weathercloud-analytics/commit/3a78478) | 28/12/2026 01:33:27 | Kiểm chứng độ tin cậy AWS và hoàn thiện kiến trúc cuối kỳ |
+
+- Nhật ký Tuần 4: [docs/worklogs/week-04.md](docs/worklogs/week-04.md) | Video Demo: [docs/final-report/video-demo.md](docs/final-report/video-demo.md) | Facts Sheet: [docs/final-report/week4-submission-facts.md](docs/final-report/week4-submission-facts.md) | Minh chứng: [`evidence/week-04/github-public/`](evidence/week-04/github-public/) (`65` ảnh: `01`–`63` đã push; `64`–`65` chờ Commit 15) | Trạng thái CI: **`127/127` pytest PASS** ([Run `52153315591`](https://github.com/chnghi/weathercloud-analytics/actions/runs/52153315591)).
 - **Ghi chú**:
   - Thời gian trình bày theo giờ Việt Nam (`UTC+7`).
   - Thời gian commit và thời gian push là hai thông tin khác nhau; thời gian commit không đại diện cho thời lượng làm việc thực tế của sinh viên.
-  - Dữ liệu GitHub Events API hiện chỉ xác minh được 3 mốc push (`7b4f3a3`, `1d76212`, `9bf079b`).
-  - Bảng lịch sử được chốt đến commit `0cc941f`.
+  - Tổng số commit hiện có trên `origin/develop`: **`51`** commits (dự kiến `52` sau khi Commit 15 được push).
 
 ## 17. Kế hoạch bốn tuần
 
@@ -231,15 +266,15 @@ Hướng dẫn tái triển khai toàn hệ thống từ đầu xem [docs/deploy
 | **Tuần 1** | Nghiên cứu dịch vụ AWS; Thiết kế kiến trúc; Kiểm tra `LabRole` và VPC; Tạo S3 Bucket; Cấu hình bảo mật; Resource Tags; Minh chứng và báo cáo | **Hoàn thành** |
 | **Tuần 2** | Data Ingestion; Data Quality; Historical Backfill; Lambda; Secrets Manager; Glue và Athena | **Hoàn thành** |
 | **Tuần 3** | EventBridge; Step Functions; Retry và DLQ; CloudWatch Custom Metrics & Alarms; SNS; Kiểm thử E2E (`63/63` pytest) | **Hoàn thành** |
-| **Tuần 4** | Pipeline Health Dashboard; S3 Lifecycle 90 ngày; Weather Dashboard (Snapshot); Đo SLA 3 chu kỳ (`100%`); Tối ưu chi phí (`$0,3508`); Đánh giá Rubric & CI | **Đang hoàn thiện kỹ thuật (Phiên 8B)** |
+| **Tuần 4** | Pipeline Health Dashboard; S3 Lifecycle 90 ngày; Weather Dashboard (Snapshot); Đo SLA 3 chu kỳ (`n=3`); Athena Benchmark `18/18`; Forecasting `720h`; 8F-B Reliability; CI `127/127`; Cost `$0,59`; Video Demo `08:42.57` | **Hoàn thành kỹ thuật & hồ sơ cuối kỳ** *(chờ Commit 15 & nộp HCMUTE)* |
 
 ## 18. Thành viên và vai trò
 
-- **Châu Hữu Nghị** (MSSV: `24110036`) — Thiết kế kiến trúc, cấu hình môi trường, triển khai hạ tầng AWS và quản lý mã nguồn.
+- **Châu Hữu Nghị** (MSSV: `24110036`) — **Trưởng nhóm** — Thiết kế kiến trúc, cấu hình môi trường, triển khai hạ tầng AWS, quản lý mã nguồn và hồ sơ nộp đồ án.
 
 ## 19. Khai báo sử dụng AI
 
-Dự án có sử dụng **ChatGPT (GPT-6.2)** và **Antigravity (Gemini 4 Hydrogen Medium)** để hỗ trợ phân tích yêu cầu, thiết kế tài liệu và kiểm tra hạ tầng. Chi tiết xem [docs/ai-usage.md](docs/ai-usage.md).
+Dự án có sử dụng **ChatGPT (`GPT-6.2 Thinking`)** và **Antigravity (`Gemini Hydrogen Medium`)** trong Tuần 4 để hỗ trợ phân tích, kiểm thử, tài liệu và quay màn hình video thô (sinh viên trực tiếp thu âm lời thuyết minh bằng giọng thật). Chi tiết xem [docs/ai-usage.md](docs/ai-usage.md).
 
 ## 20. Các lưu ý bảo mật & Giới hạn AWS Academy Learner Lab
 

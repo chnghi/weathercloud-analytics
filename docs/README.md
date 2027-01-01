@@ -22,15 +22,28 @@ Trang điều hướng tổng hợp toàn bộ tài liệu của dự án trên 
 - [worklogs/week-01.md](worklogs/week-01.md): Nhật ký phân bổ thời gian làm việc thực tế của sinh viên trong Tuần 1 (`8 giờ 20 phút`).
 - [worklogs/week-02.md](worklogs/week-02.md): Nhật ký phân bổ thời gian làm việc thực tế của sinh viên trong Tuần 2 (`13 giờ 57 phút`).
 - [worklogs/week-03.md](worklogs/week-03.md): Nhật ký phân bổ thời gian làm việc thực tế của sinh viên trong Tuần 3 (`11 giờ 30 phút`).
-- [tasks/todo.md](../tasks/todo.md): Bảng phân công công việc và checklist tiến độ Tuần 1–3.
+- [worklogs/week-04.md](worklogs/week-04.md): Nhật ký phân bổ thời gian làm việc Tuần 4 (`21 giờ 08 phút` tạm tính sau khi trừ nghỉ ước tính; tách rõ giờ SV và thời gian AI/chuyển tiếp).
+- [tasks/todo.md](../tasks/todo.md): Bảng phân công công việc và checklist tiến độ Tuần 1–4.
 
 ## 5. Evidence (Minh chứng)
 
 - [evidence-checklist.md](evidence-checklist.md): Danh sách 8 ảnh minh chứng AWS Console Tuần 1 kèm đường dẫn trực tiếp tới `evidence/week-01/github-public/`.
 - [`evidence/week-02/github-public/`](../evidence/week-02/github-public/): Thư mục `6` ảnh minh chứng AWS Console Tuần 2 (`01-lambda-functions.png` → `06-cloudwatch-logs.png`).
 - [`evidence/week-03/github-public/`](../evidence/week-03/github-public/): Thư mục `15` ảnh minh chứng AWS Console Tuần 3 (`01-lambda-monitoring.png` → `15-cloudwatch-alarm-sns-email.png`).
+- [`evidence/week-04/github-public/`](../evidence/week-04/github-public/): Thư mục `65` ảnh minh chứng Tuần 4 (`01`–`63` đã push; `64`–`65` chờ commit cuối).
 
 ## 6. Testing & Deployment (Kiểm thử & Triển khai)
+
+- [week4-sla-report.md](week4-sla-report.md): Đo lường SLA 3 chu kỳ EventBridge liên tiếp.
+- [week4-aws-integration-report.md](week4-aws-integration-report.md): Kiểm thử tích hợp End-to-End AWS Glue/Athena.
+- [week4-advanced-analytics-report.md](week4-advanced-analytics-report.md): Phân tích dữ liệu chuyên sâu & Athena Benchmark (`Q1 -96,79%`, `Q2 -95,29%`).
+- [week4-forecasting-report.md](week4-forecasting-report.md): Dự báo chất lượng không khí đa mô hình (`720h`, `540/540` leakage audit).
+- [week4-final-technical-validation.md](week4-final-technical-validation.md): Kiểm định kỹ thuật & độ tin cậy AWS Phiên 8F-B.
+- [week4-cost-optimization-report.md](week4-cost-optimization-report.md): Tối ưu chi phí AWS & Kịch bản Production.
+- [week4-rubric-assessment.md](week4-rubric-assessment.md): Đánh giá tự đối chiếu theo Rubric tham chiếu.
+- [final-report/video-demo.md](final-report/video-demo.md): Hồ sơ video demo cuối kỳ (`WeatherCloud_Analytics_Final.mp4`, Google Drive `HTTP 200`).
+- [final-report/week4-submission-facts.md](final-report/week4-submission-facts.md): Bảng tổng hợp dữ liệu nộp báo cáo Tuần 4.
+- [cleanup-guide.md](cleanup-guide.md): Hướng dẫn dọn dẹp tài nguyên sau bảo vệ (`CLEANUP NOT EXECUTED`).
 
 - [week2-deployment-guide.md](week2-deployment-guide.md): Hướng dẫn cấu hình môi trường, triển khai CloudFormation Tuần 2, kiểm thử Lambda, Glue ETL, Athena, CloudWatch Logs và checklist ảnh Console.
 - [week2-lambda-verification.md](week2-lambda-verification.md): Báo cáo kiểm thử Lambda, Secrets Manager, CloudWatch Logs và idempotency (Phiên 1).

@@ -118,6 +118,22 @@
 
 ---
 
-## Tuần 4 — Kiểm thử tổng thể, Dashboard & Bàn giao *(25/12/2026 – 01/01/2027, Chưa triển khai)*
+## Tuần 4 — Hoàn thiện, Phân tích, Dự báo, Kiểm định & Hồ sơ Cuối kỳ (25/12/2026 – 01/01/2027)
 
-- [ ] CloudWatch Dashboard tổng hợp, đo SLA toàn hệ thống, S3 Lifecycle 90 ngày, kiểm thử tổng thể và hoàn thiện bàn giao đồ án.
+- [x] Pipeline Health Dashboard (`WeatherCloud-Pipeline-Dashboard`, `12` widgets, Commit `5f00418`).
+- [x] S3 Lifecycle 90 ngày (`2` Rules `Enabled`, `>128 KiB -> STANDARD_IA`, Commit `38f4d14`).
+- [x] WeatherCloud Dashboard cục bộ (`2.872` hợp lệ / `96` quarantine, Commit `826fb7e`).
+- [x] Kiểm thử cục bộ, bảo mật & khả năng tái triển khai (Commit `022d372`).
+- [x] Đo lường SLA `3/3` chu kỳ EventBridge liên tiếp (`n=3`, tắt `DISABLED`, Commit `d068b81`).
+- [x] Kiểm thử E2E AWS Glue/Athena (`e2e-week4-20261227-1825`, Commit `04ec276`).
+- [x] Tối ưu chi phí, kiến trúc & `cleanup-guide.md` (`CLEANUP NOT EXECUTED`, Commit `8aedd3a`).
+- [x] GitHub Actions CI & bảo mật tĩnh (Commit `fe44b4e` → `4c7a468` PASS).
+- [x] Advanced Analytics & Athena Benchmark (`18/18`, `Q1 -96,79%`, `Q2 -95,29%`, parity `1.411/1.411`, Commit `43ce128`).
+- [x] Advanced Forecasting (`720h`, `5` mô hình, `540/540` Leakage Audit, sửa CI LF/CRLF: `7596a32` → `33cc443` → `696b012`).
+- [x] Production Architecture (`11` ADRs, `6` trụ cột Well-Architected) & 3 live reliability tests 8F-B (Commit `3a78478`, Run `52153315591` **`127/127` pytest PASS**).
+- [x] Quay mới video demo V4 (`08:42.57`), sinh viên trực tiếp thu âm giọng thật & upload `WeatherCloud_Analytics_Final.mp4` lên Google Drive (`HTTP 200` ẩn danh).
+- [x] Hoàn thiện hồ sơ Markdown cuối kỳ tại local (`week-04.md`, `ai-usage.md`, `video-demo.md`, `week4-submission-facts.md`, `README.md`).
+- [ ] Commit 15 & push hồ sơ cuối kỳ + ảnh `64`–`65` lên GitHub *(chờ sinh viên phê duyệt)*.
+- [ ] Nộp báo cáo Markdown trên HCMUTE *(chưa thực hiện)*.
+- [ ] Bảo vệ phản biện (`04/01/2027`) & Hội đồng (`12/01/2027`).
+- [ ] Cleanup hệ thống AWS chính *(chỉ thực hiện sau bảo vệ khi có phê duyệt riêng)*.

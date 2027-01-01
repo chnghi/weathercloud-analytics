@@ -2,7 +2,7 @@
 
 1. **Vì sao chọn kiến trúc Serverless thay vì EC2/RDS?**
    - *Trả lời:* Tần suất thu thập 60 phút/lần chỉ chạy vài giây mỗi giờ (`~8,3s`), Serverless (Lambda, Step Functions, S3, Athena) giúp không tốn chi phí máy chủ chạy 24/7 và tự mở rộng khi cần.
-   - *Đối chiếu:* [architecture.md](architecture/architecture.md), tổng chi phí `$0,3508 USD`. *Hạn chế:* Phụ thuộc cold start và giới hạn thời gian/bộ nhớ Lambda.
+   - *Đối chiếu:* [architecture.md](architecture/architecture.md), Cost Explorer mới nhất **`$0,59 USD`** Estimated (`2026-12-01`–`2026-12-28`, `14` services; mốc 8F-B trước đó là `$0,350774 USD`). *Hạn chế:* Phụ thuộc cold start và giới hạn thời gian/bộ nhớ Lambda.
 
 2. **Vì sao dùng AWS Step Functions thay vì Lambda gọi nối tiếp trực tiếp?**
    - *Trả lời:* Step Functions tách biệt rõ 3 bước (Thu thập → Chuẩn hóa → Giám sát), cung cấp Retry/Backoff chuẩn hóa, nhánh Catch đưa lỗi vào DLQ và Graph View trực quan để debug.
@@ -14,7 +14,7 @@
 
 4. **Sự khác nhau giữa hai SQS DLQ (`weathercloud-dlq` và `weathercloud-eventbridge-dlq`)?**
    - *Trả lời:* `weathercloud-dlq` nhận lỗi nghiệp vụ/runtime từ nhánh `Catch` bên trong Step Functions; `weathercloud-eventbridge-dlq` nhận lỗi khi bản thân EventBridge không giao được sự kiện tới Step Functions Target.
-   - *Đối chiếu:* [weathercloud-tuan3.yaml](../infrastructure/cloudformation/weathercloud-tuan3.yaml). *Hạn chế:* `weathercloud-eventbridge-dlq` mới xác minh qua cấu hình, chưa test lỗi delivery thật.
+   - *Đối chiếu:* [weathercloud-tuan3.yaml](../infrastructure/cloudformation/weathercloud-tuan3.yaml). *Hạn chế:* Đã kiểm chứng delivery DLQ ở Phiên 8F-B trên rule/DLQ test cô lập (`ERROR_CODE=NO_RESOURCE`), chưa cố tình phá hỏng rule vận hành chính.
 
 5. **Cơ chế Retry hoạt động như thế nào?**
    - *Trả lời:* Cấu hình trên từng Task trong State Machine với `IntervalSeconds: 2`, `MaxAttempts: 3`, `BackoffRate: 2.0` (2s → 4s → 8s) cho lỗi tạm thời (`Lambda.*`, `LoiAPI`), không bật retry chồng ở tầng Lambda async.
@@ -29,7 +29,7 @@
    - *Đối chiếu:* [giam_sat_du_lieu.py](../src/monitoring/giam_sat_du_lieu.py), [app.js](../dashboard/js/app.js). *Hạn chế:* Dựa trên timestamp quan sát do API cung cấp.
 
 8. **Vì sao không gộp các thang AQI của Open-Meteo và OpenWeather thành một?**
-   - *Trả lời:* OpenWeather dùng thang 1–5, còn Open-Meteo cung cấp `european_aqi` (0–500+) và `us_aqi` (0–500); gộp chung sẽ sai lệch ngữ nghĩa y tế/môi trường nên phải lưu kèm `tieu_chuan_aqi` và `thang_aqi` riêng.
+   - *Trả lời:* OpenWeather dùng thang 1–5, còn Open-Meteo cung cấp `european_aqi` và `us_aqi` theo chuẩn riêng; gộp chung sẽ sai lệch ngữ nghĩa y tế/môi trường nên phải lưu kèm `tieu_chuan_aqi` và `thang_aqi` riêng.
    - *Đối chiếu:* [data-schema.md](architecture/data-schema.md), [app.js](../dashboard/js/app.js). *Hạn chế:* Giao diện cần hiển thị 2 biểu đồ/thang đo riêng.
 
 9. **SLA `100%` với `n=3` chu kỳ có ý nghĩa gì?**
@@ -86,7 +86,7 @@
 
 22. **Cách kiểm tra dữ liệu không bị trùng lặp (`Idempotency`)?**
     - *Trả lời:* Mỗi bản ghi có `id_ban_ghi` xác định duy nhất từ `(nguon, loai_du_lieu, thoi_gian_utc)`, lưu JSONL theo khóa giờ UTC và khử trùng bằng `Window.partitionBy("id_ban_ghi")` trong Glue ETL.
-    - *Đối chiếu:* [kiem_tra_chat_luong.py](../src/validation/kiem_tra_chat_luong.py), [glue_etl_tong_hop.py](../scripts/glue/glue_etl_tong_hop.py). *Hạn chế:* Chưa chạy replay trực tiếp trên AWS để đo thực tế ngoài kiểm thử đơn vị.
+    - *Đối chiếu:* [kiem_tra_chat_luong.py](../src/validation/kiem_tra_chat_luong.py), [glue_etl_tong_hop.py](../scripts/glue/glue_etl_tong_hop.py). *Cập nhật 8F-B:* Đã kiểm chứng replay live trên prefix cô lập (không tăng số bản ghi nghiệp vụ, SHA-256 đầu ra giữ nguyên; không tuyên bố exactly-once delivery).
 
 23. **Cách đối chiếu dữ liệu giữa JSONL (`processed/`) và Parquet (`curated/`)?**
     - *Trả lời:* Đối chiếu tổng số bản ghi theo phân vùng ngày/nguồn qua Athena SQL trên 2 bảng `processed` và `curated` trong `weathercloud_db` (ví dụ ngày `27/12/2026` khớp số lượng bản ghi hợp lệ).
@@ -94,7 +94,7 @@
 
 24. **AI đã hỗ trợ những phần nào và sinh viên tự kiểm tra phần nào?**
     - *Trả lời:* AI hỗ trợ viết khung mã nguồn, test, CloudFormation template, tổng hợp báo cáo và chụp/đối chiếu một phần thao tác qua Chrome DevTools MCP; sinh viên trực tiếp thiết kế kiến trúc, đăng nhập AWS/email xác nhận SNS, kiểm tra toàn bộ kết quả thực tế, duyệt từng commit và chịu trách nhiệm nội dung.
-    - *Đối chiếu:* [ai-usage.md](ai-usage.md). *Hạn chế:* Cần cập nhật đầy đủ bảng phân công & khai báo AI Tuần 4 tại Phiên 9.
+    - *Đối chiếu:* [ai-usage.md](ai-usage.md). *Trạng thái:* Đã hoàn thiện khai báo AI và worklog Tuần 4 (`docs/worklogs/week-04.md`) tại Phiên 9D Final.
 
 25. **Nếu đưa hệ thống lên Production thực tế cần cải thiện những gì?**
     - *Trả lời:* Tách IAM Role theo nguyên tắc Least Privilege, gom toàn bộ hạ tầng vào một IaC pipeline (CI/CD), chuyển Glue ETL sang incremental/Job Bookmark, thêm `NoncurrentVersionExpiration`, bật EventBridge liên tục kèm AWS Budgets Alert và chuyển Dashboard sang CloudFront/S3 hoặc API Gateway có xác thực.
@@ -119,9 +119,9 @@
 32. **Least Privilege trong Production khác `LabRole` như thế nào?**
     - *Trả lời:* Production tách 8 IAM Role riêng theo từng hàm/dịch vụ (giới hạn `s3:PutObject` vào `raw/*`, `GetSecretValue` vào đúng Secret ARN, `PutMetricData` theo `cloudwatch:namespace`), thay vì dùng chung một `LabRole` rộng quyền. Xem [least-privilege-design.md](security/least-privilege-design.md).
 33. **Tại sao chưa thực hiện live test cho EventBridge Delivery DLQ?**
-    - *Trả lời:* EventBridge Delivery DLQ chỉ kích hoạt khi EventBridge không thể giao sự kiện tới Step Functions (ví dụ target bị xóa hoặc mất quyền). Thử nghiệm trên production sẽ làm gián đoạn/ảnh hưởng rule đang vận hành; hiện đã kiểm chứng cấu hình tĩnh và `QueuePolicy` trong [test_tuan4_eventbridge_dlq_idempotency.py](../tests/test_tuan4_eventbridge_dlq_idempotency.py).
+    - *Trả lời:* EventBridge Delivery DLQ chỉ kích hoạt khi EventBridge không thể giao sự kiện tới target (ví dụ target bị xóa hoặc mất quyền). Thử nghiệm trên production sẽ làm ảnh hưởng rule đang vận hành; Phiên 8F-B đã test live thành công trên rule/DLQ cô lập (`ERROR_CODE=NO_RESOURCE`, xem Câu 68).
 34. **Kiểm thử Idempotency hiện tại có những giới hạn gì?**
-    - *Trả lời:* Đã kiểm chứng replay 3 lần trên `lambda_chuan_hoa` (mock S3) và `luu_jsonl_idempotent_cuc_bo`, cùng `Window.partitionBy("id_ban_ghi")` trong Glue; chưa thực hiện replay trực tiếp nhiều lần trên AWS S3 `processed/` thật ở Tuần 4.
+    - *Trả lời:* Đã kiểm chứng replay trên `lambda_chuan_hoa`, `luu_jsonl_idempotent_cuc_bo`, `Window.partitionBy("id_ban_ghi")` trong Glue, và kiểm chứng live trên prefix cô lập ở Phiên 8F-B (giữ nguyên distinct ID và SHA-256 đầu ra, không tuyên bố exactly-once delivery).
 35. **Vì sao dữ liệu S3 `curated/` có `372` Delete Markers?**
     - *Trả lời:* Do Glue ETL Phiên 6B dùng `partitionOverwriteMode = dynamic` ghi đè lại `124` partition từ Tuần 2 bằng UUID mới (`124 × 3` gồm `.parquet`, `/`, `_$folder$`), không làm mất dữ liệu hiện hành (`0` partition thiếu file).
 36. **Làm sao tái triển khai toàn hệ thống từ đầu?**
@@ -137,7 +137,7 @@
     - *Trả lời:* Kết hợp `pip-audit` (runtime + dev dependencies, `0` lỗ hổng), quét AST phát hiện lệnh nguy hiểm (`eval`, `exec`, `subprocess(shell=True)`, bare `except:` → `0` phát hiện), secret scan regex và kiểm tra JSON IAM policy mẫu.
     - *Đối chiếu:* [week4-maximum-quality-audit.md](week4-maximum-quality-audit.md). *Hạn chế:* Không thay thế cho kiểm thử thâm nhập (pentest) trên môi trường production.
 39. **CI Quality Gates chặn merge/push lỗi như thế nào?**
-    - *Trả lời:* Workflow [.github/workflows/ci.yml](../.github/workflows/ci.yml) bắt buộc `103/103` pytest PASS, Combined Coverage `src/` `>= 90%`, `scripts/` `>= 70%`, `cfn-lint` sạch, `compileall` và `node --check` sạch.
+    - *Trả lời:* Workflow [.github/workflows/ci.yml](../.github/workflows/ci.yml) bắt buộc toàn bộ pytest PASS (bản cuối **`127/127`**, `src/` `95,44%`, `scripts/` `87,87%`), `cfn-lint`, `compileall` và `node --check` sạch.
 40. **Làm sao bảo đảm CI YAML chạy ổn định cross-platform (Windows local vs Ubuntu runner)?**
     - *Trả lời:* Dùng `pathlib.Path` chuẩn POSIX trong Python, không hardcode backslash `\` trong `ci.yml`, và chạy mô phỏng toàn bộ bước CI trên bản clone sạch trước khi push.
 41. **Nếu cần phục hồi một phiên bản file Parquet cũ từ S3 Versioning thì làm thế nào?**
@@ -150,7 +150,7 @@
 44. **Khi phiên AWS Learner Lab hết hạn (`voc-cancel-cred`), hệ thống bị ảnh hưởng gì?**
     - *Trả lời:* STS credentials tạm thời bị vô hiệu hóa nên không gọi được AWS CLI/Console cho đến khi sinh viên Start Lab lại qua giao diện AWS Academy; mã nguồn, test local và CI trên GitHub vẫn hoạt động bình thường.
 45. **Những điểm nào có khả năng bị trừ điểm nếu giảng viên chấm khắt khe, và hướng xử lý?**
-    - *Trả lời:* `LabRole` không tách Least Privilege thật, EventBridge DLQ chưa fault-test live, SLA `n=3`, Dashboard snapshot cục bộ và chưa chạy cleanup trước bảo vệ — đều là giới hạn có chủ đích hoặc do Learner Lab, đã có phương án giải trình rõ ràng và kế hoạch Production tương ứng.
+    - *Trả lời:* `LabRole` không tách Least Privilege thật, SLA `n=3`, S3 Lifecycle chưa đủ 90 ngày, Dashboard snapshot cục bộ, Forecasting offline (AQI Skill âm) và chưa chạy cleanup trước bảo vệ — đều là giới hạn có chủ đích hoặc do Learner Lab, đã có phương án giải trình rõ ràng và kế hoạch Production tương ứng.
 
 
 ---
